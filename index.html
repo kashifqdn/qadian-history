@@ -315,38 +315,32 @@ if (ytClips.length) {
 window.onYouTubeIframeAPIReady = () => {
   ytClips.forEach(c => {
     c.wrap.innerHTML = `<div class="ytlayer" id="${c.el}-a"></div><div class="ytlayer" id="${c.el}-b"></div>`;
-    const layers = [...c.wrap.querySelectorAll(".ytlayer")];
-    const vars = { autoplay:0, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3, start:c.start };
-    let ready = 0, front = 0, swapping = false;
-    const players = layers.map((l, i) => new YT.Player(l.id, {
+    // Both players autoplay muted and are never paused (pausing makes YouTube flash its
+    // pause icon). The hidden one is simply seeked back to the start and faded in.
+    const vars = { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3, start:c.start };
+    let front = 0, swapping = false, started = false;
+    const el = i => document.getElementById(`${c.el}-${"ab"[i]}`);
+    const players = [0,1].map(i => new YT.Player(`${c.el}-${"ab"[i]}`, {
       videoId: c.id, host: "https://www.youtube-nocookie.com", playerVars: vars,
       events: {
-        onReady: ev => { ev.target.mute(); if (++ready === 2) begin(); },
+        onReady: ev => { ev.target.mute(); el(i).style.opacity = i === 0 ? 1 : 0; },
         onStateChange: ev => {
-          if (ev.data === YT.PlayerState.PLAYING && i === front) { c.wrap.classList.add("playing"); showNazmButton(); }
+          if (ev.data === YT.PlayerState.PLAYING && i === 0 && !started) {
+            started = true; c.wrap.classList.add("playing"); showNazmButton(); setInterval(tick, 120);
+          }
         }
       }
     }));
-    const el = i => document.getElementById(`${c.el}-${"ab"[i]}`);
-    function begin(){
-      el(0).style.opacity = 1; el(1).style.opacity = 0;
-      players[0].seekTo(c.start, true); players[0].playVideo();
-      players[1].seekTo(c.start, true); players[1].pauseVideo();
-      setInterval(tick, 150);
-    }
     function tick(){
       const p = players[front], t = p.getCurrentTime ? p.getCurrentTime() : 0;
-      if (!swapping && t >= c.end - 1.1) {
+      if (!swapping && t >= c.end - 1.0) {
         swapping = true;
         const back = 1 - front;
-        players[back].seekTo(c.start, true); players[back].playVideo();
-        setTimeout(() => {                        // crossfade once the back player is rolling
+        players[back].seekTo(c.start, true);       // still playing, just jumps back
+        setTimeout(() => {
           el(back).style.opacity = 1; el(front).style.opacity = 0;
-          setTimeout(() => {                      // park the old one out of sight
-            players[front].pauseVideo(); players[front].seekTo(c.start, true);
-            front = back; swapping = false;
-          }, 800);
-        }, 400);
+          setTimeout(() => { front = back; swapping = false; }, 900);
+        }, 350);
       }
     }
   });
