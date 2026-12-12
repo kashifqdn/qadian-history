@@ -8,7 +8,9 @@ Fill in the source column from the books and references you use. Do not mark any
 | Year | Event | Claim to check | Source (book, page) | Status |
 |------|-------|----------------|---------------------|--------|
 | 1530 | Founding by Mirza Hadi Beg | From Samarkand (Barlas Mughals); came in Babur's time with ~200 people; stayed in Delhi; settled ~70 miles from Lahore, Beas ~9 miles away; Qazi over 70 villages; Islampur → Islampur Qazi → Qazi → Qadian | A. R. Dard, *Life of Ahmad* (IIP 2008) pp. 8–9, 15; *Al-Nahl* Vol. 19 No. 1 (2008) p. 12 | Sourced. 70 villages confirmed by Kashif (Life of Ahmad p. 15) |
-| 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Date 13 Feb 1835 | | To verify |
+| 1530 (full story) | Barlas tribe and meaning; Babur's welcome, jagir, "a man of some learning"; name stages incl. Majhi; town wall (20 ft, 4 gates, ~1,000 guards); 1802 Ramgarhia occupation, return 1833–35 | *Life of Ahmad* pp. 8–9, 15–16 (also on new.alislam.org/library/books/life-of-ahmad); *Al-Nahl* 2008 p. 12 | Sourced |
+| 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Friday 13 Feb 1835 (14 Shawwal 1250); ground-floor room in the family house, Darul Masih; parents Mirza Ghulam Murtaza and Charagh Bibi; twin sister Jannat | *Life of Ahmad* pp. 20, 24, 33; *Al-Nahl* 2008 p. 16; https://www.alislam.org/messiah/ (date and place) | Sourced |
+| 1835 (full story) | Family's prayers, Ibn Arabi's prophecy; father's medicine, Masjid Aqsa, death June 1876; mother's death 1868; childhood, tutors; Dar-ur-Riyazat | *Life of Ahmad* pp. 20–24, 33–37; *Al-Nahl* 2008 p. 16 | Sourced |
 | 1889 | First Bai'at | Ludhiana, 23 March 1889 | | To verify |
 | 1891 | First Jalsa Salana | 27 Dec 1891, Masjid Aqsa, 75 attendees | | To verify |
 | 1903 | Minaratul Masih foundation | Friday 13 March 1903; Baitud Dua built | | To verify |
@@ -23,6 +25,8 @@ Fill in the source column from the books and references you use. Do not mark any
 | File | Shows | Owner / source | Permission from | Date granted | Status |
 |------|-------|----------------|-----------------|--------------|--------|
 | images/darul-masih-aerial.jpg | Aerial view of the Darul Masih area, Qadian (placeholder background for 1530 screen) | Unknown; file name suggests it came from a website upload (qadian-aerial-view-scaled-e1634884562768.jpg) | Not yet requested | | **Permission needed: placeholder only** |
+| images/promised-messiah.jpg | Portrait of the Promised Messiah (as), framed on the 1835 screen | Supplied by Kashif (pm.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
+| images/darul-masih-courtyard.jpg | Darul Masih, Qadian: 1835 background (softened) | Supplied by Kashif (darulmasih.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
 
 ## Audio and video
 

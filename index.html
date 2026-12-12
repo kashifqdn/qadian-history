@@ -91,8 +91,32 @@
   .story p{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.94);text-wrap:pretty}
   ol.sources a{color:var(--sand)}
   /* a hint that the card scrolls */
-  .scrollhint{position:sticky;bottom:-1px;margin:0 -1.5rem -1.3rem;padding:1.6rem 0 .7rem;text-align:center;font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);background:linear-gradient(transparent,rgba(30,45,65,.75));pointer-events:none;transition:opacity .4s}
+  .scrollhint{position:sticky;bottom:-1.3rem;border-radius:0 0 17px 17px;margin:0 -1.5rem -1.3rem;padding:1.6rem 0 .7rem;text-align:center;font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);background:linear-gradient(transparent,rgba(30,40,58,.92) 60%);pointer-events:none;transition:opacity .4s}
   section.left ol.sources,section.left .mapnote{font-size:.8rem;line-height:1.6}
+  /* photo background, softly out of focus behind a framed portrait */
+  .bg.photobg{background:#3a1712}
+  .bg .photo{position:absolute;inset:-12px;background-size:cover;background-position:50% 0;transform:scale(1.28);transform-origin:50% 0;filter:blur(.6px)}
+  .bg.photobg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,32,48,.45),rgba(23,32,48,.12) 60%,rgba(23,32,48,.2))}
+  section.hasportrait .card{background:rgba(34,38,54,.5)}
+  @media (min-width:701px){ section.hasportrait .card{max-width:min(38rem,50vw)} }
+  section.left .card{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+  .portrait{position:absolute;z-index:1;top:0;bottom:0;left:calc(6vw + min(38rem,50vw));right:13vw;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+    opacity:0;transform:translateY(20px);transition:opacity 1.1s ease .5s,transform 1.1s ease .5s}
+  section.visible .portrait{opacity:1;transform:none}
+  .frame{padding:16px;border-radius:4px;
+    background:linear-gradient(135deg,#f6e3ae 0%,#b98a3c 18%,#f1d48d 36%,#94682a 55%,#e9c877 75%,#8a5f25 100%);
+    box-shadow:0 24px 60px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 5px rgba(96,62,20,.35),inset 0 0 0 6px rgba(255,240,200,.6)}
+  .mat{padding:clamp(10px,1.3vw,20px);background:#f8f1e4;box-shadow:inset 0 3px 10px rgba(60,35,10,.45),0 0 0 2px #7a5420}
+  .mat img{display:block;width:auto;aspect-ratio:350/525;object-fit:cover;height:min(52vh,30rem,36vw);outline:1px solid #b98a3c;outline-offset:4px}
+  .portrait figcaption{text-align:center;color:#fff;padding:.55rem 1.3rem .65rem;border-radius:12px;background:rgba(34,38,54,.6);border:1px solid rgba(241,212,141,.55)}
+  .portrait figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.4rem;line-height:1.25}
+  .portrait figcaption span{font-size:.78rem;letter-spacing:.06em;color:var(--sand)}
+  @media (max-width:1200px){ .portrait{right:2vw} .frame{padding:11px} .portrait figcaption b{font-size:1.1rem} .portrait figcaption span{font-size:.7rem} }
+  @media (max-width:700px){
+    .portrait{left:0;right:0;top:2vh;bottom:auto;height:37vh;gap:.5rem}
+    .frame{padding:8px} .mat{padding:8px} .mat img{height:23vh;outline-offset:2px}
+    .portrait figcaption{padding:.25rem .9rem .35rem}
+  }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   #minaret{transition:opacity .8s}
   /* drawn map backgrounds */
@@ -252,11 +276,40 @@ const events = [
     mapnote:"Map: NASA Blue Marble relief (public domain).<br>The route is illustrative: no historical route is recorded.",
     verify:false },
 
-  { id:"y1835", year:"1835", kicker:"Birth", title:"Birth of Hazrat Mirza Ghulam Ahmad (as)",
-    text:"The Promised Messiah (as) is born in Qadian.",
-    fact:"<b>Date:</b> 13 February 1835",
-    src:"Source needed", verify:true },
-
+  { id:"y1835", year:"1835", kicker:"Birth · 1835", title:"The Promised Messiah (as) is&nbsp;born", layout:"left",
+    photo:"images/darul-masih-courtyard.jpg",
+    portrait:{ src:"images/promised-messiah.jpg", alt:"Portrait photograph of Hazrat Mirza Ghulam Ahmad, the Promised Messiah (as)",
+      name:"Hazrat Mirza Ghulam Ahmad (as)", line:"The Promised Messiah · 1835–1908" },
+    text:"On a Friday morning in Qadian, Hazrat Mirza Ghulam Ahmad (as) was born. Because of him, the world would come to know this small town.",
+    bullets:[
+      "<b>The date:</b> Friday 13 February 1835, which was 14 Shawwal 1250 in the Islamic calendar.<sup class=ref>1,3</sup>",
+      "<b>The place:</b> A ground-floor room in his family’s house in Qadian. The house is now known as Darul Masih, “the house of the Messiah.”<sup class=ref>2</sup>",
+      "<b>His father:</b> Mirza Ghulam Murtaza, a skilled physician who treated rich and poor free of charge.<sup class=ref>1</sup>",
+      "<b>His mother:</b> Charagh Bibi, known for her kindness, her hospitality and her care for the poor.<sup class=ref>1</sup>",
+      "<b>A twin:</b> He was born just after his twin sister, Jannat. She passed away a few days later.<sup class=ref>1</sup>"
+    ],
+    fact:"<b>Did you know?</b> The buildings of Darul Masih still stand, mostly in their original shape.<sup class=ref>2</sup>",
+    story:[
+      { h:"A son they had prayed for",
+        p:"Some of the family’s earlier children had died very young. It is said that his mother had long been praying for a son who would live a long life. There was great joy when he was born. Centuries before, the Muslim scholar Muhyuddin Ibn Arabi had foretold that the Promised Messiah would be born a twin.<sup class=ref>1</sup>" },
+      { h:"His father, the physician",
+        p:"Mirza Ghulam Murtaza studied medicine at Baghbanpura and Delhi. A raja once offered him money and two villages for his treatment, but he refused to take any fee. Later in life he bought land at a high price and built Masjid Aqsa in Qadian. He died in June 1876 and was buried in a corner of the mosque, as he had wished.<sup class=ref>1</sup>" },
+      { h:"A mother’s love",
+        p:"Charagh Bibi was wise, and her husband always asked for her advice. She understood her son’s love of God better than others in the family did. She died in 1868. Whenever he spoke of her, his eyes would fill with tears, and he would go to her grave to pray for her.<sup class=ref>1</sup>" },
+      { h:"A child who loved prayer",
+        p:"While still a small child, he asked a playmate to pray that he might “be granted the grace of prayer.” Another time he needed something from home while playing in the fields. He looked after a goatherd’s goats so that the man could go and fetch it.<sup class=ref>1</sup>" },
+      { h:"Lessons at home",
+        p:"There were no schools in those days, so his father hired teachers for him. At six or seven he began the Holy Quran and Persian. At about ten he started Arabic grammar, and his father taught him some medicine. He could swim and ride, but he loved books most. He read so much that his father worried about his health.<sup class=ref>1</sup>" },
+      { h:"The room of worship",
+        p:"He spent his youth in worship in an upstairs room of the house, now called Dar-ur-Riyazat. His food was pulled up through one window. He secretly gave most of it to orphans, lowering it to them from another window.<sup class=ref>2</sup>" }
+    ],
+    sources:[
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), pp. 20–24 and 33–37. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Dar-ul-Masih, Residence of the Messiah”, <i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 16.",
+      "“Hazrat Mirza Ghulam Ahmad”, <a href=\"https://www.alislam.org/messiah/\" target=\"_blank\" rel=\"noopener\">alislam.org/messiah</a>."
+    ],
+    mapnote:"Background: Darul Masih, Qadian.",
+    verify:false },
   { id:"y1889", year:"1889", kicker:"The Community begins", title:"The first Bai'at",
     text:"The first Bai'at (pledge of allegiance) is taken in Ludhiana, and the Ahmadiyya Muslim Community is founded.",
     fact:"<b>Date:</b> 23 March 1889",
@@ -324,6 +377,7 @@ events.forEach((e, i) => {
     ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap });
   }
   if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : "")); }
+  if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("beforeend", `<div class="photo" style="background-image:url('${e.photo}')"></div>`); }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
 
@@ -331,11 +385,13 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   if (e.layout) s.classList.add(e.layout);
+  if (e.portrait) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
     <div class="bigyear${e.first ? " word" : ""}">${e.urdu
       ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
       : e.year}</div>
+    ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
       <span class="kicker">${e.kicker}</span>
@@ -363,7 +419,7 @@ events.forEach((e, i) => {
 
 function activate(id){
   const ev = events.find(x => x.id === id);
-  document.body.classList.toggle("mapview", !!(ev && ev.svg));
+  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait)));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
 }
