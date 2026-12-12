@@ -7,7 +7,7 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | Year | Event | Claim to check | Source (book, page) | Status |
 |------|-------|----------------|---------------------|--------|
-| 1530 | Founding by Mirza Hadi Beg | From Samarkand (Barlas Mughals); came in Babur's time with ~200 people; stayed in Delhi; settled ~70 miles from Lahore, Beas ~9 miles away; appointed Qazi; Islampur → Islampur Qazi → Qazi → Qadian | A. R. Dard, *Life of Ahmad* (IIP 2008) pp. 8–9, 15; *Al-Nahl* Vol. 19 No. 1 (2008) p. 12 | Sourced. Note: books differ on the number of villages (70 / ~200 / several hundred) |
+| 1530 | Founding by Mirza Hadi Beg | From Samarkand (Barlas Mughals); came in Babur's time with ~200 people; stayed in Delhi; settled ~70 miles from Lahore, Beas ~9 miles away; Qazi over 70 villages; Islampur → Islampur Qazi → Qazi → Qadian | A. R. Dard, *Life of Ahmad* (IIP 2008) pp. 8–9, 15; *Al-Nahl* Vol. 19 No. 1 (2008) p. 12 | Sourced. 70 villages confirmed by Kashif (Life of Ahmad p. 15) |
 | 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Date 13 Feb 1835 | | To verify |
 | 1889 | First Bai'at | Ludhiana, 23 March 1889 | | To verify |
 | 1891 | First Jalsa Salana | 27 Dec 1891, Masjid Aqsa, 75 attendees | | To verify |
@@ -41,4 +41,5 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | Item | Used for | Made by | Status |
 |------|----------|---------|--------|
-| Map: Samarkand to Qadian (inline SVG in index.html) | 1530 background | Drawn for this site (original). Route via Kabul and the Khyber Pass is illustrative; the books record only Samarkand, a stay in Delhi, then Qadian | OK (original work) |
+| images/map-relief-nasa.jpg: NASA Blue Marble shaded relief and bathymetry, via NASA GIBS (layer BlueMarble_ShadedRelief_Bathymetry), lon 40–90°E, lat 14–44°N | 1530 background | NASA (public domain; credit "NASA Blue Marble") | OK (public domain) |
+| Route, pins and labels drawn on the map | 1530 background | Drawn for this site (original). Route via Kabul, Khyber Pass, Lahore and Delhi is illustrative; no historical route is recorded (confirmed by Kashif) | OK (original work) |
