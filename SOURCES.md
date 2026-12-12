@@ -11,6 +11,7 @@ Fill in the source column from the books and references you use. Do not mark any
 | 1530 (full story) | Barlas tribe and meaning; Babur's welcome, jagir, "a man of some learning"; name stages incl. Majhi; town wall (20 ft, 4 gates, ~1,000 guards); 1802 Ramgarhia occupation, return 1833–35 | *Life of Ahmad* pp. 8–9, 15–16 (also on new.alislam.org/library/books/life-of-ahmad); *Al-Nahl* 2008 p. 12 | Sourced |
 | 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Friday 13 Feb 1835 (14 Shawwal 1250); ground-floor room in the family house, Darul Masih; parents Mirza Ghulam Murtaza and Charagh Bibi; twin sister Jannat | *Life of Ahmad* pp. 20, 24, 33; *Al-Nahl* 2008 p. 16; https://www.alislam.org/messiah/ (date and place) | Sourced |
 | 1835 (full story) | Family's prayers, Ibn Arabi's prophecy; father's medicine, Masjid Aqsa, death June 1876; mother's death 1868; childhood, tutors; Dar-ur-Riyazat | *Life of Ahmad* pp. 20–24, 33–37; *Al-Nahl* 2008 p. 16 | Sourced |
+| 1880 | Barahin-e-Ahmadiyya | Parts 1 and 2 in 1880, Part 3 in 1882, Part 4 in 1884; written in Bait-ul-Fikr, Qadian; Part 1 printed at Safir-e-Hind Press, Amritsar; challenge of Rs. 10,000; 700 then 1,000 copies | *Barahin-e-Ahmadiyya* Parts 1 and 2 (English, 2012) title page and pp. xvii–xxi, 2; *Life of Ahmad* pp. 89–101; alislam.org "Introducing the Books of the Promised Messiah (as)"; *Al-Nahl* 2008 p. 16 | Sourced. Part 5 is described only as "about 23 years later": *Life of Ahmad* p. 92 gives 1905, alislam.org says "after 1905" |
 | 1889 | First Bai'at | Ludhiana, 23 March 1889 | | To verify |
 | 1891 | First Jalsa Salana | 27 Dec 1891, Masjid Aqsa, 75 attendees | | To verify |
 | 1903 | Minaratul Masih foundation | Friday 13 March 1903; Baitud Dua built | | To verify |
@@ -27,6 +28,8 @@ Fill in the source column from the books and references you use. Do not mark any
 | images/darul-masih-aerial.jpg | Aerial view of the Darul Masih area, Qadian (placeholder background for 1530 screen) | Unknown; file name suggests it came from a website upload (qadian-aerial-view-scaled-e1634884562768.jpg) | Not yet requested | | **Permission needed: placeholder only** |
 | images/promised-messiah.jpg | Portrait of the Promised Messiah (as), framed on the 1835 screen | Supplied by Kashif (pm.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
 | images/darul-masih-courtyard.jpg | Darul Masih, Qadian: 1835 background (softened) | Supplied by Kashif (darulmasih.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
+| images/barahin-part-1-title.jpg to barahin-part-4-title.jpg | Original Urdu title pages of Barahin-e-Ahmadiyya, Parts 1–4 (1880, 1880, 1882, 1884) | Facsimiles in the official English editions on alislam.org (Parts 1 and 2, Part 3, Part 4; Islam International Publications). Paper colour added for this site; text unchanged | Not yet requested. The 1880s pages are very old, but the scans are from the official editions | | **Confirm permission with alislam.org / publisher** |
+| images/barahin-pages-bg.jpg | 1880 background, made from the same title pages. Cropped so the Quranic verse at the top of the pages is not cut or covered | As above | As above | | **Confirm permission** |
 
 ## Audio and video
 

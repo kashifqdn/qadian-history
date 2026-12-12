@@ -117,6 +117,18 @@
     .frame{padding:8px} .mat{padding:8px} .mat img{height:23vh;outline-offset:2px}
     .portrait figcaption{padding:.25rem .9rem .35rem}
   }
+  /* book title pages */
+  .bg .photo.paper{background-position:50% 50%;transform:none;filter:brightness(.78) saturate(1.35)}
+  .pages{position:relative;height:min(62vh,38rem,46vw);aspect-ratio:760/1180}
+  .pages::before,.pages::after{content:"";position:absolute;inset:0;background:#d9bf8d;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.4);transform:rotate(3deg) translate(6px,4px)}
+  .pages::after{background:#e2cb9c;transform:rotate(-2deg) translate(-4px,3px)}
+  .pages img{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;transition:opacity .6s}
+  .pages img.on{opacity:1}
+  .tabs{display:flex;gap:.4rem;justify-content:center;margin-top:.55rem}
+  .tabs button{font:600 .78rem Inter,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.4rem .8rem;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--terra);border-color:var(--terra)}
+  .tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (max-width:700px){ .books .pages{height:24vh} .books figcaption b{display:none} .books .tabs{margin-top:.3rem} .portrait.books{height:40vh} }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   #minaret{transition:opacity .8s}
   /* drawn map backgrounds */
@@ -310,6 +322,47 @@ const events = [
     ],
     mapnote:"Background: Darul Masih, Qadian.",
     verify:false },
+  { id:"y1880", year:"1880", kicker:"The book · 1880", title:"Barahin-e-Ahmadiyya", layout:"left",
+    photo:"images/barahin-pages-bg.jpg", photoClass:"paper",
+    books:[
+      { src:"images/barahin-part-1-title.jpg", tab:"Part 1", line:"Printed in 1880" },
+      { src:"images/barahin-part-2-title.jpg", tab:"Part 2", line:"Printed in 1880" },
+      { src:"images/barahin-part-3-title.jpg", tab:"Part 3", line:"Printed in 1882" },
+      { src:"images/barahin-part-4-title.jpg", tab:"Part 4", line:"Printed in 1884" }
+    ],
+    text:"From the small town of Qadian, Hazrat Mirza Ghulam Ahmad (as) published his first book. It was a powerful defence of Islam, and people across India began to hear his name.",
+    bullets:[
+      "<b>The book:</b> Its full title describes it as arguments for the divine origin of the Holy Quran and the prophethood of the Holy Prophet Muhammad (sa).<sup class=ref>1</sup>",
+      "<b>The dates:</b> Parts 1 and 2 came out in 1880, Part 3 in 1882 and Part 4 in 1884.<sup class=ref>2,3</sup>",
+      "<b>Where it was written:</b> In Qadian, in Bait-ul-Fikr, his study in Darul Masih. The room is just north of Masjid Mubarak.<sup class=ref>4</sup>",
+      "<b>Where it was printed:</b> Part 1 was printed at the Safir-e-Hind Press in Amritsar, 36 miles from Qadian.<sup class=ref>1,2</sup>",
+      "<b>The challenge:</b> He offered 10,000 rupees, the value of all his property, to anyone who could disprove his arguments or show even one-fifth of them from their own scripture.<sup class=ref>1,2,3</sup>"
+    ],
+    fact:"<b>Did you know?</b> At first only 700 copies were printed. Later the number went up to 1,000.<sup class=ref>2</sup>",
+    story:[
+      { h:"Why he wrote it",
+        p:"In those days India was full of fierce debates between religions, and Islam and the Holy Prophet (sa) were often under attack. At first Hazrat Mirza Ghulam Ahmad (as) replied with articles in newspapers. Then, guided by a revelation from God, he decided to write a book that would set out the proofs of Islam clearly for everyone.<sup class=ref>1,2</sup>" },
+      { h:"A dream of a book",
+        p:"Years earlier, in 1864 or 1865, he saw the Holy Prophet (sa) in a dream. In the dream he was holding a book that he felt he had written himself. When the Holy Prophet (sa) took it in his blessed hand, it turned into a beautiful fruit, full of honey.<sup class=ref>1</sup>" },
+      { h:"One man’s hard work",
+        p:"He had little money for printing and few helpers. He prayed, and then asked Muslims to buy the book in advance. Only a few did. The Prime Minister of Patiala State bought fifty copies for students who could not afford one. He arranged the scribes, checked the proofs and organised the sales himself, with the press a long journey away.<sup class=ref>1,2</sup>" },
+      { h:"Fair and respectful",
+        p:"He set rules for religious discussion. People should bring proofs from their own scripture, not only attack others. Founders of the world’s great religions should be honoured, and everyone should speak with courtesy.<sup class=ref>1</sup>" },
+      { h:"What people said",
+        p:"Maulvi Muhammad Husain of Batala, a well-known scholar who later became a strong opponent, wrote a long and very favourable review. He said the book “stands unique in the history of Islam.”<sup class=ref>2</sup>" },
+      { h:"God’s plan was bigger",
+        p:"He had planned 300 arguments. But while he was still writing, he began to receive many revelations, and in March 1882 God appointed him as the Reformer of the age. His work took a new path, and the first four parts cover only one of those arguments. Part 5, a new book, came about 23 years later.<sup class=ref>1,2</sup>" },
+      { h:"“Come to Qadian”",
+        p:"When Part 4 was printed, he sent letters to religious leaders and rulers in India, England and other countries. He invited them to come and stay with him in Qadian for a year and see the truth of Islam for themselves. You can visit the same town today.<sup class=ref>2</sup>" }
+    ],
+    sources:[
+      "Hazrat Mirza Ghulam Ahmad (as), <i>Barahin-e-Ahmadiyya</i>, Parts 1 and 2, English translation (2012): title page, Introduction by Hazrat Khalifatul Masih V (aba), pp. xvii–xxi, and p. 2. Read it on <a href=\"https://new.alislam.org/library/books/barahin-e-ahmadiyya-parts-ii\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), pp. 89–101. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Introducing the Books of the Promised Messiah (as)”, <a href=\"https://www.alislam.org/articles/introducing-books-promised-messiah/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Dar-ul-Masih, Residence of the Messiah”, <i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 16."
+    ],
+    mapnote:"Pictures: facsimiles of the original title pages, from the English editions on alislam.org.<br>The paper colour was added for this site.",
+    verify:false },
   { id:"y1889", year:"1889", kicker:"The Community begins", title:"The first Bai'at",
     text:"The first Bai'at (pledge of allegiance) is taken in Ludhiana, and the Ahmadiyya Muslim Community is founded.",
     fact:"<b>Date:</b> 23 March 1889",
@@ -377,7 +430,7 @@ events.forEach((e, i) => {
     ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap });
   }
   if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : "")); }
-  if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("beforeend", `<div class="photo" style="background-image:url('${e.photo}')"></div>`); }
+  if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("beforeend", `<div class="photo ${e.photoClass || ""}" style="background-image:url('${e.photo}')"></div>`); }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
 
@@ -385,13 +438,14 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   if (e.layout) s.classList.add(e.layout);
-  if (e.portrait) s.classList.add("hasportrait");
+  if (e.portrait || e.books) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
     <div class="bigyear${e.first ? " word" : ""}">${e.urdu
       ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
+    ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
       <span class="kicker">${e.kicker}</span>
@@ -419,7 +473,7 @@ events.forEach((e, i) => {
 
 function activate(id){
   const ev = events.find(x => x.id === id);
-  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait)));
+  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books)));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
 }
@@ -465,6 +519,17 @@ function fitMaps(){
   });
 }
 fitMaps(); addEventListener("resize", fitMaps);
+
+// Book title pages: tap a part to see its page
+document.querySelectorAll(".books").forEach(f => {
+  const data = events.find(e => e.id === f.closest("section").id).books;
+  const imgs = f.querySelectorAll("img"), tabs = f.querySelectorAll("button");
+  tabs.forEach((t, n) => t.addEventListener("click", () => {
+    imgs.forEach((im, k) => im.classList.toggle("on", k === n));
+    tabs.forEach((x, k) => x.setAttribute("aria-pressed", k === n));
+    f.querySelector(".pageline").textContent = `${data[n].tab} · ${data[n].line}`;
+  }));
+});
 
 // "Scroll for more" hint on long cards; fades once the reader nears the end
 document.querySelectorAll("section.left .card").forEach(card => {
