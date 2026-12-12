@@ -28,7 +28,7 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | Item | Used for | Owner / source | Permission from | Date granted | Status |
 |------|----------|----------------|-----------------|--------------|--------|
-| Nazm "Khusha Naseeb Keh Tum Qadian" (https://www.youtube.com/watch?v=GDRvT6jgxq4) | Nazm player (plays only when the visitor taps; official YouTube embed, not downloaded). Ask MTA for an audio file so the video can be hidden | MTA Nazms (YouTube) | Not yet requested | | **Permission needed** |
+| Nazm "Khusha Naseeb Keh Tum Qadian" (audio/khusha-naseeb.mp3; original: MTA Nazms, https://www.youtube.com/watch?v=GDRvT6jgxq4) | Nazm player, plays only when the visitor taps | MTA Nazms | Kashif reports permission already obtained (12 Dec 2026). File supplied by Kashif; its name suggests it was saved from YouTube with a downloader site | | **Kashif reports permission: keep written proof on file** |
 | Drone clip, 3:28 to 3:33 of "Mosques Of Qadian \| Documentary" (https://www.youtube.com/watch?v=rxaH3GXx3Nc) | Intro background, muted loop via official YouTube embed (not downloaded) | mtaOnline1 (MTA, YouTube) | Not yet requested | | **Permission needed** |
 
 ## Emblems and logos

@@ -94,9 +94,6 @@
   #nazmBtn.playing{background:rgba(23,48,72,.75)}
   @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,.75),0 6px 24px rgba(23,48,72,.35)}
                   50%{box-shadow:0 0 0 12px rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}}
-  #nazmPlayer{display:none;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 20px rgba(23,48,72,.35)}
-  #nazmPlayer.open{display:block}
-  #nazmPlayer iframe{display:block;width:200px;height:113px;border:0}
 
   /* ---------- Progress bar & year menu ---------- */
   #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:6;transition:width .2s;
@@ -141,9 +138,8 @@
 
 <main id="scroller"></main>
 
-<!-- Nazm: silent by default; the visitor taps to play. Uses the official YouTube embed (visible player), no download. -->
+<!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
-  <div id="nazmPlayer"></div>
   <button id="nazmBtn" type="button" aria-pressed="false">
     <span class="ico">▶</span>
     <span><span class="lbl">Play nazm</span><small>Khusha Naseeb Keh Tum Qadian</small></span>
@@ -347,41 +343,30 @@ window.onYouTubeIframeAPIReady = () => {
 };
 
 // ----- Nazm player -----
-const NAZM_ID = "GDRvT6jgxq4";   // MTA Nazms, "Khusha Naseeb Keh Tum Qadian"
-// Once MTA approves an audio file, put it here (e.g. "audio/khusha-naseeb.mp3"):
-// then only the control box shows, with no video at all.
-const NAZM_AUDIO = "";
-let nazmAudio = null;
+const NAZM_AUDIO = "audio/khusha-naseeb.mp3";   // "Khusha Naseeb Keh Tum Qadian" (see SOURCES.md)
 const nazmBtn = document.getElementById("nazmBtn");
-const nazmPlayer = document.getElementById("nazmPlayer");
+let nazmAudio = null;
 function showNazmButton(){ nazmBtn.classList.add("ready"); }
-// Show the highlighted button once the opening background (video or photo) has loaded
+// Show the highlighted button once the opening background has loaded
 (function(){
   const first = events[0];
-  const v = bgs.querySelector(".bg video");
-  if (v) { v.addEventListener("canplay", showNazmButton, { once: true }); }
-  else if (first.img) { const im = new Image(); im.onload = im.onerror = showNazmButton; im.src = first.img; }
-  else showNazmButton();
+  if (first.img) { const im = new Image(); im.onload = im.onerror = showNazmButton; im.src = first.img; }
   setTimeout(showNazmButton, 4000); // never leave it hidden
 })();
-nazmBtn.addEventListener("click", () => {
-  const playing = nazmBtn.classList.toggle("playing");
+function setNazmUI(playing){
+  nazmBtn.classList.toggle("playing", playing);
   nazmBtn.setAttribute("aria-pressed", playing);
   nazmBtn.querySelector(".ico").textContent = playing ? "❚❚" : "▶";
-  nazmBtn.querySelector(".lbl").textContent = playing ? "Stop nazm" : "Play nazm";
-  if (NAZM_AUDIO) {
-    if (!nazmAudio) nazmAudio = new Audio(NAZM_AUDIO);
-    playing ? nazmAudio.play() : nazmAudio.pause();
-    return;
+  nazmBtn.querySelector(".lbl").textContent = playing ? "Pause nazm" : "Play nazm";
+}
+nazmBtn.addEventListener("click", () => {
+  if (!nazmAudio) {
+    nazmAudio = new Audio(NAZM_AUDIO);
+    nazmAudio.preload = "auto";
+    nazmAudio.addEventListener("ended", () => setNazmUI(false));
   }
-  // YouTube's terms require its player to stay visible, so it shows as a small card
-  if (playing) {
-    nazmPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${NAZM_ID}?autoplay=1&rel=0&playsinline=1"
-      title="Nazm: Khusha Naseeb Keh Tum Qadian" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    nazmPlayer.classList.add("open");
-  } else {
-    nazmPlayer.innerHTML = ""; nazmPlayer.classList.remove("open");
-  }
+  if (nazmAudio.paused) { nazmAudio.play().then(() => setNazmUI(true)).catch(() => setNazmUI(false)); }
+  else { nazmAudio.pause(); setNazmUI(false); }
 });
 </script>
 </body>
