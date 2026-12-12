@@ -10,73 +10,150 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0b1a2e; --navy-2:#12263f; --gold:#d9b25f; --gold-dim:rgba(217,178,95,.35);
-    --ivory:#f5efe2; --ivory-dim:rgba(245,239,226,.72);
+    /* Light blue sky + Darul Masih terracotta */
+    --sky:#8fc3e8; --sky-light:#d6ecfa; --sky-deep:#3f7fb5;
+    --terra:#b9573f; --terra-light:#d98a6c; --sand:#f1dccb;
+    --white:#ffffff; --ink:#173048;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:var(--navy);color:var(--ivory);font-family:Inter,system-ui,sans-serif}
+  html,body{height:100%;background:var(--sky);color:var(--white);font-family:Inter,system-ui,sans-serif}
   body{overflow:hidden}
-  /* starry sky */
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;
-    background-image:
-      radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),
-      radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent),
-      radial-gradient(1.5px 1.5px at 40% 30%,#fff7 50%,transparent),
-      radial-gradient(1px 1px at 85% 45%,#fff5 50%,transparent),
-      radial-gradient(1px 1px at 25% 60%,#fff4 50%,transparent),
-      radial-gradient(1.5px 1.5px at 60% 70%,#fff5 50%,transparent),
-      radial-gradient(1px 1px at 92% 80%,#fff4 50%,transparent),
-      radial-gradient(ellipse at 50% 120%,var(--navy-2),var(--navy) 70%);}
-  #scroller{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;position:relative;z-index:1}
-  section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;padding:6vh 6vw 6vh 6vw;overflow:hidden}
-  .bigyear{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
-    font-size:clamp(7rem,32vw,22rem);color:var(--gold);opacity:.07;letter-spacing:-.02em;pointer-events:none;user-select:none}
-  .card{position:relative;max-width:34rem;width:100%;background:rgba(11,26,46,.72);border:1px solid var(--gold-dim);border-radius:14px;padding:1.6rem 1.5rem;
-    backdrop-filter:blur(4px);opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+
+  /* ---------- Background photos (one per screen, crossfade) ---------- */
+  #bgs{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+      transform:scale(1.08);transition:opacity 1.2s ease,transform 7s ease-out}
+  .bg.active{opacity:1;transform:scale(1)}
+  /* placeholder for screens that have no photo yet */
+  .bg.placeholder{background:linear-gradient(170deg,var(--sky-light) 0%,var(--sky) 55%,var(--terra-light) 100%)}
+  /* soft wash so photos never overpower the text */
+  #bgs::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(23,48,72,.10) 0%,rgba(23,48,72,.05) 40%,rgba(23,48,72,.45) 100%)}
+
+  /* ---------- Screens ---------- */
+  #scroller{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;
+          align-items:center;justify-content:flex-end;padding:8vh 6vw 10vh;overflow:hidden}
+
+  .bigyear{position:absolute;top:6vh;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
+    font-size:clamp(8rem,34vw,24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
+    text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
+  section.visible .bigyear{opacity:.95;transform:none}
+
+  .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--white);text-shadow:0 1px 8px rgba(23,48,72,.5)}
+
+  /* Frosted-glass ("mirror") text panel */
+  .card{position:relative;max-width:34rem;width:100%;padding:1.5rem 1.5rem 1.3rem;border-radius:18px;
+    background:rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:0 10px 40px rgba(23,48,72,.25), inset 0 1px 0 rgba(255,255,255,.5);
+    opacity:0;transform:translateY(28px);transition:opacity .9s ease .25s,transform .9s ease .25s}
   section.visible .card{opacity:1;transform:none}
-  .kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .year{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:var(--gold);margin-top:.2rem}
-  h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;margin:.4rem 0 .8rem}
-  h1{font-size:clamp(2.4rem,9vw,4.4rem)}
-  h2{font-size:clamp(1.7rem,6vw,2.5rem)}
-  p.text{color:var(--ivory-dim);line-height:1.6;font-size:1rem}
-  .fact{margin-top:1rem;padding:.7rem .9rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.08);font-size:.92rem;line-height:1.5}
-  .fact b{color:var(--gold)}
-  .src{margin-top:.9rem;font-size:.72rem;color:rgba(245,239,226,.5);line-height:1.4}
-  .verify{display:inline-block;margin-top:.8rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#0b1a2e;background:#e8a54b;padding:.2rem .5rem;border-radius:4px;font-weight:600}
-  .hint{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:.8rem;color:var(--ivory-dim);letter-spacing:.1em;animation:bob 2s infinite}
+  .kicker{display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+    color:var(--white);background:var(--terra);padding:.25rem .6rem;border-radius:999px}
+  h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1.1;margin:.6rem 0 .6rem;text-shadow:0 1px 10px rgba(23,48,72,.35)}
+  h1{font-size:clamp(2.2rem,8vw,3.6rem)}
+  h2{font-size:clamp(1.8rem,6.5vw,2.6rem)}
+  p.text{line-height:1.6;font-size:1rem;color:rgba(255,255,255,.95);text-shadow:0 1px 6px rgba(23,48,72,.4)}
+  .fact{margin-top:.9rem;padding:.6rem .85rem;border-left:3px solid var(--terra-light);background:rgba(23,48,72,.22);
+    border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.5}
+  .fact b{color:var(--sand)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.9rem}
+  .src{font-size:.72rem;color:rgba(255,255,255,.75)}
+  .verify{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#ffd27a;padding:.15rem .45rem;border-radius:4px;font-weight:600}
+  .hint{margin-top:1.4rem;font-size:.78rem;color:var(--white);letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 6px rgba(23,48,72,.6);animation:bob 2s infinite}
   @keyframes bob{50%{transform:translateY(6px)}}
-  .cta{display:inline-block;margin-top:1.2rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none}
-  /* progress bar */
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:5;transition:width .2s}
-  /* year menu */
-  #menu{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:.35rem}
-  #menu a{font-size:.72rem;color:rgba(245,239,226,.45);text-decoration:none;padding:.1rem .3rem;border-left:2px solid transparent;transition:.3s}
-  #menu a.active{color:var(--gold);border-left-color:var(--gold)}
-  /* minaret */
-  #minaret{position:fixed;right:2vw;bottom:0;height:72vh;width:auto;z-index:0;opacity:.85;pointer-events:none}
-  #minaret .fill{transition:transform .4s ease}
+  .cta{display:inline-block;margin-top:1.1rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--terra);color:var(--white);font-weight:600;text-decoration:none}
+
+  /* ---------- Progress bar & year menu ---------- */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:6;transition:width .2s;
+    background:linear-gradient(90deg,var(--sky-light),var(--terra))}
+  #menu{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:.3rem;
+    padding:.6rem .4rem;border-radius:12px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #menu a{font-size:.72rem;color:rgba(255,255,255,.75);text-decoration:none;padding:.1rem .4rem;border-left:2px solid transparent;transition:.3s}
+  #menu a.active{color:var(--white);font-weight:600;border-left-color:var(--terra)}
+
+  /* ---------- Minaratul Masih (builds as you scroll) ---------- */
+  #minaret{position:fixed;right:2.5vw;bottom:0;height:78vh;width:auto;z-index:1;pointer-events:none;
+    filter:drop-shadow(0 6px 18px rgba(23,48,72,.35))}
   @media (max-width:700px){
     #menu{display:none}
-    #minaret{height:44vh;opacity:.35;right:-4vw}
-    section{padding:6vh 5vw}
+    #minaret{height:46vh;right:-2vw;opacity:.55}
+    section{padding:7vh 5vw 8vh}
+    .bigyear{top:9vh}
   }
 </style>
 </head>
 <body>
 <div id="progress"></div>
+<div id="bgs"></div>
 <nav id="menu" aria-label="Years"></nav>
 
-<!-- Minaret silhouette: the gold fill rises as you scroll -->
-<svg id="minaret" viewBox="0 0 100 400" aria-hidden="true">
+<!-- Minaratul Masih: faint outline always visible, solid white fills from the base as you scroll -->
+<svg id="minaret" viewBox="0 0 120 400" aria-hidden="true">
   <defs>
-    <clipPath id="mclip">
-      <path d="M50 4 L54 22 L54 30 L58 30 L58 40 L62 40 L62 70 L66 70 L66 80 L60 80 L62 160 L68 160 L68 172 L62 172 L64 260 L72 260 L72 274 L64 274 L66 380 L80 380 L80 400 L20 400 L20 380 L34 380 L36 274 L28 274 L28 260 L36 260 L38 172 L32 172 L32 160 L38 160 L40 80 L34 80 L34 70 L38 70 L38 40 L42 40 L42 30 L46 30 L46 22 Z"/>
-    </clipPath>
+    <symbol id="mshape" viewBox="0 0 120 400">
+      <!-- spire and finial -->
+      <rect x="59" y="6" width="2" height="30"/>
+      <circle cx="60" cy="26" r="2.2"/>
+      <path d="M56 40 L60 32 L64 40 Z"/>
+      <!-- dome -->
+      <path d="M38 78 Q38 52 60 42 Q82 52 82 78 Z"/>
+      <!-- cornice under dome -->
+      <path d="M30 78 L90 78 L86 86 L34 86 Z"/>
+      <!-- clock gallery -->
+      <rect x="36" y="86" width="48" height="26"/>
+      <!-- band -->
+      <rect x="33" y="112" width="54" height="6"/>
+      <!-- arched lantern -->
+      <rect x="38" y="118" width="44" height="26"/>
+      <!-- top balcony -->
+      <path d="M27 144 L93 144 L93 152 L88 158 L32 158 L27 152 Z"/>
+      <!-- upper shaft -->
+      <rect x="38" y="158" width="44" height="82"/>
+      <!-- middle balcony -->
+      <path d="M29 240 L91 240 L91 248 L86 254 L34 254 L29 248 Z"/>
+      <!-- lower shaft -->
+      <rect x="38" y="254" width="44" height="92"/>
+      <!-- base band -->
+      <rect x="31" y="346" width="58" height="16"/>
+      <!-- plinth -->
+      <rect x="35" y="362" width="50" height="38"/>
+    </symbol>
+    <clipPath id="buildclip"><rect id="buildrect" x="0" y="400" width="120" height="400"/></clipPath>
   </defs>
-  <g clip-path="url(#mclip)">
-    <rect x="0" y="0" width="100" height="400" fill="rgba(245,239,226,.08)"/>
-    <rect class="fill" x="0" y="0" width="100" height="400" fill="#d9b25f" style="transform-origin:50% 100%;transform:scaleY(0)"/>
+
+  <!-- ghost (unbuilt) -->
+  <use href="#mshape" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>
+
+  <!-- built part -->
+  <g clip-path="url(#buildclip)">
+    <use href="#mshape" fill="#ffffff"/>
+    <!-- details drawn in terracotta -->
+    <g fill="none" stroke="#b9573f" stroke-width="1.1">
+      <!-- clock -->
+      <circle cx="60" cy="99" r="8.5"/>
+      <path d="M60 99 L60 93.5 M60 99 L64 101"/>
+      <path d="M41 95 L46 99 L41 103 M79 95 L74 99 L79 103"/>
+      <!-- lantern arches -->
+      <path d="M42 144 V132 Q46 125 50 132 V144 M55 144 V131 Q60 123 65 131 V144 M70 144 V132 Q74 125 78 132 V144" fill="#b9573f"/>
+      <!-- balcony lines -->
+      <path d="M27 152 H93 M29 248 H91 M51 144 V158 M69 144 V158 M51 240 V254 M69 240 V254"/>
+      <!-- upper shaft lines -->
+      <path d="M38 163 H82 M38 167 H82 M38 171 H82"/>
+      <path d="M60 182 L57 189 L60 196 L63 189 Z" fill="#b9573f"/>
+      <rect x="52" y="204" width="16" height="8"/>
+      <path d="M53 240 V226 Q60 216 67 226 V240" fill="#b9573f"/>
+      <!-- lower shaft lines -->
+      <path d="M38 259 H82 M38 263 H82 M38 267 H82"/>
+      <path d="M60 280 L57 287 L60 294 L63 287 Z" fill="#b9573f"/>
+      <rect x="52" y="304" width="16" height="8"/>
+      <path d="M53 346 V330 Q60 320 67 330 V346" fill="#b9573f"/>
+      <!-- base -->
+      <path d="M50 346 V362 M70 346 V362 M35 370 H85 M35 376 H85 M35 382 H85 M35 388 H85"/>
+    </g>
   </g>
 </svg>
 
@@ -85,19 +162,18 @@
 <script>
 /*
   EVENTS
-  - Every event needs a real source in `src`. Where none has been confirmed yet,
-    src says "Source needed" and `verify: true` shows an orange "To verify" tag.
+  - `img`: background photo for the screen. Every photo must be logged in SOURCES.md
+    with its permission status. Screens without a photo show a sky-to-terracotta placeholder.
+  - Every event needs a real source in `src`. Until confirmed, src says "Source needed"
+    and `verify: true` shows a yellow "To verify" tag.
   - Do not publish until a Murrabi has checked all content.
 */
 const events = [
-  { id:"intro", year:"", kicker:"Qadian, Punjab", title:"Qadian: A Journey Through Time",
-    text:"From a village founded in 1530 to the centre of the Ahmadiyya Muslim Community. Scroll to travel through its story.",
-    fact:"", src:"", verify:false, intro:true },
-
   { id:"y1530", year:"1530", kicker:"Founding", title:"A village is born",
     text:"Mirza Hadi Beg arrives from Samarkand and founds a settlement called Islampur.",
     fact:"<b>The name:</b> Islampur → Islampur Qadi → Qadian.",
-    src:"Source needed", verify:true },
+    src:"Source needed", verify:true, first:true,
+    img:"images/darul-masih-aerial.jpg" },
 
   { id:"y1835", year:"1835", kicker:"Birth", title:"Birth of Hazrat Mirza Ghulam Ahmad (as)",
     text:"The Promised Messiah (as) is born in Qadian.",
@@ -151,50 +227,66 @@ const events = [
 
 const scroller = document.getElementById("scroller");
 const menu = document.getElementById("menu");
+const bgs = document.getElementById("bgs");
 
-events.forEach(e => {
+events.forEach((e, i) => {
+  // background layer
+  const bg = document.createElement("div");
+  bg.className = "bg" + (e.img ? "" : " placeholder");
+  if (e.img) bg.style.backgroundImage = `url("${e.img}")`;
+  bg.dataset.id = e.id;
+  bgs.appendChild(bg);
+
+  // screen
   const s = document.createElement("section");
   s.id = e.id;
-  const heading = e.intro ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`;
   s.innerHTML = `
-    ${e.year ? `<div class="bigyear">${e.year}</div>` : ""}
+    ${e.first ? `<div class="sitename">Qadian · A Journey Through Time</div>` : ""}
+    <div class="bigyear">${e.year}</div>
     <article class="card">
-      <div class="kicker">${e.kicker}</div>
-      ${e.year ? `<div class="year">${e.year}</div>` : ""}
-      ${heading}
+      <span class="kicker">${e.kicker}</span>
+      ${e.first ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`}
       <p class="text">${e.text}</p>
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
-      ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
-      ${e.verify ? `<div class="verify">To verify</div>` : ""}
-      ${e.src ? `<div class="src">Source: ${e.src}</div>` : ""}
+      ${e.cta ? `<a class="cta" href="#y1530">Start again</a>` : ""}
+      ${(e.src || e.verify) ? `<div class="meta">
+        ${e.verify ? `<span class="verify">To verify</span>` : ""}
+        ${e.src ? `<span class="src">Source: ${e.src}</span>` : ""}
+      </div>` : ""}
     </article>
-    ${e.intro ? `<div class="hint">Scroll ↓</div>` : ""}`;
+    ${e.first ? `<div class="hint">Scroll ↓</div>` : ""}`;
   scroller.appendChild(s);
-  if (e.year) {
-    const a = document.createElement("a");
-    a.href = "#" + e.id; a.textContent = e.year; a.dataset.id = e.id;
-    menu.appendChild(a);
-  }
+
+  const a = document.createElement("a");
+  a.href = "#" + e.id; a.textContent = e.year; a.dataset.id = e.id;
+  menu.appendChild(a);
 });
+
+function activate(id){
+  bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+  menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
+}
+activate(events[0].id);
 
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.classList.add("visible");
-      menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === en.target.id));
-    }
+    if (en.isIntersecting) { en.target.classList.add("visible"); activate(en.target.id); }
   });
 }, { root: scroller, threshold: 0.55 });
 scroller.querySelectorAll("section").forEach(s => io.observe(s));
 
+// progress bar + minaret builds from the base
 const bar = document.getElementById("progress");
-const fill = document.querySelector("#minaret .fill");
-scroller.addEventListener("scroll", () => {
+const buildrect = document.getElementById("buildrect");
+function onScroll(){
   const max = scroller.scrollHeight - scroller.clientHeight;
   const p = max > 0 ? scroller.scrollTop / max : 0;
   bar.style.width = (p * 100) + "%";
-  fill.style.transform = `scaleY(${p})`;
-}, { passive: true });
+  const shown = 0.08 + p * 0.92;           // base is always there
+  buildrect.setAttribute("y", 400 - shown * 400);
+}
+scroller.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 </script>
 </body>
 </html>

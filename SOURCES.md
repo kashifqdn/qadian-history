@@ -22,3 +22,4 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | File | Shows | Owner / source | Permission from | Date granted | Status |
 |------|-------|----------------|-----------------|--------------|--------|
+| images/darul-masih-aerial.jpg | Aerial view of the Darul Masih area, Qadian (placeholder background for 1530 screen) | Unknown; file name suggests it came from a website upload (qadian-aerial-view-scaled-e1634884562768.jpg) | Not yet requested | | **Permission needed: placeholder only** |
