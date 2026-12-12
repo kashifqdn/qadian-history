@@ -118,7 +118,7 @@
     .portrait figcaption{padding:.25rem .9rem .35rem}
   }
   /* book title pages */
-  .bg .photo.paper{background-position:50% 50%;transform:none;filter:brightness(.78) saturate(1.35)}
+  .bg .photo.study{background-position:72% 70%;transform:none;filter:none}
   .pages{position:relative;height:min(62vh,38rem,46vw);aspect-ratio:760/1180}
   .pages::before,.pages::after{content:"";position:absolute;inset:0;background:#d9bf8d;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.4);transform:rotate(3deg) translate(6px,4px)}
   .pages::after{background:#e2cb9c;transform:rotate(-2deg) translate(-4px,3px)}
@@ -130,6 +130,7 @@
   .tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   @media (max-width:700px){ .books .pages{height:24vh} .books figcaption b{display:none} .books .tabs{margin-top:.3rem} .portrait.books{height:40vh} }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
+  body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
   /* drawn map backgrounds */
   .bg.mapbg{background:#0b1a2e}
@@ -323,7 +324,7 @@ const events = [
     mapnote:"Background: Darul Masih, Qadian.",
     verify:false },
   { id:"y1880", year:"1880", kicker:"The book · 1880", title:"Barahin-e-Ahmadiyya", layout:"left",
-    photo:"images/barahin-pages-bg.jpg", photoClass:"paper",
+    photo:"images/writers-study.jpg", photoClass:"study",
     books:[
       { src:"images/barahin-part-1-title.jpg", tab:"Part 1", line:"Printed in 1880" },
       { src:"images/barahin-part-2-title.jpg", tab:"Part 2", line:"Printed in 1880" },
@@ -361,7 +362,7 @@ const events = [
       "“Introducing the Books of the Promised Messiah (as)”, <a href=\"https://www.alislam.org/articles/introducing-books-promised-messiah/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "“Dar-ul-Masih, Residence of the Messiah”, <i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 16."
     ],
-    mapnote:"Pictures: facsimiles of the original title pages, from the English editions on alislam.org.<br>The paper colour was added for this site.",
+    mapnote:"Pictures: facsimiles of the original title pages, from the English editions on alislam.org.<br>The paper colour was added for this site.<br>Background: an artist’s impression of a writer’s study, made for this site. It does not show the real Bait-ul-Fikr.",
     verify:false },
   { id:"y1889", year:"1889", kicker:"The Community begins", title:"The first Bai'at",
     text:"The first Bai'at (pledge of allegiance) is taken in Ludhiana, and the Ahmadiyya Muslim Community is founded.",
@@ -473,6 +474,7 @@ events.forEach((e, i) => {
 
 function activate(id){
   const ev = events.find(x => x.id === id);
+  document.body.classList.toggle("bookview", !!(ev && ev.books));
   document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books)));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));

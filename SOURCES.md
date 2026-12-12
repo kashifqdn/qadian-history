@@ -29,7 +29,7 @@ Fill in the source column from the books and references you use. Do not mark any
 | images/promised-messiah.jpg | Portrait of the Promised Messiah (as), framed on the 1835 screen | Supplied by Kashif (pm.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
 | images/darul-masih-courtyard.jpg | Darul Masih, Qadian: 1835 background (softened) | Supplied by Kashif (darulmasih.jpg); original source not recorded | Not yet requested | | **Source and permission needed** |
 | images/barahin-part-1-title.jpg to barahin-part-4-title.jpg | Original Urdu title pages of Barahin-e-Ahmadiyya, Parts 1–4 (1880, 1880, 1882, 1884) | Facsimiles in the official English editions on alislam.org (Parts 1 and 2, Part 3, Part 4; Islam International Publications). Paper colour added for this site; text unchanged | Not yet requested. The 1880s pages are very old, but the scans are from the official editions | | **Confirm permission with alislam.org / publisher** |
-| images/barahin-pages-bg.jpg | 1880 background, made from the same title pages. Cropped so the Quranic verse at the top of the pages is not cut or covered | As above | As above | | **Confirm permission** |
+| images/barahin-pages-bg.jpg | No longer used on the site (first version of the 1880 background) | As above | As above | | Not used |
 
 ## Audio and video
 
@@ -50,3 +50,4 @@ Fill in the source column from the books and references you use. Do not mark any
 |------|----------|---------|--------|
 | images/map-relief-nasa.jpg: NASA Blue Marble shaded relief and bathymetry, via NASA GIBS (layer BlueMarble_ShadedRelief_Bathymetry), lon 40–90°E, lat 14–44°N | 1530 background | NASA (public domain; credit "NASA Blue Marble") | OK (public domain) |
 | Route, pins and labels drawn on the map | 1530 background | Drawn for this site (original). Route via Kabul, Khyber Pass, Lahore and Delhi is illustrative; no historical route is recorded (confirmed by Kashif) | OK (original work) |
+| images/writers-study.jpg: a writer's study with an arched niche, oil lamp, inkpot, reed pens and books | 1880 background | Original computer-drawn scene made for this site. An artist's impression, not a picture of the real Bait-ul-Fikr | OK (original work) |
