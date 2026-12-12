@@ -28,5 +28,11 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | Item | Used for | Owner / source | Permission from | Date granted | Status |
 |------|----------|----------------|-----------------|--------------|--------|
-| Nazm "Khusha Naseeb Keh Tum Qadian" (https://www.youtube.com/watch?v=GDRvT6jgxq4) | Nazm player (plays only when the visitor taps; official YouTube embed, not downloaded) | MTA Nazms (YouTube) | Not yet requested | | **Permission needed** |
+| Nazm "Khusha Naseeb Keh Tum Qadian" (https://www.youtube.com/watch?v=GDRvT6jgxq4) | Nazm player (plays only when the visitor taps; official YouTube embed, not downloaded). Ask MTA for an audio file so the video can be hidden | MTA Nazms (YouTube) | Not yet requested | | **Permission needed** |
 | Drone clip, 3:28 to 3:33 of a video Kashif chose (link still to come) | Intro background video | Unknown until link received | Not yet requested | | **Waiting for link, permission needed** |
+
+## Emblems and logos
+
+| Item | Used for | Owner | Permission from | Date granted | Status |
+|------|----------|-------|-----------------|--------------|--------|
+| Minaratul Masih emblem of the Ahmadiyya Muslim Community (reference supplied by Kashif) | Shape of the top of the minaret drawing (dome, clock, ledge, arches) | Ahmadiyya Muslim Community | Not yet requested | | **Permission needed** |
