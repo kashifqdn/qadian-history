@@ -39,13 +39,10 @@
     font-size:clamp(6rem,min(34vw,30vh),24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
     text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
   section.visible .bigyear{opacity:.95;transform:none}
-  .urdu{position:absolute;top:-13vh;left:0;right:0;text-align:center;direction:rtl;font-family:"Noto Nastaliq Urdu",serif;
-    font-size:clamp(4rem,min(20vw,22vh),14rem);line-height:2.3;padding:0 .2em .5em;opacity:0;pointer-events:none;user-select:none;
-    /* frosted-glass white: soft, cloudy, never competes with the photo */
-    background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(225,234,242,.8) 60%,rgba(200,212,224,.7) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 4px 14px rgba(23,48,72,.18));transition:opacity 1.4s ease}
-  section.visible .urdu{opacity:.38}
+  .bigyear .an{position:relative}
+  .urdu{position:absolute;left:-.12em;right:-.02em;top:.02em;text-align:center;direction:rtl;
+    font-family:"Noto Nastaliq Urdu",serif;font-size:.2em;line-height:2.2;letter-spacing:0;
+    color:rgba(240,245,250,.6);text-shadow:0 1px 6px rgba(23,48,72,.25);pointer-events:none}
   .bigyear.word{font-size:clamp(4rem,min(22vw,24vh),16rem);top:8vh}
 
   .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
@@ -80,7 +77,8 @@
   /* YouTube background clip, scaled to cover the screen like a photo */
   .ytbg{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
   .ytbg.playing{opacity:1}
-  .ytbg iframe,.ytbg > div{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
+  .ytbg .ytlayer,.ytbg .ytlayer iframe{transition:opacity .7s ease}
+  .ytbg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
     transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 
   /* ---------- Nazm player ---------- */
@@ -256,8 +254,9 @@ events.forEach((e, i) => {
   s.id = e.id;
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
-    ${e.urdu ? `<div class="urdu" lang="ur">${e.urdu}</div>` : ""}
-    <div class="bigyear${e.first ? " word" : ""}">${e.year}</div>
+    <div class="bigyear${e.first ? " word" : ""}">${e.urdu
+      ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
+      : e.year}</div>
     <article class="card">
       <span class="kicker">${e.kicker}</span>
       ${e.first ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`}
@@ -304,7 +303,10 @@ function onScroll(){
 scroller.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ----- YouTube background clips (muted loop between start and end) -----
+// ----- YouTube background clips -----
+// Two muted players take turns: the hidden one starts just before the visible one
+// reaches the end, then they crossfade. Nothing ever pauses or ends on screen, so
+// YouTube's pause/replay overlay never appears. Clicks are blocked (pointer-events:none).
 if (ytClips.length) {
   const tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
@@ -312,21 +314,41 @@ if (ytClips.length) {
 }
 window.onYouTubeIframeAPIReady = () => {
   ytClips.forEach(c => {
-    const player = new YT.Player(c.el, {
-      videoId: c.id, host: "https://www.youtube-nocookie.com",
-      playerVars: { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3,
-                    start:c.start, end:c.end },
+    c.wrap.innerHTML = `<div class="ytlayer" id="${c.el}-a"></div><div class="ytlayer" id="${c.el}-b"></div>`;
+    const layers = [...c.wrap.querySelectorAll(".ytlayer")];
+    const vars = { autoplay:0, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3, start:c.start };
+    let ready = 0, front = 0, swapping = false;
+    const players = layers.map((l, i) => new YT.Player(l.id, {
+      videoId: c.id, host: "https://www.youtube-nocookie.com", playerVars: vars,
       events: {
-        onReady: ev => { ev.target.mute(); ev.target.playVideo(); },
+        onReady: ev => { ev.target.mute(); if (++ready === 2) begin(); },
         onStateChange: ev => {
-          if (ev.data === YT.PlayerState.PLAYING) { c.wrap.classList.add("playing"); showNazmButton(); }
-          if (ev.data === YT.PlayerState.ENDED) { ev.target.seekTo(c.start, true); ev.target.playVideo(); }
+          if (ev.data === YT.PlayerState.PLAYING && i === front) { c.wrap.classList.add("playing"); showNazmButton(); }
         }
       }
-    });
-    setInterval(() => {
-      if (player.getCurrentTime && player.getCurrentTime() >= c.end - 0.15) player.seekTo(c.start, true);
-    }, 200);
+    }));
+    const el = i => document.getElementById(`${c.el}-${"ab"[i]}`);
+    function begin(){
+      el(0).style.opacity = 1; el(1).style.opacity = 0;
+      players[0].seekTo(c.start, true); players[0].playVideo();
+      players[1].seekTo(c.start, true); players[1].pauseVideo();
+      setInterval(tick, 150);
+    }
+    function tick(){
+      const p = players[front], t = p.getCurrentTime ? p.getCurrentTime() : 0;
+      if (!swapping && t >= c.end - 1.1) {
+        swapping = true;
+        const back = 1 - front;
+        players[back].seekTo(c.start, true); players[back].playVideo();
+        setTimeout(() => {                        // crossfade once the back player is rolling
+          el(back).style.opacity = 1; el(front).style.opacity = 0;
+          setTimeout(() => {                      // park the old one out of sight
+            players[front].pauseVideo(); players[front].seekTo(c.start, true);
+            front = back; swapping = false;
+          }, 800);
+        }, 400);
+      }
+    }
   });
 };
 
