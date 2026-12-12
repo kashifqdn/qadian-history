@@ -23,3 +23,10 @@ Fill in the source column from the books and references you use. Do not mark any
 | File | Shows | Owner / source | Permission from | Date granted | Status |
 |------|-------|----------------|-----------------|--------------|--------|
 | images/darul-masih-aerial.jpg | Aerial view of the Darul Masih area, Qadian (placeholder background for 1530 screen) | Unknown; file name suggests it came from a website upload (qadian-aerial-view-scaled-e1634884562768.jpg) | Not yet requested | | **Permission needed: placeholder only** |
+
+## Audio and video
+
+| Item | Used for | Owner / source | Permission from | Date granted | Status |
+|------|----------|----------------|-----------------|--------------|--------|
+| Nazm "Khusha Naseeb Keh Tum Qadian" (https://www.youtube.com/watch?v=GDRvT6jgxq4) | Nazm player (plays only when the visitor taps; official YouTube embed, not downloaded) | MTA Nazms (YouTube) | Not yet requested | | **Permission needed** |
+| Drone clip, 3:28 to 3:33 of a video Kashif chose (link still to come) | Intro background video | Unknown until link received | Not yet requested | | **Waiting for link, permission needed** |

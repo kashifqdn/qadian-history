@@ -40,9 +40,10 @@
     text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
   section.visible .bigyear{opacity:.95;transform:none}
   .urdu{position:absolute;top:1vh;left:0;right:0;text-align:center;direction:rtl;font-family:"Noto Nastaliq Urdu",serif;
-    font-size:clamp(4rem,min(20vw,22vh),14rem);line-height:1.6;color:var(--white);opacity:0;pointer-events:none;user-select:none;
-    transition:opacity 1.4s ease}
-  section.visible .urdu{opacity:.28}
+    font-size:clamp(4rem,min(20vw,22vh),14rem);line-height:1.6;opacity:0;pointer-events:none;user-select:none;
+    background:linear-gradient(180deg,#f6dcc4 0%,#e3a07f 55%,#b9573f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(185,87,63,.35));transition:opacity 1.4s ease}
+  section.visible .urdu{opacity:.55}
   .bigyear.word{font-size:clamp(4rem,min(22vw,24vh),16rem);top:8vh}
 
   .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
@@ -73,6 +74,25 @@
   @keyframes bob{50%{transform:translateY(6px)}}
   .cta{display:inline-block;margin-top:1.1rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--terra);color:var(--white);font-weight:600;text-decoration:none}
 
+  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* ---------- Nazm player ---------- */
+  #nazm{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+  #nazmBtn{display:flex;align-items:center;gap:.55rem;padding:.6rem 1rem .6rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
+    background:rgba(185,87,63,.88);color:#fff;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,48,72,.35);
+    opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease,background .3s}
+  #nazmBtn.ready{opacity:1;transform:none}
+  #nazmBtn.ready:not(.playing){animation:glow 1.8s ease-in-out infinite}
+  #nazmBtn .ico{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.8rem}
+  #nazmBtn small{display:block;font-weight:400;font-size:.7rem;opacity:.85}
+  #nazmBtn.playing{background:rgba(23,48,72,.75)}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,.75),0 6px 24px rgba(23,48,72,.35)}
+                  50%{box-shadow:0 0 0 12px rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}}
+  #nazmPlayer{display:none;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.5);box-shadow:0 8px 30px rgba(23,48,72,.4)}
+  #nazmPlayer.open{display:block}
+  #nazmPlayer iframe{display:block;width:240px;height:135px;border:0}
+
   /* ---------- Progress bar & year menu ---------- */
   #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:6;transition:width .2s;
     background:linear-gradient(90deg,var(--sky-light),var(--terra))}
@@ -86,6 +106,7 @@
     filter:drop-shadow(0 6px 18px rgba(23,48,72,.35))}
   @media (max-width:700px){
     #menu{display:none}
+    #nazmPlayer iframe{width:200px;height:113px}
     #minaret{height:46vh;right:-2vw;opacity:.55}
     section{padding:7vh 5vw 8vh}
     .bigyear{top:9vh}
@@ -101,7 +122,7 @@
 <svg id="minaret" viewBox="0 0 140 480" aria-hidden="true">
   <defs>
     <symbol id="mshape" viewBox="0 0 140 480">
-      <rect x="69.2" y="2" width="1.6" height="26"/><ellipse cx="70" cy="18" rx="2" ry="3"/><ellipse cx="70" cy="25" rx="2.6" ry="2.4"/><ellipse cx="70" cy="30" rx="3.2" ry="2"/><path d="M61 40 Q70 29 79 40 Z"/><path d="M49 86 C36 80 35 50 53 42 C61 38 79 38 87 42 C105 50 104 80 91 86 Z"/><rect x="46" y="84" width="48" height="4" rx="1"/><path d="M28 88 L112 88 L101 99 L39 99 Z"/><rect x="44" y="99" width="52" height="28"/><rect x="42" y="127" width="56" height="5"/><rect x="44" y="132" width="52" height="26"/><rect x="30" y="158" width="80" height="11"/><rect x="27" y="169" width="86" height="4"/><path d="M30 173 L110 173 L100 186 L40 186 Z"/><rect x="40" y="186" width="60" height="76"/><rect x="30" y="262" width="80" height="11"/><rect x="27" y="273" width="86" height="4"/><path d="M30 277 L110 277 L100 290 L40 290 Z"/><rect x="40" y="290" width="60" height="78"/><rect x="30" y="368" width="80" height="11"/><rect x="27" y="379" width="86" height="4"/><path d="M30 383 L110 383 L100 396 L40 396 Z"/><rect x="40" y="396" width="60" height="50"/><path d="M34 446 L106 446 L114 480 L26 480 Z"/>
+      <rect x="69.2" y="2" width="1.6" height="26"/><ellipse cx="70" cy="18" rx="2" ry="3"/><ellipse cx="70" cy="25" rx="2.6" ry="2.4"/><ellipse cx="70" cy="30" rx="3.2" ry="2"/><path d="M61 40 Q70 29 79 40 Z"/><path d="M46 86 C27 80 26 49 52 41 C61 37 79 37 88 41 C114 49 113 80 94 86 Z"/><rect x="43" y="84" width="54" height="4" rx="1"/><path d="M30 88 L110 88 L102 93 L38 93 Z"/><rect x="44" y="93" width="52" height="34"/><rect x="42" y="127" width="56" height="5"/><rect x="44" y="132" width="52" height="26"/><rect x="30" y="158" width="80" height="11"/><rect x="27" y="169" width="86" height="4"/><path d="M30 173 L110 173 L100 186 L40 186 Z"/><rect x="40" y="186" width="60" height="76"/><rect x="30" y="262" width="80" height="11"/><rect x="27" y="273" width="86" height="4"/><path d="M30 277 L110 277 L100 290 L40 290 Z"/><rect x="40" y="290" width="60" height="78"/><rect x="30" y="368" width="80" height="11"/><rect x="27" y="379" width="86" height="4"/><path d="M30 383 L110 383 L100 396 L40 396 Z"/><rect x="40" y="396" width="60" height="50"/><rect x="40" y="446" width="60" height="34"/>
     </symbol>
     <clipPath id="buildclip"><rect id="buildrect" x="0" y="480" width="140" height="480"/></clipPath>
   </defs>
@@ -109,12 +130,21 @@
   <g clip-path="url(#buildclip)">
     <use href="#mshape" fill="#ffffff"/>
     <g fill="none" stroke="#b9573f" stroke-width="1">
-      <path d="M70 40 V85 M61 41 Q55 62 59 85 M79 41 Q85 62 81 85 M52 44 Q43 64 50 85 M88 44 Q97 64 90 85" stroke-width=".6"/><path d="M40 74 Q70 81 100 74" stroke-width=".6"/><path d="M30 90 H110" stroke-width=".7"/><circle cx="70" cy="113" r="9"/><path d="M70 113 V107 M70 113 L74 115"/><path d="M56 99 V127 M84 99 V127" stroke-width=".7"/><path d="M48 158 V146 Q52 139 56 146 V158 M64 158 V145 Q70 137 76 145 V158 M84 158 V146 Q88 139 92 146 V158" fill="#b9573f"/><path d="M58 132 V158 M82 132 V158" stroke-width=".7"/><path d="M30 158 V169 M40 158 V169 M50 158 V169 M60 158 V169 M70 158 V169 M80 158 V169 M90 158 V169 M100 158 V169 M110 158 V169 M30 158 H110" stroke-width=".7"/><path d="M30 159 L40 168 M40 159 L30 168 M40 159 L50 168 M50 159 L40 168 M50 159 L60 168 M60 159 L50 168 M60 159 L70 168 M70 159 L60 168 M70 159 L80 168 M80 159 L70 168 M80 159 L90 168 M90 159 L80 168 M90 159 L100 168 M100 159 L90 168 M100 159 L110 168 M110 159 L100 168" stroke-width=".4"/><path d="M34 173 Q35 182 38 185 M42 173 Q43 182 46 185 M50 173 Q51 182 54 185 M58 173 Q59 182 62 185 M66 173 Q67 182 70 185 M74 173 Q75 182 70 185 M82 173 Q83 182 78 185 M90 173 Q91 182 86 185 M98 173 Q99 182 94 185 M106 173 Q107 182 102 185" stroke-width=".6"/><path d="M27 173 H113" stroke-width=".7"/><rect x="40" y="186" width="13" height="76" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="186" width="13" height="76" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 186 V262 M87 186 V262" stroke-width=".7"/><path d="M40 191 H100 M40 195 H100" stroke-width=".6"/><path d="M70 208 L67 215 L70 222 L73 215 Z" fill="#b9573f"/><rect x="61" y="230" width="18" height="8"/><path d="M62 262 V246 Q70 235 78 246 V262" fill="#b9573f"/><path d="M30 262 V273 M40 262 V273 M50 262 V273 M60 262 V273 M70 262 V273 M80 262 V273 M90 262 V273 M100 262 V273 M110 262 V273 M30 262 H110" stroke-width=".7"/><path d="M30 263 L40 272 M40 263 L30 272 M40 263 L50 272 M50 263 L40 272 M50 263 L60 272 M60 263 L50 272 M60 263 L70 272 M70 263 L60 272 M70 263 L80 272 M80 263 L70 272 M80 263 L90 272 M90 263 L80 272 M90 263 L100 272 M100 263 L90 272 M100 263 L110 272 M110 263 L100 272" stroke-width=".4"/><path d="M34 277 Q35 286 38 289 M42 277 Q43 286 46 289 M50 277 Q51 286 54 289 M58 277 Q59 286 62 289 M66 277 Q67 286 70 289 M74 277 Q75 286 70 289 M82 277 Q83 286 78 289 M90 277 Q91 286 86 289 M98 277 Q99 286 94 289 M106 277 Q107 286 102 289" stroke-width=".6"/><path d="M27 277 H113" stroke-width=".7"/><rect x="40" y="290" width="13" height="78" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="290" width="13" height="78" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 290 V368 M87 290 V368" stroke-width=".7"/><path d="M40 295 H100 M40 299 H100" stroke-width=".6"/><path d="M70 312 L67 319 L70 326 L73 319 Z" fill="#b9573f"/><rect x="61" y="334" width="18" height="8"/><path d="M62 368 V352 Q70 341 78 352 V368" fill="#b9573f"/><path d="M30 368 V379 M40 368 V379 M50 368 V379 M60 368 V379 M70 368 V379 M80 368 V379 M90 368 V379 M100 368 V379 M110 368 V379 M30 368 H110" stroke-width=".7"/><path d="M30 369 L40 378 M40 369 L30 378 M40 369 L50 378 M50 369 L40 378 M50 369 L60 378 M60 369 L50 378 M60 369 L70 378 M70 369 L60 378 M70 369 L80 378 M80 369 L70 378 M80 369 L90 378 M90 369 L80 378 M90 369 L100 378 M100 369 L90 378 M100 369 L110 378 M110 369 L100 378" stroke-width=".4"/><path d="M34 383 Q35 392 38 395 M42 383 Q43 392 46 395 M50 383 Q51 392 54 395 M58 383 Q59 392 62 395 M66 383 Q67 392 70 395 M74 383 Q75 392 70 395 M82 383 Q83 392 78 395 M90 383 Q91 392 86 395 M98 383 Q99 392 94 395 M106 383 Q107 392 102 395" stroke-width=".6"/><path d="M27 383 H113" stroke-width=".7"/><rect x="40" y="396" width="13" height="50" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="396" width="13" height="50" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 396 V446 M87 396 V446" stroke-width=".7"/><path d="M40 401 H100 M40 405 H100" stroke-width=".6"/><path d="M70 418 L67 425 L70 432 L73 425 Z" fill="#b9573f"/><rect x="61" y="440" width="18" height="8"/><rect x="60" y="412" width="20" height="9"/><path d="M50 446 L46 480 M90 446 L94 480 M30 463 H110" stroke-width=".7"/><path d="M62 480 V464 Q70 455 78 464 V480"/>
+      <path d="M70 40 V85 M61 41 Q55 62 59 85 M79 41 Q85 62 81 85 M49 45 Q37 64 47 85 M91 45 Q103 64 93 85" stroke-width=".6"/><path d="M33 74 Q70 82 107 74" stroke-width=".6"/><path d="M32 89.5 H108" stroke-width=".6"/><circle cx="70" cy="113" r="9"/><path d="M70 113 V107 M70 113 L74 115"/><path d="M56 93 V127 M84 93 V127" stroke-width=".7"/><path d="M48 158 V146 Q52 139 56 146 V158 M64 158 V145 Q70 137 76 145 V158 M84 158 V146 Q88 139 92 146 V158" fill="#b9573f"/><path d="M58 132 V158 M82 132 V158" stroke-width=".7"/><path d="M30 158 V169 M40 158 V169 M50 158 V169 M60 158 V169 M70 158 V169 M80 158 V169 M90 158 V169 M100 158 V169 M110 158 V169 M30 158 H110" stroke-width=".7"/><path d="M30 159 L40 168 M40 159 L30 168 M40 159 L50 168 M50 159 L40 168 M50 159 L60 168 M60 159 L50 168 M60 159 L70 168 M70 159 L60 168 M70 159 L80 168 M80 159 L70 168 M80 159 L90 168 M90 159 L80 168 M90 159 L100 168 M100 159 L90 168 M100 159 L110 168 M110 159 L100 168" stroke-width=".4"/><path d="M34 173 Q35 182 38 185 M42 173 Q43 182 46 185 M50 173 Q51 182 54 185 M58 173 Q59 182 62 185 M66 173 Q67 182 70 185 M74 173 Q75 182 70 185 M82 173 Q83 182 78 185 M90 173 Q91 182 86 185 M98 173 Q99 182 94 185 M106 173 Q107 182 102 185" stroke-width=".6"/><path d="M27 173 H113" stroke-width=".7"/><rect x="40" y="186" width="13" height="76" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="186" width="13" height="76" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 186 V262 M87 186 V262" stroke-width=".7"/><path d="M40 191 H100 M40 195 H100" stroke-width=".6"/><path d="M70 208 L67 215 L70 222 L73 215 Z" fill="#b9573f"/><rect x="61" y="230" width="18" height="8"/><path d="M62 262 V246 Q70 235 78 246 V262" fill="#b9573f"/><path d="M30 262 V273 M40 262 V273 M50 262 V273 M60 262 V273 M70 262 V273 M80 262 V273 M90 262 V273 M100 262 V273 M110 262 V273 M30 262 H110" stroke-width=".7"/><path d="M30 263 L40 272 M40 263 L30 272 M40 263 L50 272 M50 263 L40 272 M50 263 L60 272 M60 263 L50 272 M60 263 L70 272 M70 263 L60 272 M70 263 L80 272 M80 263 L70 272 M80 263 L90 272 M90 263 L80 272 M90 263 L100 272 M100 263 L90 272 M100 263 L110 272 M110 263 L100 272" stroke-width=".4"/><path d="M34 277 Q35 286 38 289 M42 277 Q43 286 46 289 M50 277 Q51 286 54 289 M58 277 Q59 286 62 289 M66 277 Q67 286 70 289 M74 277 Q75 286 70 289 M82 277 Q83 286 78 289 M90 277 Q91 286 86 289 M98 277 Q99 286 94 289 M106 277 Q107 286 102 289" stroke-width=".6"/><path d="M27 277 H113" stroke-width=".7"/><rect x="40" y="290" width="13" height="78" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="290" width="13" height="78" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 290 V368 M87 290 V368" stroke-width=".7"/><path d="M40 295 H100 M40 299 H100" stroke-width=".6"/><path d="M70 312 L67 319 L70 326 L73 319 Z" fill="#b9573f"/><rect x="61" y="334" width="18" height="8"/><path d="M62 368 V352 Q70 341 78 352 V368" fill="#b9573f"/><path d="M30 368 V379 M40 368 V379 M50 368 V379 M60 368 V379 M70 368 V379 M80 368 V379 M90 368 V379 M100 368 V379 M110 368 V379 M30 368 H110" stroke-width=".7"/><path d="M30 369 L40 378 M40 369 L30 378 M40 369 L50 378 M50 369 L40 378 M50 369 L60 378 M60 369 L50 378 M60 369 L70 378 M70 369 L60 378 M70 369 L80 378 M80 369 L70 378 M80 369 L90 378 M90 369 L80 378 M90 369 L100 378 M100 369 L90 378 M100 369 L110 378 M110 369 L100 378" stroke-width=".4"/><path d="M34 383 Q35 392 38 395 M42 383 Q43 392 46 395 M50 383 Q51 392 54 395 M58 383 Q59 392 62 395 M66 383 Q67 392 70 395 M74 383 Q75 392 70 395 M82 383 Q83 392 78 395 M90 383 Q91 392 86 395 M98 383 Q99 392 94 395 M106 383 Q107 392 102 395" stroke-width=".6"/><path d="M27 383 H113" stroke-width=".7"/><rect x="40" y="396" width="13" height="50" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="396" width="13" height="50" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 396 V446 M87 396 V446" stroke-width=".7"/><path d="M40 401 H100 M40 405 H100" stroke-width=".6"/><path d="M70 418 L67 425 L70 432 L73 425 Z" fill="#b9573f"/><rect x="61" y="440" width="18" height="8"/><rect x="60" y="412" width="20" height="9"/><rect x="40" y="446" width="13" height="34" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="446" width="13" height="34" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 446 V480 M87 446 V480 M40 450 H100" stroke-width=".7"/><path d="M62 480 V464 Q70 455 78 464 V480"/>
     </g>
   </g>
 </svg>
 
 <main id="scroller"></main>
+
+<!-- Nazm: silent by default; the visitor taps to play. Uses the official YouTube embed (visible player), no download. -->
+<div id="nazm">
+  <div id="nazmPlayer"></div>
+  <button id="nazmBtn" type="button" aria-pressed="false">
+    <span class="ico">▶</span>
+    <span><span class="lbl">Play nazm</span><small>Khusha Naseeb Keh Tum Qadian</small></span>
+  </button>
+</div>
 
 <script>
 /*
@@ -131,7 +161,8 @@ const events = [
     text2:"Know the story behind every street, mosque and minaret before you plan your visit, so each place means more when you are there.",
     fact:"<b>How to explore:</b> scroll to travel through time, or tap a year on the left.",
     src:"", verify:false, first:true,
-    img:"images/darul-masih-aerial.jpg" },
+    img:"images/darul-masih-aerial.jpg",
+    video:"" /* e.g. "video/qadian-drone.mp4" once the approved clip is ready */ },
 
   { id:"y1530", year:"1530", kicker:"Founding", title:"A village is born",
     text:"Mirza Hadi Beg arrives from Samarkand and founds a settlement called Islampur.",
@@ -197,6 +228,12 @@ events.forEach((e, i) => {
   const bg = document.createElement("div");
   bg.className = "bg" + (e.img ? "" : " placeholder");
   if (e.img) bg.style.backgroundImage = `url("${e.img}")`;
+  if (e.video) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: e.video, muted: true, loop: true, autoplay: true, playsInline: true, poster: e.img || "" });
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    bg.appendChild(v);
+  }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
 
@@ -252,6 +289,34 @@ function onScroll(){
 }
 scroller.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// ----- Nazm player -----
+const NAZM_ID = "GDRvT6jgxq4";   // MTA Nazms, "Khusha Naseeb Keh Tum Qadian"
+const nazmBtn = document.getElementById("nazmBtn");
+const nazmPlayer = document.getElementById("nazmPlayer");
+function showNazmButton(){ nazmBtn.classList.add("ready"); }
+// Show the highlighted button once the opening background (video or photo) has loaded
+(function(){
+  const first = events[0];
+  const v = bgs.querySelector(".bg video");
+  if (v) { v.addEventListener("canplay", showNazmButton, { once: true }); }
+  else if (first.img) { const im = new Image(); im.onload = im.onerror = showNazmButton; im.src = first.img; }
+  else showNazmButton();
+  setTimeout(showNazmButton, 4000); // never leave it hidden
+})();
+nazmBtn.addEventListener("click", () => {
+  const playing = nazmBtn.classList.toggle("playing");
+  nazmBtn.setAttribute("aria-pressed", playing);
+  nazmBtn.querySelector(".ico").textContent = playing ? "❚❚" : "▶";
+  nazmBtn.querySelector(".lbl").textContent = playing ? "Stop nazm" : "Play nazm";
+  if (playing) {
+    nazmPlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${NAZM_ID}?autoplay=1&rel=0&playsinline=1"
+      title="Nazm: Khusha Naseeb Keh Tum Qadian" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    nazmPlayer.classList.add("open");
+  } else {
+    nazmPlayer.innerHTML = ""; nazmPlayer.classList.remove("open");
+  }
+});
 </script>
 </body>
 </html>
