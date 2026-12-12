@@ -85,6 +85,13 @@
   section.left ul.points li{font-size:1.02rem;line-height:1.7}
   section.left ul.points{gap:.75rem;margin-top:1.1rem}
   section.left .fact{margin-top:1.1rem}
+  .story{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.22)}
+  .storylabel{font:600 .72rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);opacity:.85}
+  .story h3{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.45rem;line-height:1.2;color:#fff;margin:1rem 0 .3rem}
+  .story p{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.94);text-wrap:pretty}
+  ol.sources a{color:var(--sand)}
+  /* a hint that the card scrolls */
+  .scrollhint{position:sticky;bottom:-1px;margin:0 -1.5rem -1.3rem;padding:1.6rem 0 .7rem;text-align:center;font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);background:linear-gradient(transparent,rgba(30,45,65,.75));pointer-events:none;transition:opacity .4s}
   section.left ol.sources,section.left .mapnote{font-size:.8rem;line-height:1.6}
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   #minaret{transition:opacity .8s}
@@ -226,8 +233,20 @@ const events = [
       "<b>The name:</b> Islampur → Islampur Qazi → Qazi → Qadian, the town of the Qazi.<sup class=ref>1,2</sup>"
     ],
     fact:"<b>Did you know?</b> The “z” in Qazi is often said as “d”. Over time, Qazi became Qadian.<sup class=ref>1</sup>",
+    story:[
+      { h:"A family of brave nobles",
+        p:"The family belonged to the Barlas tribe, which ruled the area of Kish, near Samarkand, for about 200 years. <i>Barlas</i> is an Iranian word meaning “a brave man of noble stock.” In India the family became known as Mughals.<sup class=ref>1</sup>" },
+      { h:"Welcomed by the Emperor",
+        p:"Mirza Hadi Beg may have left Samarkand because of troubles at home. Emperor Babur received him with great respect. Because he came from a ruling family, the Emperor gave him land (a <i>jagir</i>) and made him the Qazi of the area. An old history of Punjab families calls him “a man of some learning.”<sup class=ref>1</sup>" },
+      { h:"From empty land to a town",
+        p:"The land he chose was flat and empty, with no one living there. Over the centuries the name changed step by step: Islampur, Islampur Qazi Majhi, Qazi Majhi, Qazi, and finally Qadian. The town became the centre of a small state of villages.<sup class=ref>2</sup>" },
+      { h:"A walled town",
+        p:"In later years Qadian was protected by a wall about 20 feet high and wide enough for three bullock carts side by side. It had four gates, and towers on the wall held about 1,000 guards. Much later, the guest house, the clinic of Hazrat Hakeem Nooruddin (ra) and the press were built on the remains of this wall.<sup class=ref>2</sup>" },
+      { h:"Home for 300 years",
+        p:"Qadian stayed the family’s home. Even far from Delhi, members of the family held important posts under the Mughal emperors. In 1802 the Ramgarhia Sikhs took the town and the family had to leave, but they were brought back around 1833–35. Soon after, in 1835, the Promised Messiah (as) was born here.<sup class=ref>1,2</sup>" }
+    ],
     sources:[
-      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), pp. 8–9 and 15.",
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), pp. 8–9 and 15–16. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "“First Abode of the Ahmadiyya Khilafat: Qadian”, <i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 12."
     ],
     mapnote:"Map: NASA Blue Marble relief (public domain).<br>The route is illustrative: no historical route is recorded.",
@@ -325,6 +344,7 @@ events.forEach((e, i) => {
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
+      ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
       ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
@@ -388,7 +408,16 @@ function fitMaps(){
     m.setAttribute("viewBox", `${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`);
   });
 }
-fitMaps(); addEventListener("resize", fitMaps); addEventListener("load", fitMaps);
+fitMaps(); addEventListener("resize", fitMaps);
+
+// "Scroll for more" hint on long cards; fades once the reader nears the end
+document.querySelectorAll("section.left .card").forEach(card => {
+  const hint = document.createElement("div");
+  hint.className = "scrollhint"; hint.textContent = "Scroll for the full story ↓";
+  card.appendChild(hint);
+  const upd = () => { hint.style.opacity = card.scrollHeight - card.clientHeight - card.scrollTop < 60 ? 0 : 1; };
+  card.addEventListener("scroll", upd, { passive:true }); addEventListener("resize", upd); setTimeout(upd, 300);
+}); addEventListener("load", fitMaps);
 
 // ----- YouTube background clips -----
 // Two muted players take turns: the hidden one starts just before the visible one
