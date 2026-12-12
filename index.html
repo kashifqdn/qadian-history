@@ -39,11 +39,13 @@
     font-size:clamp(6rem,min(34vw,30vh),24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
     text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
   section.visible .bigyear{opacity:.95;transform:none}
-  .urdu{position:absolute;top:-5vh;left:0;right:0;text-align:center;direction:rtl;font-family:"Noto Nastaliq Urdu",serif;
+  .urdu{position:absolute;top:-13vh;left:0;right:0;text-align:center;direction:rtl;font-family:"Noto Nastaliq Urdu",serif;
     font-size:clamp(4rem,min(20vw,22vh),14rem);line-height:2.3;padding:0 .2em .5em;opacity:0;pointer-events:none;user-select:none;
-    background:linear-gradient(180deg,#f6dcc4 0%,#e3a07f 55%,#b9573f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 2px 10px rgba(185,87,63,.35));transition:opacity 1.4s ease}
-  section.visible .urdu{opacity:.32}
+    /* frosted-glass white: soft, cloudy, never competes with the photo */
+    background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(225,234,242,.8) 60%,rgba(200,212,224,.7) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 4px 14px rgba(23,48,72,.18));transition:opacity 1.4s ease}
+  section.visible .urdu{opacity:.38}
   .bigyear.word{font-size:clamp(4rem,min(22vw,24vh),16rem);top:8vh}
 
   .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
