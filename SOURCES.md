@@ -7,7 +7,7 @@ Fill in the source column from the books and references you use. Do not mark any
 
 | Year | Event | Claim to check | Source (book, page) | Status |
 |------|-------|----------------|---------------------|--------|
-| 1530 | Founding by Mirza Hadi Beg | From Samarkand; Islampur → Islampur Qadi → Qadian | | To verify |
+| 1530 | Founding by Mirza Hadi Beg | From Samarkand (Barlas Mughals); came in Babur's time with ~200 people; stayed in Delhi; settled ~70 miles from Lahore, Beas ~9 miles away; appointed Qazi; Islampur → Islampur Qazi → Qazi → Qadian | A. R. Dard, *Life of Ahmad* (IIP 2008) pp. 8–9, 15; *Al-Nahl* Vol. 19 No. 1 (2008) p. 12 | Sourced. Note: books differ on the number of villages (70 / ~200 / several hundred) |
 | 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Date 13 Feb 1835 | | To verify |
 | 1889 | First Bai'at | Ludhiana, 23 March 1889 | | To verify |
 | 1891 | First Jalsa Salana | 27 Dec 1891, Masjid Aqsa, 75 attendees | | To verify |
@@ -36,3 +36,9 @@ Fill in the source column from the books and references you use. Do not mark any
 | Item | Used for | Owner | Permission from | Date granted | Status |
 |------|----------|-------|-----------------|--------------|--------|
 | Minaratul Masih emblem of the Ahmadiyya Muslim Community (reference supplied by Kashif) | Shape of the top of the minaret drawing (dome, clock, ledge, arches) | Ahmadiyya Muslim Community | Not yet requested | | **Permission needed** |
+
+## Maps and drawings
+
+| Item | Used for | Made by | Status |
+|------|----------|---------|--------|
+| Map: Samarkand to Qadian (inline SVG in index.html) | 1530 background | Drawn for this site (original). Route via Kabul and the Khyber Pass is illustrative; the books record only Samarkand, a stay in Delhi, then Qadian | OK (original work) |
