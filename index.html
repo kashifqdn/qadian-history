@@ -75,6 +75,11 @@
   .cta{display:inline-block;margin-top:1.1rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--terra);color:var(--white);font-weight:600;text-decoration:none}
 
   .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* YouTube background clip, scaled to cover the screen like a photo */
+  .ytbg{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  .ytbg.playing{opacity:1}
+  .ytbg iframe,.ytbg > div{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
+    transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 
   /* ---------- Nazm player ---------- */
   #nazm{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
@@ -154,6 +159,7 @@
     and `verify: true` shows a yellow "To verify" tag.
   - Do not publish until a Murrabi has checked all content.
 */
+const ytClips = [];
 const events = [
   { id:"intro", year:"Qadian", menu:"Start", urdu:"قادیان", kicker:"Welcome", title:"A Journey Through Time",
     text:"Dive into the history and key milestones of the blessed town of Qadian, from its founding in 1530 to today.",
@@ -161,7 +167,8 @@ const events = [
     fact:"<b>How to explore:</b> scroll to travel through time, or tap a year on the left.",
     src:"", verify:false, first:true,
     img:"images/darul-masih-aerial.jpg",
-    video:"" /* e.g. "video/qadian-drone.mp4" once the approved clip is ready */ },
+    video:"", /* a local file, e.g. "video/qadian-drone.mp4", once MTA approves one */
+    yt:{ id:"rxaH3GXx3Nc", start:208, end:213 } /* MTA "Mosques Of Qadian", 3:28 to 3:33, muted loop */ },
 
   { id:"y1530", year:"1530", kicker:"Founding", title:"A village is born",
     text:"Mirza Hadi Beg arrives from Samarkand and founds a settlement called Islampur.",
@@ -232,6 +239,12 @@ events.forEach((e, i) => {
     Object.assign(v, { src: e.video, muted: true, loop: true, autoplay: true, playsInline: true, poster: e.img || "" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
     bg.appendChild(v);
+  } else if (e.yt) {
+    const wrap = document.createElement("div");
+    wrap.className = "ytbg";
+    wrap.innerHTML = `<div id="yt-${e.id}"></div>`;
+    bg.appendChild(wrap);
+    ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap });
   }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
@@ -288,6 +301,32 @@ function onScroll(){
 }
 scroller.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// ----- YouTube background clips (muted loop between start and end) -----
+if (ytClips.length) {
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady = () => {
+  ytClips.forEach(c => {
+    const player = new YT.Player(c.el, {
+      videoId: c.id, host: "https://www.youtube-nocookie.com",
+      playerVars: { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3,
+                    start:c.start, end:c.end },
+      events: {
+        onReady: ev => { ev.target.mute(); ev.target.playVideo(); },
+        onStateChange: ev => {
+          if (ev.data === YT.PlayerState.PLAYING) { c.wrap.classList.add("playing"); showNazmButton(); }
+          if (ev.data === YT.PlayerState.ENDED) { ev.target.seekTo(c.start, true); ev.target.playVideo(); }
+        }
+      }
+    });
+    setInterval(() => {
+      if (player.getCurrentTime && player.getCurrentTime() >= c.end - 0.15) player.seekTo(c.start, true);
+    }, 200);
+  });
+};
 
 // ----- Nazm player -----
 const NAZM_ID = "GDRvT6jgxq4";   // MTA Nazms, "Khusha Naseeb Keh Tum Qadian"
