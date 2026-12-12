@@ -36,9 +36,10 @@
           align-items:center;justify-content:flex-end;padding:8vh 6vw 10vh;overflow:hidden}
 
   .bigyear{position:absolute;top:6vh;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
-    font-size:clamp(8rem,34vw,24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
+    font-size:clamp(6rem,min(34vw,30vh),24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
     text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
   section.visible .bigyear{opacity:.95;transform:none}
+  .bigyear.word{font-size:clamp(4rem,min(22vw,24vh),16rem);top:8vh}
 
   .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--white);text-shadow:0 1px 8px rgba(23,48,72,.5)}
@@ -95,14 +96,19 @@
 <svg id="minaret" viewBox="0 0 120 400" aria-hidden="true">
   <defs>
     <symbol id="mshape" viewBox="0 0 120 400">
-      <!-- spire and finial -->
-      <rect x="59" y="6" width="2" height="30"/>
-      <circle cx="60" cy="26" r="2.2"/>
-      <path d="M56 40 L60 32 L64 40 Z"/>
-      <!-- dome -->
-      <path d="M38 78 Q38 52 60 42 Q82 52 82 78 Z"/>
-      <!-- cornice under dome -->
-      <path d="M30 78 L90 78 L86 86 L34 86 Z"/>
+      <!-- finial: spike with stacked beads -->
+      <rect x="59.2" y="4" width="1.6" height="22"/>
+      <ellipse cx="60" cy="20" rx="2" ry="3"/>
+      <ellipse cx="60" cy="27" rx="2.6" ry="2.4"/>
+      <ellipse cx="60" cy="32" rx="3.2" ry="2"/>
+      <!-- lotus cap on top of dome -->
+      <path d="M51 42 Q60 31 69 42 Z"/>
+      <!-- onion dome: round and full, wider than its neck -->
+      <path d="M44 77 C30 73 29 52 45 45 C52 41 68 41 75 45 C91 52 90 73 76 77 Z"/>
+      <!-- dome neck ring -->
+      <rect x="42" y="75" width="36" height="4" rx="1"/>
+      <!-- wide overhanging cornice under dome -->
+      <path d="M25 79 L95 79 L88 87 L32 87 Z"/>
       <!-- clock gallery -->
       <rect x="36" y="86" width="48" height="26"/>
       <!-- band -->
@@ -133,6 +139,9 @@
     <use href="#mshape" fill="#ffffff"/>
     <!-- details drawn in terracotta -->
     <g fill="none" stroke="#b9573f" stroke-width="1.1">
+      <!-- dome ribs -->
+      <path d="M60 42 V75 M51 43 Q46 58 50 75 M69 43 Q74 58 70 75 M44 46 Q36 60 43 75 M76 46 Q84 60 77 75" stroke-width=".6"/>
+      <path d="M33 68 Q60 74 87 68" stroke-width=".6"/>
       <!-- clock -->
       <circle cx="60" cy="99" r="8.5"/>
       <path d="M60 99 L60 93.5 M60 99 L64 101"/>
@@ -169,11 +178,17 @@
   - Do not publish until a Murrabi has checked all content.
 */
 const events = [
+  { id:"intro", year:"Qadian", menu:"Start", kicker:"Welcome", title:"A Journey Through Time",
+    text:"Dive into the history and key milestones of the blessed town of Qadian, from its founding in 1530 to today.",
+    text2:"Know the story behind every street, mosque and minaret before you plan your visit, so each place means more when you are there.",
+    fact:"<b>How to explore:</b> scroll to travel through time, or tap a year on the left.",
+    src:"", verify:false, first:true,
+    img:"images/darul-masih-aerial.jpg" },
+
   { id:"y1530", year:"1530", kicker:"Founding", title:"A village is born",
     text:"Mirza Hadi Beg arrives from Samarkand and founds a settlement called Islampur.",
     fact:"<b>The name:</b> Islampur → Islampur Qadi → Qadian.",
-    src:"Source needed", verify:true, first:true,
-    img:"images/darul-masih-aerial.jpg" },
+    src:"Source needed", verify:true },
 
   { id:"y1835", year:"1835", kicker:"Birth", title:"Birth of Hazrat Mirza Ghulam Ahmad (as)",
     text:"The Promised Messiah (as) is born in Qadian.",
@@ -241,14 +256,15 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   s.innerHTML = `
-    ${e.first ? `<div class="sitename">Qadian · A Journey Through Time</div>` : ""}
-    <div class="bigyear">${e.year}</div>
+    ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
+    <div class="bigyear${e.first ? " word" : ""}">${e.year}</div>
     <article class="card">
       <span class="kicker">${e.kicker}</span>
       ${e.first ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`}
       <p class="text">${e.text}</p>
+      ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
-      ${e.cta ? `<a class="cta" href="#y1530">Start again</a>` : ""}
+      ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
       ${(e.src || e.verify) ? `<div class="meta">
         ${e.verify ? `<span class="verify">To verify</span>` : ""}
         ${e.src ? `<span class="src">Source: ${e.src}</span>` : ""}
@@ -258,7 +274,7 @@ events.forEach((e, i) => {
   scroller.appendChild(s);
 
   const a = document.createElement("a");
-  a.href = "#" + e.id; a.textContent = e.year; a.dataset.id = e.id;
+  a.href = "#" + e.id; a.textContent = e.menu || e.year; a.dataset.id = e.id;
   menu.appendChild(a);
 });
 
