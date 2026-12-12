@@ -129,6 +129,36 @@
   .tabs button[aria-pressed=true]{background:var(--terra);border-color:var(--terra)}
   .tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   @media (max-width:700px){ .books .pages{height:24vh} .books figcaption b{display:none} .books .tabs{margin-top:.3rem} .portrait.books{height:40vh} }
+  /* 1889: map with two pins, and framed photos on the right */
+  .map89{position:absolute;inset:0;width:100%;height:100%}
+  .map89 image{filter:brightness(1.14) saturate(1.2)}
+  .bg.m89::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,46,.5),rgba(11,26,46,.08) 55%,rgba(11,26,46,.3))}
+  .mk{position:absolute;z-index:1;width:0;height:0}
+  .mk .pn{position:absolute;left:-19px;bottom:-2px;width:38px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+  .mk .tg{position:absolute;left:24px;bottom:16px;display:flex;align-items:center;gap:.5rem;white-space:nowrap;font:700 1.55rem/1 "Cormorant Garamond",serif;color:#fff;background:rgba(58,23,18,.88);border:1.5px solid rgba(241,220,203,.75);border-radius:12px;padding:.5rem .8rem .55rem .65rem}
+  .mk.left .tg{left:auto;right:24px;background:rgba(29,43,61,.9)}
+  .mk .fl{width:1.9rem;flex:none}
+  .mk .halo{position:absolute;left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:radial-gradient(rgba(255,138,106,.75),rgba(255,138,106,0) 70%)}
+  .shots{position:absolute;z-index:1;top:0;bottom:0;right:3vw;width:min(22vw,21rem);display:flex;flex-direction:column;justify-content:center;gap:1.4rem;opacity:0;transform:translateY(24px);transition:opacity 1s .3s,transform 1s .3s}
+  section.visible .shots{opacity:1;transform:none}
+  .shot{margin:0;padding:8px 8px 0;border-radius:10px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 18px 45px rgba(0,0,0,.5)}
+  .shot .pic{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#222}
+  .shot.house .pic{aspect-ratio:540/566;max-height:40vh;width:100%}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+  .shot.house img{object-position:30% 100%}
+  .shot img.on{opacity:1}
+  .shot figcaption{margin:0 -8px;padding:.5rem .7rem .65rem;text-align:center;color:#fff;background:rgba(34,38,54,.94);border-radius:0 0 10px 10px;margin-top:8px}
+  .shot b{display:block;font:700 1.2rem/1.2 "Cormorant Garamond",serif}
+  .shot span{font-size:.74rem;letter-spacing:.03em;color:var(--sand)}
+  @media (max-width:1200px){ .shots{right:2vw} .mk .tg{font-size:1.15rem;padding:.35rem .55rem .4rem .45rem} .mk .fl{width:1.4rem} .mk .pn{width:30px;left:-15px} .mk .tg{left:19px;bottom:12px} .mk.left .tg{right:19px} .shot b{font-size:1rem} .shot span{font-size:.66rem} }
+  @media (max-width:700px){
+    .shots{right:3vw;top:1.5vh;bottom:auto;height:42vh;width:34vw;gap:.7rem}
+    .shot{padding:4px 4px 0} .shot figcaption{margin:4px -4px 0;padding:.25rem .2rem .35rem}
+    .shot.house .pic{max-height:13vh} .shot b{font-size:.82rem} .shot span{display:none}
+    .shot .tabs{margin-top:.25rem;gap:.25rem} .shot .tabs button{font-size:.62rem;padding:.3rem .45rem}
+    .mk .tg{font-size:1rem}
+    .bg.m89::after{background:linear-gradient(180deg,rgba(11,26,46,.1) 0,rgba(11,26,46,.1) 34%,#0b1a2e 54%)}
+  }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -250,6 +280,8 @@ const MAP_1530 = `<svg class="map" viewBox="0 0 2400 1440" data-mobile-viewbox="
 <radialGradient id="qGlow"><stop offset="0" stop-color="#ff8a6a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/></radialGradient>
 <mask id="routeMask"><path class="routeDraw" pathLength="1" d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></mask>
 </defs><image href="images/map-relief-nasa.jpg" x="0" y="0" width="2400" height="1440" preserveAspectRatio="none" class="relief"/><rect x="-1400" y="-400" width="1400" height="2240" fill="#0b1a2e"/><rect x="0" y="0" width="260" height="1440" fill="url(#edgeFade)"/><rect x="-1400" y="1440" width="3800" height="400" fill="#0b1a2e"/><rect x="-1400" y="-400" width="3800" height="400" fill="#0b1a2e"/><rect width="2400" height="1440" fill="url(#leftShade)"/><rect width="2400" height="1440" fill="url(#vig)"/><text x="1354" y="389" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HINDU KUSH</text><text x="1944" y="595" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="14" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HIMALAYA</text><text x="1584" y="643" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">PUNJAB</text><text x="1133" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">TRANSOXIANA</text><text x="1128" y="1176" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="12" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">ARABIAN SEA</text><g mask="url(#routeMask)"><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#ffd9b0" stroke-opacity=".45" stroke-width="10" filter="url(#glow)"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="rgba(40,18,10,.55)" stroke-width="12" stroke-dasharray="30 18" stroke-linecap="round"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="30 18" stroke-linecap="round"/></g><g class="stop"><circle cx="1401" cy="455" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1381" y="464" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Kabul</text></g><g class="stop"><circle cx="1493" cy="475" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1513" y="484" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Khyber Pass</text></g><g class="stop"><circle cx="1649" cy="598" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1629" y="607" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Lahore</text></g><g class="stop"><circle cx="1786" cy="739" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1806" y="748" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Delhi</text></g><g class="spin"><g filter="url(#pinShadow)"><path d="M1294.56 208.80000000000007 C1288.56 186.80000000000007 1268.56 170.80000000000007 1268.56 146.80000000000007 A26 26 0 1 1 1320.56 146.80000000000007 C1320.56 170.80000000000007 1300.56 186.80000000000007 1294.56 208.80000000000007 Z" fill="#ffffff" stroke="#b9573f" stroke-width="5"/><circle cx="1294.56" cy="146.80000000000007" r="10" fill="#b9573f"/></g><g class="tag"><rect x="1329" y="114" width="309" height="66" rx="18" fill="#1d2b3d" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1349,129)"><clipPath id="fcuz"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcuz)"><rect width="54" height="12.0" fill="#0099B5"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#1EB53A"/><rect y="11.0" width="54" height="1.6" fill="#CE1126"/><rect y="23.4" width="54" height="1.6" fill="#CE1126"/><circle cx="8.5" cy="6.0" r="4.2" fill="#fff"/><circle cx="10.2" cy="6.0" r="3.6" fill="#0099B5"/><circle cx="16" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="3.2" r=".95" fill="#fff"/><circle cx="24" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="9.8" r=".95" fill="#fff"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1417" y="160" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Samarkand</text></g></g><g class="qmark"><circle cx="1698" cy="585" r="70" fill="url(#qGlow)" class="pulse"/><g filter="url(#pinShadow)"><path d="M1698.2399999999998 584.64 C1692.2399999999998 562.64 1672.2399999999998 546.64 1672.2399999999998 522.64 A26 26 0 1 1 1724.2399999999998 522.64 C1724.2399999999998 546.64 1704.2399999999998 562.64 1698.2399999999998 584.64 Z" fill="#c0392b" stroke="#ffffff" stroke-width="5"/><circle cx="1698.2399999999998" cy="522.64" r="10" fill="#ffffff"/></g><g class="tag"><rect x="1732" y="490" width="246" height="66" rx="18" fill="#3a1712" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1752,505)"><clipPath id="fcin"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1820" y="536" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Qadian</text></g></g></svg>`;
+const MAP_1889 = `<svg class="map89" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="rm89" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1634"><path class="routeDraw" pathLength="1" d="M1490 630 C1500 800 1650 930 1728 1166" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round"/></mask></defs><image href="images/map-punjab-nasa.jpg" width="2800" height="1634" preserveAspectRatio="none"/><g mask="url(#rm89)" fill="none" stroke-linecap="round"><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="rgba(40,18,10,.6)" stroke-width="8" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="#fff" stroke-width="4.5" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/></g></svg><div class="mk" data-x="1490" data-y="630"><i class="halo"></i><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#c0392b" stroke="#fff" stroke-width="5"/><circle cy="-62" r="10" fill="#fff"/></svg><span class="tg"><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><g transform="translate(0,0)"><clipPath id="fcin89"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin89)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g></svg>Qadian</span></div><div class="mk left" data-x="1728" data-y="1166"><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#fff" stroke="#b9573f" stroke-width="5"/><circle cy="-62" r="10" fill="#b9573f"/></svg><span class="tg"><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><g transform="translate(0,0)"><clipPath id="fcin89"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin89)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g></svg>Ludhiana</span></div>`;
+
 const events = [
   { id:"intro", year:"Qadian", menu:"Start", urdu:"قادیان", kicker:"Welcome", title:"A Journey Through Time",
     text:"Dive into the history and key milestones of the blessed town of Qadian, from its founding in 1530 to today.",
@@ -364,10 +396,56 @@ const events = [
     ],
     mapnote:"Pictures: facsimiles of the original title pages, from the English editions on alislam.org.<br>The paper colour was added for this site.<br>Background: an artist’s impression of a writer’s study, made for this site. It does not show the real Bait-ul-Fikr.",
     verify:false },
-  { id:"y1889", year:"1889", kicker:"The Community begins", title:"The first Bai'at",
-    text:"The first Bai'at (pledge of allegiance) is taken in Ludhiana, and the Ahmadiyya Muslim Community is founded.",
-    fact:"<b>Date:</b> 23 March 1889",
-    src:"Source needed", verify:true },
+  { id:"y1889", year:"1889", kicker:"The first Bai'at · 1889", title:"The Community begins", layout:"left",
+    map89:true,
+    shots:[
+      { name:"Darul Bai'at, Ludhiana", line:"Where the first Bai'at took place", cls:"house",
+        pics:[
+          { src:"images/darul-baiat-today.jpg", tab:"Today", alt:"Darul Bai'at in Ludhiana today: a single-storey red building with a white minaret behind it" },
+          { src:"images/darul-baiat-old.jpg", tab:"Old photo", alt:"Old black and white photograph of the house in Ludhiana, with a small dome over the courtyard wall" }
+        ] },
+      { name:"The Bai'at today", line:"International Bai'at, 2008",
+        pics:[ { src:"images/international-baiat-2008.jpg", alt:"Hazrat Khalifatul Masih V (aba) taking the International Bai'at in 2008, with people from many countries joined hand to hand and hand to shoulder" } ] }
+    ],
+    text:"Hazrat Mirza Ghulam Ahmad (as) travelled from Qadian to the city of Ludhiana. In a small, simple building there, people placed their hand in his and made a promise to God. With that promise, the Ahmadiyya Muslim Community began.",
+    bullets:[
+      "<b>The date:</b> Saturday, 23 March 1889. Ahmadis still remember it every year as Promised Messiah Day.<sup class=ref>1,2</sup>",
+      "<b>The place:</b> The house of Hazrat Sufi Ahmad Jan in Ludhiana. It is now called Darul Bai'at, the House of the Pledge.<sup class=ref>1,2</sup>",
+      "<b>The first person:</b> Hazrat Maulawi Nur-ud-Din (ra), who later became the first Khalifa, was called in first.<sup class=ref>1,2</sup>",
+      "<b>How many:</b> Forty people took the Bai'at that day.<sup class=ref>2</sup>",
+      "<b>What Bai'at means:</b> The Arabic word means “to sell”. A person gives themselves to God, and promises to obey in everything good.<sup class=ref>3</sup>"
+    ],
+    fact:"<b>Did you know?</b> The ten conditions of Bai'at were announced on 12 January 1889. On that same day Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra), the Promised Son and later the second Khalifa, was born.<sup class=ref>1</sup>",
+    story:[
+      { h:"Waiting for God’s command",
+        p:"Good people had asked to take Bai'at at his hand as early as 1883. He always said no, because God had not told him to accept it. Then, in early 1888, God commanded him to begin. On 1 December 1888 he invited people to take the Bai'at.<sup class=ref>1</sup>" },
+      { h:"The road to Ludhiana",
+        p:"In March 1889 he went to Ludhiana. On 4 March he published a leaflet asking those who wished to join him to come there after the 20th. Anyone who came after the 25th should go to Qadian instead. In the same leaflet he shared God’s promise that this small Community would grow until it amazed the world.<sup class=ref>1</sup>" },
+      { h:"Inside the room",
+        p:"He sat in the north-east corner of the room. Hazrat Sheikh Hamid Ali (ra) stood at the door and called people in, one at a time. Each person placed their right hand in his and repeated the words of the pledge after him. Then they raised their hands and prayed together.<sup class=ref>1</sup>" },
+      { h:"The ten conditions in short",
+        p:"Worship God alone. Stay away from lies and every kind of evil. Pray five times a day. Harm no one. Stay faithful to God in good times and hard times. Follow the Holy Quran. Give up pride. Put faith before everything else. Serve all of God’s creation. Keep a bond of love and obedience with the Promised Messiah (as), in everything good, until death.<sup class=ref>1,4</sup>" },
+      { h:"Why Bai'at matters",
+        p:"Bai'at goes back to the Holy Prophet Muhammad (sa), who took a pledge from his followers. Women took it too, by repeating the words without touching hands. After him, Muslims pledged to each of the Rightly Guided Khalifas. In the same way, Ahmadis today take Bai'at at the hand of the Khalifa. It is a promise to God, and it unites the whole Community behind one leader.<sup class=ref>1,3</sup>" },
+      { h:"More than words",
+        p:"The Promised Messiah (as) taught that the words are only the outer shell. What counts is the change that follows. He said that someone thousands of miles away who takes Bai'at sincerely, and lives by it, is far better than someone who takes it in person but does not act on it.<sup class=ref>5</sup>" },
+      { h:"From one room to the whole world",
+        p:"On 1 August 1993, Hazrat Khalifatul Masih IV (rh) took the first International Bai'at, at Islamabad in Tilford, UK.<sup class=ref>6</sup> Today every Ahmadi has the chance to renew the pledge with the Khalifa at least once a year.<sup class=ref>7</sup> In the picture, people are joined by hand and shoulder, so that everyone is linked to the Khalifa’s hand." },
+      { h:"The room is still there",
+        p:"The Community later acquired the site and repaired the room, keeping its original shape. It was repaired in 1916 and strengthened in 1939, under the guidance of Hazrat Khalifatul Masih II (ra).<sup class=ref>1,8</sup>" }
+    ],
+    sources:[
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), Chapter 19, “Bai'at at Ludhiana”, pp. 200–208. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“23rd March: The Promised Messiah Day”, <a href=\"https://www.alislam.org/articles/23rd-march-promised-messiah-day/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Pledge of Allegiance (Bay'ah)”, <a href=\"https://www.alislam.org/articles/pledge-of-allegiance/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Conditions of Initiation (Bai'at)”, <a href=\"https://www.alislam.org/articles/conditions-initiation-baiat/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon summary, 11 October 2013, <a href=\"https://www.alislam.org/friday-sermon/2013-10-11.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“First International Bai'at at Jalsa Salana UK 1993”, <a href=\"https://www.alislam.org/video/first-international-baiat-aalmi-baiat-at-jalsa-salana-uk-1993/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon summary, 2 January 2015, <a href=\"https://www.alislam.org/friday-sermon/2015-01-02.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), pp. 28–30."
+    ],
+    mapnote:"Map: NASA/USGS Landsat satellite image. The two cities are about 110 km (70 miles) apart in a straight line; the route drawn is only an illustration.<br>Pictures: Darul Bai'at today, Makhzan-e-Tasaweer; old photo, Al Hakam; International Bai'at 2008, Amatul Rafiq (Wikimedia Commons, public domain).",
+    verify:false },
 
   { id:"y1891", year:"1891", kicker:"Gathering", title:"The first Jalsa Salana",
     text:"The first annual gathering is held at Masjid Aqsa, Qadian.",
@@ -431,6 +509,7 @@ events.forEach((e, i) => {
     ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap });
   }
   if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : "")); }
+  if (e.map89) { bg.classList.remove("placeholder"); bg.classList.add("mapbg","m89"); bg.insertAdjacentHTML("beforeend", MAP_1889); }
   if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("beforeend", `<div class="photo ${e.photoClass || ""}" style="background-image:url('${e.photo}')"></div>`); }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
@@ -439,13 +518,14 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   if (e.layout) s.classList.add(e.layout);
-  if (e.portrait || e.books) s.classList.add("hasportrait");
+  if (e.portrait || e.books || e.shots) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
     <div class="bigyear${e.first ? " word" : ""}">${e.urdu
       ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
+    ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
@@ -474,8 +554,8 @@ events.forEach((e, i) => {
 
 function activate(id){
   const ev = events.find(x => x.id === id);
-  document.body.classList.toggle("bookview", !!(ev && ev.books));
-  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books)));
+  document.body.classList.toggle("bookview", !!(ev && (ev.books || ev.shots)));
+  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books || ev.shots)));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
 }
@@ -520,6 +600,27 @@ function fitMaps(){
     m.setAttribute("viewBox", `${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`);
   });
 }
+// 1889: keep both pins in the open strip between the text card and the photos
+function fitMap89(){
+  const bg = document.querySelector(".bg.m89"), sec = document.getElementById("y1889"); if (!bg) return;
+  const W = innerWidth, H = innerHeight, phone = W <= 700;
+  const card = sec.querySelector(".card"), shots = sec.querySelector(".shots");
+  const l = phone ? 0 : card.offsetLeft + card.offsetWidth, r = shots.offsetLeft;
+  const dy = phone ? H * .24 : Math.min(H * .55, (r - l) * 1.7);
+  const s = dy / 536, cx = (l + r) / 2 + (phone ? 4 : 0), cy = phone ? H * .235 : H * .52;
+  const x0 = Math.max(0, Math.min(2800 - W / s, 1609 - cx / s)), y0 = Math.max(0, 898 - cy / s);
+  bg.querySelector(".map89").setAttribute("viewBox", `${x0} ${y0} ${W / s} ${H / s}`);
+  bg.querySelectorAll(".mk").forEach(m => { m.style.left = (m.dataset.x - x0) * s + "px"; m.style.top = (m.dataset.y - y0) * s + "px"; });
+}
+fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMap89);
+document.querySelectorAll(".shot").forEach(f => {
+  const imgs = f.querySelectorAll("img"), tabs = f.querySelectorAll("button");
+  tabs.forEach((t, n) => t.addEventListener("click", () => {
+    imgs.forEach((im, k) => im.classList.toggle("on", k === n));
+    tabs.forEach((x, k) => x.setAttribute("aria-pressed", k === n));
+  }));
+});
+
 fitMaps(); addEventListener("resize", fitMaps);
 
 // Book title pages: tap a part to see its page
