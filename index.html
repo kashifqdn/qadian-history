@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qadian: A Journey Through Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1a2e; --navy-2:#12263f; --gold:#d9b25f; --gold-dim:rgba(217,178,95,.35);
+    --ivory:#f5efe2; --ivory-dim:rgba(245,239,226,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--navy);color:var(--ivory);font-family:Inter,system-ui,sans-serif}
+  body{overflow:hidden}
+  /* starry sky */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),
+      radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent),
+      radial-gradient(1.5px 1.5px at 40% 30%,#fff7 50%,transparent),
+      radial-gradient(1px 1px at 85% 45%,#fff5 50%,transparent),
+      radial-gradient(1px 1px at 25% 60%,#fff4 50%,transparent),
+      radial-gradient(1.5px 1.5px at 60% 70%,#fff5 50%,transparent),
+      radial-gradient(1px 1px at 92% 80%,#fff4 50%,transparent),
+      radial-gradient(ellipse at 50% 120%,var(--navy-2),var(--navy) 70%);}
+  #scroller{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;position:relative;z-index:1}
+  section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;padding:6vh 6vw 6vh 6vw;overflow:hidden}
+  .bigyear{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
+    font-size:clamp(7rem,32vw,22rem);color:var(--gold);opacity:.07;letter-spacing:-.02em;pointer-events:none;user-select:none}
+  .card{position:relative;max-width:34rem;width:100%;background:rgba(11,26,46,.72);border:1px solid var(--gold-dim);border-radius:14px;padding:1.6rem 1.5rem;
+    backdrop-filter:blur(4px);opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  section.visible .card{opacity:1;transform:none}
+  .kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .year{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:var(--gold);margin-top:.2rem}
+  h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;margin:.4rem 0 .8rem}
+  h1{font-size:clamp(2.4rem,9vw,4.4rem)}
+  h2{font-size:clamp(1.7rem,6vw,2.5rem)}
+  p.text{color:var(--ivory-dim);line-height:1.6;font-size:1rem}
+  .fact{margin-top:1rem;padding:.7rem .9rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.08);font-size:.92rem;line-height:1.5}
+  .fact b{color:var(--gold)}
+  .src{margin-top:.9rem;font-size:.72rem;color:rgba(245,239,226,.5);line-height:1.4}
+  .verify{display:inline-block;margin-top:.8rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#0b1a2e;background:#e8a54b;padding:.2rem .5rem;border-radius:4px;font-weight:600}
+  .hint{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:.8rem;color:var(--ivory-dim);letter-spacing:.1em;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+  .cta{display:inline-block;margin-top:1.2rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none}
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:5;transition:width .2s}
+  /* year menu */
+  #menu{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:.35rem}
+  #menu a{font-size:.72rem;color:rgba(245,239,226,.45);text-decoration:none;padding:.1rem .3rem;border-left:2px solid transparent;transition:.3s}
+  #menu a.active{color:var(--gold);border-left-color:var(--gold)}
+  /* minaret */
+  #minaret{position:fixed;right:2vw;bottom:0;height:72vh;width:auto;z-index:0;opacity:.85;pointer-events:none}
+  #minaret .fill{transition:transform .4s ease}
+  @media (max-width:700px){
+    #menu{display:none}
+    #minaret{height:44vh;opacity:.35;right:-4vw}
+    section{padding:6vh 5vw}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="menu" aria-label="Years"></nav>
+
+<!-- Minaret silhouette: the gold fill rises as you scroll -->
+<svg id="minaret" viewBox="0 0 100 400" aria-hidden="true">
+  <defs>
+    <clipPath id="mclip">
+      <path d="M50 4 L54 22 L54 30 L58 30 L58 40 L62 40 L62 70 L66 70 L66 80 L60 80 L62 160 L68 160 L68 172 L62 172 L64 260 L72 260 L72 274 L64 274 L66 380 L80 380 L80 400 L20 400 L20 380 L34 380 L36 274 L28 274 L28 260 L36 260 L38 172 L32 172 L32 160 L38 160 L40 80 L34 80 L34 70 L38 70 L38 40 L42 40 L42 30 L46 30 L46 22 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#mclip)">
+    <rect x="0" y="0" width="100" height="400" fill="rgba(245,239,226,.08)"/>
+    <rect class="fill" x="0" y="0" width="100" height="400" fill="#d9b25f" style="transform-origin:50% 100%;transform:scaleY(0)"/>
+  </g>
+</svg>
+
+<main id="scroller"></main>
+
+<script>
+/*
+  EVENTS
+  - Every event needs a real source in `src`. Where none has been confirmed yet,
+    src says "Source needed" and `verify: true` shows an orange "To verify" tag.
+  - Do not publish until a Murrabi has checked all content.
+*/
+const events = [
+  { id:"intro", year:"", kicker:"Qadian, Punjab", title:"Qadian: A Journey Through Time",
+    text:"From a village founded in 1530 to the centre of the Ahmadiyya Muslim Community. Scroll to travel through its story.",
+    fact:"", src:"", verify:false, intro:true },
+
+  { id:"y1530", year:"1530", kicker:"Founding", title:"A village is born",
+    text:"Mirza Hadi Beg arrives from Samarkand and founds a settlement called Islampur.",
+    fact:"<b>The name:</b> Islampur → Islampur Qadi → Qadian.",
+    src:"Source needed", verify:true },
+
+  { id:"y1835", year:"1835", kicker:"Birth", title:"Birth of Hazrat Mirza Ghulam Ahmad (as)",
+    text:"The Promised Messiah (as) is born in Qadian.",
+    fact:"<b>Date:</b> 13 February 1835",
+    src:"Source needed", verify:true },
+
+  { id:"y1889", year:"1889", kicker:"The Community begins", title:"The first Bai'at",
+    text:"The first Bai'at (pledge of allegiance) is taken in Ludhiana, and the Ahmadiyya Muslim Community is founded.",
+    fact:"<b>Date:</b> 23 March 1889",
+    src:"Source needed", verify:true },
+
+  { id:"y1891", year:"1891", kicker:"Gathering", title:"The first Jalsa Salana",
+    text:"The first annual gathering is held at Masjid Aqsa, Qadian.",
+    fact:"<b>27 December 1891</b>, about 75 attendees.",
+    src:"Source needed", verify:true },
+
+  { id:"y1903", year:"1903", kicker:"The White Minaret", title:"Foundation of Minaratul Masih",
+    text:"The foundation stone of the Minaratul Masih is laid. Baitud Dua is also built.",
+    fact:"<b>Friday, 13 March 1903</b>",
+    src:"Source needed", verify:true },
+
+  { id:"y1908", year:"1908", kicker:"A new era", title:"Khilafat-e-Ahmadiyya begins",
+    text:"The Promised Messiah (as) passes away, and Khilafat-e-Ula, the first Khilafat, begins.",
+    fact:"",
+    src:"Source needed", verify:true },
+
+  { id:"y1916", year:"1916", kicker:"Completed", title:"The Minaret stands tall",
+    text:"Minaratul Masih is completed and rises over Qadian.",
+    fact:"<b>About 105 ft</b> high, with <b>92 steps</b>.",
+    src:"Source needed", verify:true },
+
+  { id:"y1947", year:"1947", kicker:"Partition", title:"The 313 Darveshan",
+    text:"At Partition, most of the community moves to Pakistan. 313 Darveshan-e-Qadian stay behind to guard the holy places.",
+    fact:"",
+    src:"Source needed", verify:true },
+
+  { id:"y1991", year:"1991", kicker:"Return", title:"A Khalifa returns",
+    text:"Hazrat Khalifatul Masih IV (rh) visits Qadian for the 100th Jalsa Salana.",
+    fact:"<b>The first Khalifa in Qadian in 44 years.</b>",
+    src:"Source needed", verify:true },
+
+  { id:"y2005", year:"2005", kicker:"Live to the world", title:"Khalifatul Masih V (aba) in Qadian",
+    text:"Hazrat Khalifatul Masih V (aba) visits Qadian and delivers a Friday Sermon at Masjid Aqsa.",
+    fact:"<b>16 Dec:</b> Friday Sermon at Masjid Aqsa.<br><b>23 Dec:</b> first worldwide live broadcast from the Jalsa Gah.",
+    src:"Source needed", verify:true },
+
+  { id:"today", year:"Today", kicker:"Your turn", title:"Come to Qadian",
+    text:"Walk the streets, climb toward the Minaret, and pray where history was made. Join Jalsa Salana Qadian.",
+    fact:"", src:"", verify:false, cta:true }
+];
+
+const scroller = document.getElementById("scroller");
+const menu = document.getElementById("menu");
+
+events.forEach(e => {
+  const s = document.createElement("section");
+  s.id = e.id;
+  const heading = e.intro ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`;
+  s.innerHTML = `
+    ${e.year ? `<div class="bigyear">${e.year}</div>` : ""}
+    <article class="card">
+      <div class="kicker">${e.kicker}</div>
+      ${e.year ? `<div class="year">${e.year}</div>` : ""}
+      ${heading}
+      <p class="text">${e.text}</p>
+      ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
+      ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
+      ${e.verify ? `<div class="verify">To verify</div>` : ""}
+      ${e.src ? `<div class="src">Source: ${e.src}</div>` : ""}
+    </article>
+    ${e.intro ? `<div class="hint">Scroll ↓</div>` : ""}`;
+  scroller.appendChild(s);
+  if (e.year) {
+    const a = document.createElement("a");
+    a.href = "#" + e.id; a.textContent = e.year; a.dataset.id = e.id;
+    menu.appendChild(a);
+  }
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add("visible");
+      menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === en.target.id));
+    }
+  });
+}, { root: scroller, threshold: 0.55 });
+scroller.querySelectorAll("section").forEach(s => io.observe(s));
+
+const bar = document.getElementById("progress");
+const fill = document.querySelector("#minaret .fill");
+scroller.addEventListener("scroll", () => {
+  const max = scroller.scrollHeight - scroller.clientHeight;
+  const p = max > 0 ? scroller.scrollTop / max : 0;
+  bar.style.width = (p * 100) + "%";
+  fill.style.transform = `scaleY(${p})`;
+}, { passive: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Sources and image permissions log
+
+Every event on the site must have a source before it goes to a Murrabi for checking.
+Fill in the source column from the books and references you use. Do not mark anything "OK" until it is checked.
+
+## Events
+
+| Year | Event | Claim to check | Source (book, page) | Status |
+|------|-------|----------------|---------------------|--------|
+| 1530 | Founding by Mirza Hadi Beg | From Samarkand; Islampur → Islampur Qadi → Qadian | | To verify |
+| 1835 | Birth of Hazrat Mirza Ghulam Ahmad (as) | Date 13 Feb 1835 | | To verify |
+| 1889 | First Bai'at | Ludhiana, 23 March 1889 | | To verify |
+| 1891 | First Jalsa Salana | 27 Dec 1891, Masjid Aqsa, 75 attendees | | To verify |
+| 1903 | Minaratul Masih foundation | Friday 13 March 1903; Baitud Dua built | | To verify |
+| 1908 | Demise of the Promised Messiah (as); Khilafat-e-Ula | | | To verify |
+| 1916 | Minaratul Masih completed | ~105 ft, 92 steps | | To verify |
+| 1947 | Partition; 313 Darveshan | 313 stayed | | To verify |
+| 1991 | Khalifatul Masih IV (rh) visit, 100th Jalsa | First Khalifa in Qadian in 44 years | | To verify |
+| 2005 | Khalifatul Masih V (aba) visit | Friday Sermon Masjid Aqsa 16 Dec; live broadcast 23 Dec | | To verify |
+
+## Images
+
+| File | Shows | Owner / source | Permission from | Date granted | Status |
+|------|-------|----------------|-----------------|--------------|--------|
