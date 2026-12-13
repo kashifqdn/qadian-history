@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Qadian: A Journey Through Time</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -163,6 +166,30 @@
     .mk .tg{font-size:1rem}
     .bg.mapbg.m89::after{top:0;height:auto;background:linear-gradient(180deg,transparent 36%,#0b1a2e 55%)}
   }
+  /* 1891: four framed photos on a gallery wall */
+  .bg .photo.wall{inset:0;background-position:70% 30%;transform:none;filter:brightness(1.35)}
+  .gallery{position:absolute;z-index:1;top:0;bottom:0;left:calc(6vw + min(38rem,50vw) + 2.5vw);right:3vw;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.6rem;align-content:center;max-width:62rem;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity 1s .3s,transform 1s .3s}
+  section.visible .gallery{opacity:1;transform:none}
+  .gallery .shot{box-shadow:0 22px 40px rgba(20,6,2,.6),0 3px 8px rgba(20,6,2,.5)}
+  .gallery .pic{display:block;width:100%;border:0;padding:0;cursor:zoom-in;max-height:25vh}
+  .gallery .pic:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .gallery .shot figcaption{background:rgba(52,22,16,.96)}
+  .gallery .shot{display:flex;flex-direction:column} .gallery .shot figcaption{flex:1}
+  .gallery .shot span{display:block;line-height:1.45}
+  body.bookview.galleryview #minaret{opacity:0}
+  .gallery .note{grid-column:1/-1;text-align:center;color:#fff;font:600 1.25rem/1.3 "Cormorant Garamond",serif;text-shadow:0 2px 8px rgba(30,8,2,.8)}
+  #zoom{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh;color:#fff;text-align:center}
+  #zoom::backdrop{background:rgba(24,10,7,.88)}
+  #zoom img{display:block;max-width:92vw;max-height:76vh;width:min(92vw,1000px);height:auto;object-fit:contain;margin:0 auto .8rem;border-radius:4px}
+  #zoom p{font-size:.92rem;line-height:1.5;max-width:44rem;margin:0 auto .8rem;padding:0 .5rem}
+  #zoom button{font:600 .85rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.7rem 1.5rem;cursor:pointer}
+  @media (max-width:1200px){ .gallery{left:calc(6vw + min(38rem,50vw) + 1.5vw);right:2vw;gap:.8rem} .gallery .note{font-size:1.05rem} }
+  @media (max-width:700px){
+    .gallery{left:3vw;right:3vw;top:1vh;bottom:auto;height:43vh;gap:.4rem .6rem;align-content:center}
+    .gallery .pic{aspect-ratio:auto;height:12vh}
+    .gallery .shot figcaption{padding:.2rem .2rem .3rem} .gallery .shot b{font-size:.86rem}
+    .gallery .shot span{display:none} .gallery .note{font-size:.92rem;line-height:1.15}
+  }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -209,10 +236,7 @@
   #nazmBtn.ready:not(.playing){animation:glow 1.8s ease-in-out infinite}
   #nazmBtn .ico{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.8rem}
   #nazmBtn small{display:block;font-weight:400;font-size:.7rem;opacity:.85}
-  #sfxBtn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(23,32,48,.6);color:#fff;font:500 .72rem Inter,sans-serif;cursor:pointer}
-  #sfxBtn[aria-pressed=true]{background:var(--terra)}
-  #sfxBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  @media (max-width:700px){ #sfxBtn{padding:.75rem .7rem;white-space:nowrap} #sfxBtn .wide{display:none} #nazmBtn small{white-space:nowrap} }
+  @media (max-width:700px){ #nazmBtn small{white-space:nowrap} }
   #nazmBtn.playing{background:rgba(23,48,72,.75)}
   @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,.75),0 6px 24px rgba(23,48,72,.35)}
                   50%{box-shadow:0 0 0 12px rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}}
@@ -260,9 +284,10 @@
 
 <main id="scroller"></main>
 
+<dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
+
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
-  <button id="sfxBtn" type="button" aria-label="Scroll sound" aria-pressed="false"><span class="ico" aria-hidden="true">♪</span><span class="wide">Scroll sound:</span><span class="lbl">off</span></button>
   <button id="nazmBtn" type="button" aria-pressed="false">
     <span class="ico">▶</span>
     <span><span class="lbl">Play nazm</span><small>Khusha Naseeb Keh Tum Qadian</small></span>
@@ -463,10 +488,65 @@ const events = [
     mapnote:"Map: NASA/USGS Landsat satellite image. The two cities are about 110 km (70 miles) apart in a straight line; the route drawn is only an illustration.<br>Pictures: Darul Bai'at today, Makhzan-e-Tasaweer; old photo, Al Hakam; International Bai'at 2008, Amatul Rafiq (Wikimedia Commons, public domain).",
     verify:false },
 
-  { id:"y1891", year:"1891", kicker:"Gathering", title:"The first Jalsa Salana",
-    text:"The first annual gathering is held at Masjid Aqsa, Qadian.",
-    fact:"<b>27 December 1891</b>, about 75 attendees.",
-    src:"Source needed", verify:true },
+  { id:"y1891", year:"1891", kicker:"The first Jalsa Salana · 1891", title:"Seventy-five people in a mosque", layout:"left",
+    photo:"images/gallery-wall.jpg", photoClass:"wall",
+    gallery:[
+      { src:"images/masjid-aqsa-old.jpg", name:"Masjid Aqsa, Qadian", line:"An older picture of the mosque where the first Jalsa was held",
+        alt:"An older colour photograph of Masjid Aqsa in Qadian, with its white domes, small minarets and brick courtyard" },
+      { src:"images/jalsa-qadian-1927.jpg", name:"Jalsa Salana Qadian, 1927", line:"36 years after the first Jalsa",
+        alt:"Black and white photograph of a very large crowd in white turbans seated on raised wooden stands at Jalsa Salana Qadian in 1927" },
+      { before:"After the Partition of 1947, the Khalifa came to the Jalsa in Qadian two times", pos:"50% 30%",
+        src:"images/jalsa-qadian-1991.jpg", name:"1991 · the 100th Jalsa", line:"Hazrat Khalifatul Masih IV (rh) speaks in Qadian. He was the first Khalifa there in 44 years.",
+        alt:"A large crowd seated before the stage at Jalsa Salana Qadian in 1991, with banners in Urdu, Arabic and Hindi" },
+      { pos:"100% 50%",
+        src:"images/jalsa-qadian-2005.jpg", name:"2005 · a Khalifa returns", line:"Hazrat Khalifatul Masih V (aba) comes to the Jalsa. About 70,000 people gather.",
+        alt:"Wide view of the Jalsa ground in Qadian in 2005, filled with people, with a blue covered stage on the right" }
+    ],
+    text:"In December 1891, Hazrat Mirza Ghulam Ahmad (as) invited his followers to Qadian. Seventy-five of them came and sat together in Masjid Aqsa. That small meeting was the first Jalsa Salana. Today Ahmadis hold this gathering in countries all over the world.",
+    bullets:[
+      "<b>The date:</b> 27 December 1891.<sup class=ref>1,2</sup>",
+      "<b>The place:</b> Masjid Aqsa, Qadian, the mosque built by his father in 1875–76.<sup class=ref>2,3</sup>",
+      "<b>How many:</b> 75 companions. The names of all of them were written down.<sup class=ref>1</sup>",
+      "<b>Where they came from:</b> Kapurthala, Lahore, Sialkot, Bhera, Jammu, Wazirabad, Gujrat, Ludhiana, Amritsar and other places.<sup class=ref>2</sup>",
+      "<b>Why they met:</b> To hear his new book, <i>The Heavenly Decree</i> (Asmani Faisla), and to give their advice about it.<sup class=ref>1,2</sup>"
+    ],
+    fact:"<b>Did you know?</b> The Jalsa is held in late December for a practical reason. Farmers were not busy with the harvest in winter, and people had holidays.<sup class=ref>1</sup>",
+    story:[
+      { h:"A challenge to the clerics",
+        p:"Earlier in 1891, Muslim clerics had declared him an unbeliever. He answered with a short book, <i>The Heavenly Decree</i>. In it he invited them to a spiritual contest. The Holy Quran gives signs of the people God has chosen: God gives them good news, tells them of things to come, accepts their prayers, and opens the meaning of the Quran to them. Let both sides be tested on these four, he said, and let everyone see the result.<sup class=ref>2</sup>" },
+      { h:"The meeting in Masjid Aqsa",
+        p:"Hazrat Maulawi Abdul Karim (ra) of Sialkot read the book aloud. Then everyone was asked what should be done next. They agreed to publish it at once. Afterwards, those present shook hands with the Promised Messiah (as) and enjoyed his company.<sup class=ref>1,2</sup>" },
+      { h:"“Come every year”",
+        p:"Three days later, on 30 December 1891, he announced that the gathering would take place every year. Friends should try their best to come, only for the sake of God, to listen to His words and to join in prayer.<sup class=ref>1,4</sup>" },
+      { h:"What the Jalsa is for",
+        p:"He explained the benefits. Faith and knowledge would grow. There would be special prayers for those who came. People would meet those who had newly joined, and become like one family. Prayers would also be said for members who had died during the year.<sup class=ref>2,4</sup>" },
+      { h:"He thought of the poor too",
+        p:"He knew that travel was expensive. So he advised people with little money to save a small amount every day or every month. When December came, the journey would feel as if it were free.<sup class=ref>4</sup>" },
+      { h:"It kept growing",
+        p:"The next year, over 300 people came from distant places. Many walked to Qadian, and most of them slept on the ground.<sup class=ref>5</sup> By 1921 the number was nearly 7,200, and by 1941 about 30,000.<sup class=ref>6</sup>" },
+      { h:"1947: the Khalifa is far away",
+        p:"The Jalsa of 1946 was the last one in Qadian with Hazrat Khalifatul Masih II (ra).<sup class=ref>7</sup> After Partition he had to move to Pakistan. In December 1947 the Jalsa was still held, in Masjid Aqsa, just like the first one. There were 315 people. It was the first time that the Khalifa was not in Qadian for it, and his message was read out instead.<sup class=ref>8</sup>" },
+      { h:"1991: after 44 years",
+        p:"In December 1991, Hazrat Khalifatul Masih IV (rh) came to Qadian for the 100th Jalsa Salana. He spoke on 26, 27 and 28 December.<sup class=ref>9</sup> No Khalifa had walked the streets of Qadian since 1947. Around 25,000 people came, and many saw a Khalifa for the first time in their lives.<sup class=ref>10</sup>" },
+      { h:"2005: the second time",
+        p:"In December 2005, Hazrat Khalifatul Masih V (aba) came to the Jalsa in Qadian.<sup class=ref>11</sup> About 70,000 people came from India, Pakistan and 45 other countries. The Jalsa was broadcast live from Qadian to the world.<sup class=ref>12</sup>" }
+    ],
+    sources:[
+      "“Jalsa Salana History: ‘If we live to see 27 December’”, <a href=\"https://www.alislam.org/articles/jalsa-salana-history-if-we-live-to-see-27-december/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), Chapter 27, “First Ahmadiyya Conference”, pp. 320–325. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 18.",
+      "“The Foundations of Jalsa Salana Laid by the Promised Messiah (as)”, from <i>The Heavenly Decree</i>, <a href=\"https://www.alislam.org/articles/foundations-of-jalsa-salana-by-the-promised-messiah/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Life of Ahmad</i>, “Second Annual Gathering”, pp. 363–366.",
+      "“Jalsa Salana”, <a href=\"https://www.alislam.org/articles/jalsa-salana-when-divine-order-defies-human-limits/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Jalsa Salana: Press coverage (Pre-Partition)”, <a href=\"https://www.alhakam.org/press-coverage-jalsa-salana-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Jalsa Salana During the Partition”, <a href=\"https://www.alhakam.org/jalsa-salana-during-the-partition\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Jalsa Salana Qadian 1991”: <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-opening-session/\" target=\"_blank\" rel=\"noopener\">opening session</a>, <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-address-to-ladies/\" target=\"_blank\" rel=\"noopener\">address to ladies</a> and <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-concluding-session/\" target=\"_blank\" rel=\"noopener\">concluding session</a>, alislam.org.",
+      "“Retracing Blessed Steps”, <a href=\"https://www.alhakam.org/retracing-blessed-steps/\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Jalsa Salana Qadian 2005, Opening Address”, 26 December 2005, <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-2005-opening-address/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Historical importance of Jalsa Salana Qadian 2005”, <a href=\"https://www.alhakam.org/historical-importance-of-jalsa-salana-qadian-2005\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+    ],
+    mapnote:"Tap a picture to see it larger.<br>Pictures: Makhzan-e-Tasaweer, as published by Al Hakam.<br>Background: a gallery wall drawn for this site. It does not show a real room.",
+    verify:false },
 
   { id:"y1903", year:"1903", kicker:"The White Minaret", title:"Foundation of Minaratul Masih",
     text:"The foundation stone of the Minaratul Masih is laid. Baitud Dua is also built.",
@@ -534,7 +614,7 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   if (e.layout) s.classList.add(e.layout);
-  if (e.portrait || e.books || e.shots) s.classList.add("hasportrait");
+  if (e.portrait || e.books || e.shots || e.gallery) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
     <div class="bigyear${e.first ? " word" : ""}">${e.urdu
@@ -542,6 +622,7 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+    ${e.gallery ? `<div class="gallery">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span></figcaption></figure>`).join("")}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
@@ -569,29 +650,13 @@ events.forEach((e, i) => {
   menu.appendChild(a);
 });
 
-let sfxOn = false, sfxCtx = null, sfxAt = 0;
-function pageSound(){
-  const now = performance.now();
-  if (!sfxOn || now - sfxAt < 800) return;
-  sfxAt = now;
-  sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)();
-  sfxCtx.resume();
-  const c = sfxCtx, t = c.currentTime + .02, len = .42;
-  const buf = c.createBuffer(1, c.sampleRate * len, c.sampleRate), n = buf.getChannelData(0);
-  for (let i = 0; i < n.length; i++) n[i] = (Math.random() * 2 - 1) * (.75 + .25 * Math.sin(i / 90) * Math.random());
-  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-  src.buffer = buf; f.type = "bandpass"; f.Q.value = .8;
-  f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3400, t + .2); f.frequency.exponentialRampToValueAtTime(1300, t + len);
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .13); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  src.connect(f).connect(g).connect(c.destination); src.start(t);
-}
 let currentId = null;
 function activate(id){
-  if (currentId && currentId !== id) pageSound();
   currentId = id;
   const ev = events.find(x => x.id === id);
-  document.body.classList.toggle("bookview", !!(ev && (ev.books || ev.shots)));
-  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books || ev.shots)));
+  document.body.classList.toggle("bookview", !!(ev && (ev.books || ev.shots || ev.gallery)));
+  document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books || ev.shots || ev.gallery)));
+  document.body.classList.toggle("galleryview", !!(ev && ev.gallery));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
 }
@@ -646,6 +711,7 @@ scroller.addEventListener("wheel", e => {
   if (Math.abs(push) >= PUSH) { const dir = Math.sign(push); push = 0; spent = true; turn(dir); }
 }, { passive: false });
 addEventListener("keydown", e => {
+  if (document.getElementById("zoom").open) return;
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("button,a,input,.card")) return;
   const dir = { ArrowDown:1, PageDown:1, " ":e.shiftKey ? -1 : 1, ArrowUp:-1, PageUp:-1 }[e.key];
   if (!dir) return;
@@ -698,7 +764,16 @@ function fitMap89(){
   bg.querySelectorAll(".mk").forEach(m => { m.style.left = (m.dataset.x - x0) * s + "px"; m.style.top = (m.dataset.y - y0) * s + "px"; });
 }
 fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMap89);
-document.querySelectorAll(".shot").forEach(f => {
+// 1891: tap a framed photo to see it large
+const zoom = document.getElementById("zoom");
+document.querySelectorAll(".gallery .pic").forEach(b => b.addEventListener("click", () => {
+  const im = b.querySelector("img"), c = b.parentNode.querySelector("figcaption");
+  zoom.querySelector("img").src = im.src; zoom.querySelector("img").alt = im.alt;
+  zoom.querySelector("p").textContent = c.querySelector("b").textContent + ". " + c.querySelector("span").textContent;
+  zoom.showModal();
+}));
+zoom.addEventListener("click", ev => { if (ev.target === zoom || ev.target.closest("button")) zoom.close(); });
+document.querySelectorAll(".shots .shot").forEach(f => {
   const imgs = f.querySelectorAll("img"), tabs = f.querySelectorAll("button");
   tabs.forEach((t, n) => t.addEventListener("click", () => {
     imgs.forEach((im, k) => im.classList.toggle("on", k === n));
@@ -771,17 +846,7 @@ window.onYouTubeIframeAPIReady = () => {
   });
 };
 
-// ----- Scroll sound: a soft page turn, made in the browser. Off until the visitor taps it on. -----
-const sfxBtn = document.getElementById("sfxBtn");
-function setSfx(on, say){
-  sfxOn = on;
-  sfxBtn.setAttribute("aria-pressed", on);
-  sfxBtn.querySelector(".lbl").textContent = on ? "on" : "off";
-  try { localStorage.setItem("qadian-sfx", on ? "1" : "0"); } catch (_) {}
-  if (say) { sfxAt = 0; pageSound(); }
-}
-sfxBtn.addEventListener("click", () => setSfx(!sfxOn, true));
-try { if (localStorage.getItem("qadian-sfx") === "1") setSfx(true); } catch (_) {}
+
 
 // ----- Nazm player -----
 const NAZM_AUDIO = "audio/khusha-naseeb.mp3";   // "Khusha Naseeb Keh Tum Qadian" (see SOURCES.md)
