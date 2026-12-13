@@ -7,7 +7,7 @@
 <title>Qadian: A Journey Through Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Light blue sky + Darul Masih terracotta */
@@ -32,7 +32,7 @@
 
   /* ---------- Screens ---------- */
   #scroller{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-  section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;
+  section{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;
           align-items:center;justify-content:flex-end;padding:8vh 6vw 10vh;overflow:hidden}
 
   .bigyear{z-index:1;position:absolute;top:6vh;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
@@ -90,6 +90,11 @@
   .story h3{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.45rem;line-height:1.2;color:#fff;margin:1rem 0 .3rem}
   .story p{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.94);text-wrap:pretty}
   ol.sources a{color:var(--sand)}
+  .hadith{margin-top:1.3rem;padding:1rem 1.1rem 1.1rem;border:1px solid rgba(241,212,141,.5);border-radius:14px;background:rgba(23,32,48,.38);text-align:center}
+  .hadith .ar{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(1.6rem,2.4vw,1.95rem);line-height:2;color:#fff;margin:.5rem 0 .3rem}
+  .hadith .tr{font-size:1.05rem;line-height:1.65;color:#fff;text-wrap:pretty}
+  .hadith .hr{font-size:.82rem;line-height:1.55;color:var(--sand);margin-top:.5rem;text-wrap:pretty}
+  .hadith .hn{font-size:.98rem;line-height:1.65;color:rgba(255,255,255,.94);margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.2);text-align:left;text-wrap:pretty}
   /* a hint that the card scrolls */
   .scrollhint{position:sticky;bottom:-1.3rem;border-radius:0 0 17px 17px;margin:0 -1.5rem -1.3rem;padding:1.6rem 0 .7rem;text-align:center;font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);background:linear-gradient(transparent,rgba(30,40,58,.92) 60%);pointer-events:none;transition:opacity .4s}
   section.left ol.sources,section.left .mapnote{font-size:.8rem;line-height:1.6}
@@ -135,9 +140,8 @@
   .bg.m89::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,46,.5),rgba(11,26,46,.08) 55%,rgba(11,26,46,.3))}
   .mk{position:absolute;z-index:1;width:0;height:0}
   .mk .pn{position:absolute;left:-19px;bottom:-2px;width:38px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
-  .mk .tg{position:absolute;left:24px;bottom:16px;display:flex;align-items:center;gap:.5rem;white-space:nowrap;font:700 1.55rem/1 "Cormorant Garamond",serif;color:#fff;background:rgba(58,23,18,.88);border:1.5px solid rgba(241,220,203,.75);border-radius:12px;padding:.5rem .8rem .55rem .65rem}
+  .mk .tg{position:absolute;left:24px;bottom:16px;display:flex;align-items:center;gap:.5rem;white-space:nowrap;font:700 1.55rem/1 "Cormorant Garamond",serif;color:#fff;background:rgba(58,23,18,.88);border:1.5px solid rgba(241,220,203,.75);border-radius:12px;padding:.5rem .9rem .55rem}
   .mk.left .tg{left:auto;right:24px;background:rgba(29,43,61,.9)}
-  .mk .fl{width:1.9rem;flex:none}
   .mk .halo{position:absolute;left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:radial-gradient(rgba(255,138,106,.75),rgba(255,138,106,0) 70%)}
   .shots{position:absolute;z-index:1;top:0;bottom:0;right:3vw;width:min(22vw,21rem);display:flex;flex-direction:column;justify-content:center;gap:1.4rem;opacity:0;transform:translateY(24px);transition:opacity 1s .3s,transform 1s .3s}
   section.visible .shots{opacity:1;transform:none}
@@ -150,14 +154,14 @@
   .shot figcaption{margin:0 -8px;padding:.5rem .7rem .65rem;text-align:center;color:#fff;background:rgba(34,38,54,.94);border-radius:0 0 10px 10px;margin-top:8px}
   .shot b{display:block;font:700 1.2rem/1.2 "Cormorant Garamond",serif}
   .shot span{font-size:.74rem;letter-spacing:.03em;color:var(--sand)}
-  @media (max-width:1200px){ .shots{right:2vw} .mk .tg{font-size:1.15rem;padding:.35rem .55rem .4rem .45rem} .mk .fl{width:1.4rem} .mk .pn{width:30px;left:-15px} .mk .tg{left:19px;bottom:12px} .mk.left .tg{right:19px} .shot b{font-size:1rem} .shot span{font-size:.66rem} }
+  @media (max-width:1200px){ .shots{right:2vw} .mk .tg{font-size:1.15rem;padding:.35rem .65rem .4rem} .mk .pn{width:30px;left:-15px} .mk .tg{left:19px;bottom:12px} .mk.left .tg{right:19px} .shot b{font-size:1rem} .shot span{font-size:.66rem} }
   @media (max-width:700px){
     .shots{right:3vw;top:1.5vh;bottom:auto;height:42vh;width:34vw;gap:.7rem}
     .shot{padding:4px 4px 0} .shot figcaption{margin:4px -4px 0;padding:.25rem .2rem .35rem}
     .shot.house .pic{max-height:13vh} .shot b{font-size:.82rem} .shot span{display:none}
     .shot .tabs{margin-top:.25rem;gap:.25rem} .shot .tabs button{font-size:.62rem;padding:.3rem .45rem}
     .mk .tg{font-size:1rem}
-    .bg.m89::after{background:linear-gradient(180deg,rgba(11,26,46,.1) 0,rgba(11,26,46,.1) 34%,#0b1a2e 54%)}
+    .bg.mapbg.m89::after{top:0;height:auto;background:linear-gradient(180deg,transparent 36%,#0b1a2e 55%)}
   }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
@@ -196,7 +200,7 @@
     transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 
   /* ---------- Nazm player ---------- */
-  #nazm{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+  #nazm{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:row-reverse;align-items:center;gap:.6rem}
   #nazmBtn{display:flex;align-items:center;gap:.55rem;padding:.6rem 1rem .6rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
     background:rgba(185,87,63,.88);color:#fff;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,48,72,.35);
@@ -205,6 +209,10 @@
   #nazmBtn.ready:not(.playing){animation:glow 1.8s ease-in-out infinite}
   #nazmBtn .ico{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.8rem}
   #nazmBtn small{display:block;font-weight:400;font-size:.7rem;opacity:.85}
+  #sfxBtn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(23,32,48,.6);color:#fff;font:500 .72rem Inter,sans-serif;cursor:pointer}
+  #sfxBtn[aria-pressed=true]{background:var(--terra)}
+  #sfxBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (max-width:700px){ #sfxBtn{padding:.75rem .7rem;white-space:nowrap} #sfxBtn .wide{display:none} #nazmBtn small{white-space:nowrap} }
   #nazmBtn.playing{background:rgba(23,48,72,.75)}
   @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,.75),0 6px 24px rgba(23,48,72,.35)}
                   50%{box-shadow:0 0 0 12px rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}}
@@ -254,6 +262,7 @@
 
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
+  <button id="sfxBtn" type="button" aria-label="Scroll sound" aria-pressed="false"><span class="ico" aria-hidden="true">♪</span><span class="wide">Scroll sound:</span><span class="lbl">off</span></button>
   <button id="nazmBtn" type="button" aria-pressed="false">
     <span class="ico">▶</span>
     <span><span class="lbl">Play nazm</span><small>Khusha Naseeb Keh Tum Qadian</small></span>
@@ -280,7 +289,7 @@ const MAP_1530 = `<svg class="map" viewBox="0 0 2400 1440" data-mobile-viewbox="
 <radialGradient id="qGlow"><stop offset="0" stop-color="#ff8a6a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/></radialGradient>
 <mask id="routeMask"><path class="routeDraw" pathLength="1" d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></mask>
 </defs><image href="images/map-relief-nasa.jpg" x="0" y="0" width="2400" height="1440" preserveAspectRatio="none" class="relief"/><rect x="-1400" y="-400" width="1400" height="2240" fill="#0b1a2e"/><rect x="0" y="0" width="260" height="1440" fill="url(#edgeFade)"/><rect x="-1400" y="1440" width="3800" height="400" fill="#0b1a2e"/><rect x="-1400" y="-400" width="3800" height="400" fill="#0b1a2e"/><rect width="2400" height="1440" fill="url(#leftShade)"/><rect width="2400" height="1440" fill="url(#vig)"/><text x="1354" y="389" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HINDU KUSH</text><text x="1944" y="595" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="14" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HIMALAYA</text><text x="1584" y="643" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">PUNJAB</text><text x="1133" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">TRANSOXIANA</text><text x="1128" y="1176" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="12" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">ARABIAN SEA</text><g mask="url(#routeMask)"><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#ffd9b0" stroke-opacity=".45" stroke-width="10" filter="url(#glow)"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="rgba(40,18,10,.55)" stroke-width="12" stroke-dasharray="30 18" stroke-linecap="round"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="30 18" stroke-linecap="round"/></g><g class="stop"><circle cx="1401" cy="455" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1381" y="464" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Kabul</text></g><g class="stop"><circle cx="1493" cy="475" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1513" y="484" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Khyber Pass</text></g><g class="stop"><circle cx="1649" cy="598" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1629" y="607" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Lahore</text></g><g class="stop"><circle cx="1786" cy="739" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1806" y="748" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Delhi</text></g><g class="spin"><g filter="url(#pinShadow)"><path d="M1294.56 208.80000000000007 C1288.56 186.80000000000007 1268.56 170.80000000000007 1268.56 146.80000000000007 A26 26 0 1 1 1320.56 146.80000000000007 C1320.56 170.80000000000007 1300.56 186.80000000000007 1294.56 208.80000000000007 Z" fill="#ffffff" stroke="#b9573f" stroke-width="5"/><circle cx="1294.56" cy="146.80000000000007" r="10" fill="#b9573f"/></g><g class="tag"><rect x="1329" y="114" width="309" height="66" rx="18" fill="#1d2b3d" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1349,129)"><clipPath id="fcuz"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcuz)"><rect width="54" height="12.0" fill="#0099B5"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#1EB53A"/><rect y="11.0" width="54" height="1.6" fill="#CE1126"/><rect y="23.4" width="54" height="1.6" fill="#CE1126"/><circle cx="8.5" cy="6.0" r="4.2" fill="#fff"/><circle cx="10.2" cy="6.0" r="3.6" fill="#0099B5"/><circle cx="16" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="3.2" r=".95" fill="#fff"/><circle cx="24" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="9.8" r=".95" fill="#fff"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1417" y="160" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Samarkand</text></g></g><g class="qmark"><circle cx="1698" cy="585" r="70" fill="url(#qGlow)" class="pulse"/><g filter="url(#pinShadow)"><path d="M1698.2399999999998 584.64 C1692.2399999999998 562.64 1672.2399999999998 546.64 1672.2399999999998 522.64 A26 26 0 1 1 1724.2399999999998 522.64 C1724.2399999999998 546.64 1704.2399999999998 562.64 1698.2399999999998 584.64 Z" fill="#c0392b" stroke="#ffffff" stroke-width="5"/><circle cx="1698.2399999999998" cy="522.64" r="10" fill="#ffffff"/></g><g class="tag"><rect x="1732" y="490" width="246" height="66" rx="18" fill="#3a1712" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1752,505)"><clipPath id="fcin"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1820" y="536" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Qadian</text></g></g></svg>`;
-const MAP_1889 = `<svg class="map89" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="rm89" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1634"><path class="routeDraw" pathLength="1" d="M1490 630 C1500 800 1650 930 1728 1166" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round"/></mask></defs><image href="images/map-punjab-nasa.jpg" width="2800" height="1634" preserveAspectRatio="none"/><g mask="url(#rm89)" fill="none" stroke-linecap="round"><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="rgba(40,18,10,.6)" stroke-width="8" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="#fff" stroke-width="4.5" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/></g></svg><div class="mk" data-x="1490" data-y="630"><i class="halo"></i><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#c0392b" stroke="#fff" stroke-width="5"/><circle cy="-62" r="10" fill="#fff"/></svg><span class="tg"><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><g transform="translate(0,0)"><clipPath id="fcin89"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin89)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g></svg>Qadian</span></div><div class="mk left" data-x="1728" data-y="1166"><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#fff" stroke="#b9573f" stroke-width="5"/><circle cy="-62" r="10" fill="#b9573f"/></svg><span class="tg"><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><g transform="translate(0,0)"><clipPath id="fcin89"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin89)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g></svg>Ludhiana</span></div>`;
+const MAP_1889 = `<svg class="map89" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="rm89" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1634"><path class="routeDraw" pathLength="1" d="M1490 630 C1500 800 1650 930 1728 1166" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round"/></mask></defs><image href="images/map-punjab-nasa.jpg" width="2800" height="1634" preserveAspectRatio="none"/><g mask="url(#rm89)" fill="none" stroke-linecap="round"><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="rgba(40,18,10,.6)" stroke-width="8" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="#fff" stroke-width="4.5" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/></g></svg><div class="mk" data-x="1490" data-y="630"><i class="halo"></i><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#c0392b" stroke="#fff" stroke-width="5"/><circle cy="-62" r="10" fill="#fff"/></svg><span class="tg">Qadian</span></div><div class="mk left" data-x="1728" data-y="1166"><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#fff" stroke="#b9573f" stroke-width="5"/><circle cy="-62" r="10" fill="#b9573f"/></svg><span class="tg">Ludhiana</span></div>`;
 
 const events = [
   { id:"intro", year:"Qadian", menu:"Start", urdu:"قادیان", kicker:"Welcome", title:"A Journey Through Time",
@@ -416,6 +425,11 @@ const events = [
       "<b>What Bai'at means:</b> The Arabic word means “to sell”. A person gives themselves to God, and promises to obey in everything good.<sup class=ref>3</sup>"
     ],
     fact:"<b>Did you know?</b> The ten conditions of Bai'at were announced on 12 January 1889. On that same day Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra), the Promised Son and later the second Khalifa, was born.<sup class=ref>1</sup>",
+    hadith:{
+      ar:"فَيَطْلُبُهُ حَتَّى يُدْرِكَهُ بِبَابِ لُدٍّ فَيَقْتُلَهُ",
+      en:"“He [the Messiah] will then search for him [the Dajjal] until he catches up with him at the Gate of Ludd, and he will kill him.”",
+      ref:"Sahih Muslim, Book 54 (Kitab al-Fitan wa Ashrat as-Sa'ah, The Book of Tribulations and Portents of the Last Hour), Hadith 2937a<sup class=ref>9</sup>",
+      note:"The Promised Messiah (as) said that Ludhiana is this “Gate of Ludd”, the place where the Dajjal would be finished. Hazrat Musleh Maud (ra) reminded the Community of this in 1931, when he spoke about the importance of Darul Bai'at.<sup class=ref>10</sup>" },
     story:[
       { h:"Waiting for God’s command",
         p:"Good people had asked to take Bai'at at his hand as early as 1883. He always said no, because God had not told him to accept it. Then, in early 1888, God commanded him to begin. On 1 December 1888 he invited people to take the Bai'at.<sup class=ref>1</sup>" },
@@ -442,7 +456,9 @@ const events = [
       "Friday Sermon summary, 11 October 2013, <a href=\"https://www.alislam.org/friday-sermon/2013-10-11.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "“First International Bai'at at Jalsa Salana UK 1993”, <a href=\"https://www.alislam.org/video/first-international-baiat-aalmi-baiat-at-jalsa-salana-uk-1993/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "Friday Sermon summary, 2 January 2015, <a href=\"https://www.alislam.org/friday-sermon/2015-01-02.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
-      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), pp. 28–30."
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), pp. 28–30.",
+      "<i>Sahih Muslim</i> 2937a (Book 54, Hadith 134), on <a href=\"https://sunnah.com/muslim:2937a\" target=\"_blank\" rel=\"noopener\">sunnah.com</a>.",
+      "Friday Sermon of Hazrat Khalifatul Masih V (aba), 31 July 2015, <a href=\"https://www.alislam.org/friday-sermon/2015-07-31.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>."
     ],
     mapnote:"Map: NASA/USGS Landsat satellite image. The two cities are about 110 km (70 miles) apart in a straight line; the route drawn is only an illustration.<br>Pictures: Darul Bai'at today, Makhzan-e-Tasaweer; old photo, Al Hakam; International Bai'at 2008, Amatul Rafiq (Wikimedia Commons, public domain).",
     verify:false },
@@ -535,6 +551,7 @@ events.forEach((e, i) => {
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
+      ${e.hadith ? `<div class="hadith"><div class="storylabel">Hadith</div><p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p><p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
@@ -552,7 +569,26 @@ events.forEach((e, i) => {
   menu.appendChild(a);
 });
 
+let sfxOn = false, sfxCtx = null, sfxAt = 0;
+function pageSound(){
+  const now = performance.now();
+  if (!sfxOn || now - sfxAt < 800) return;
+  sfxAt = now;
+  sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)();
+  sfxCtx.resume();
+  const c = sfxCtx, t = c.currentTime + .02, len = .42;
+  const buf = c.createBuffer(1, c.sampleRate * len, c.sampleRate), n = buf.getChannelData(0);
+  for (let i = 0; i < n.length; i++) n[i] = (Math.random() * 2 - 1) * (.75 + .25 * Math.sin(i / 90) * Math.random());
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = buf; f.type = "bandpass"; f.Q.value = .8;
+  f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(3400, t + .2); f.frequency.exponentialRampToValueAtTime(1300, t + len);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .13); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  src.connect(f).connect(g).connect(c.destination); src.start(t);
+}
+let currentId = null;
 function activate(id){
+  if (currentId && currentId !== id) pageSound();
+  currentId = id;
   const ev = events.find(x => x.id === id);
   document.body.classList.toggle("bookview", !!(ev && (ev.books || ev.shots)));
   document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books || ev.shots)));
@@ -567,6 +603,55 @@ const io = new IntersectionObserver(entries => {
   });
 }, { root: scroller, threshold: 0.55 });
 scroller.querySelectorAll("section").forEach(s => io.observe(s));
+
+// ----- One page per scroll -----
+// A wheel or trackpad gesture turns one page only, however fast it is. Momentum left over
+// from that gesture is ignored; the next page needs a pause or a clear new push.
+// (Touch is handled by scroll-snap-stop in the CSS.)
+const pages = [...scroller.querySelectorAll("section")];
+menu.addEventListener("click", () => { goal = null; });
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const PUSH = 70;                                       // how firm a scroll must be to turn the page
+let goal = null;                                       // page being scrolled to, until it settles
+const here = () => goal !== null && performance.now() - turnedAt < 1600 ? goal : Math.round(scroller.scrollTop / scroller.clientHeight);
+const moving = () => { const t = performance.now() - turnedAt; return t < 650 || (goal !== null && t < 1600); };
+scroller.addEventListener("scroll", () => {
+  if (goal !== null && Math.abs(scroller.scrollTop - pages[goal].offsetTop) < 3) goal = null;
+}, { passive: true });
+let turnedAt = 0, lastWheel = 0, push = 0, spent = false, avg = 0, inCard = false;
+function turn(dir){
+  const i = here() + dir;
+  if (!pages[i]) return;
+  turnedAt = performance.now(); goal = i;
+  scroller.scrollTo({ top: pages[i].offsetTop, behavior: calm.matches ? "auto" : "smooth" });
+}
+scroller.addEventListener("wheel", e => {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), size = Math.abs(d);
+  const gap = now - lastWheel;
+  const fresh = gap > 450 || (gap > 180 && size > avg * .95);   // a pause means a new gesture (fading momentum does not)
+  const harder = size > avg * 2.5 + 30;                // so does a sudden stronger push
+  lastWheel = now;
+  if (fresh) { push = 0; spent = false; inCard = false; avg = size; }
+  const card = e.target.closest(".card");
+  const room = card && (d > 0 ? card.scrollHeight - card.clientHeight - card.scrollTop > 2 : card.scrollTop > 2);
+  const turning = moving();
+  if (room && !turning && !spent) { inCard = true; return; }   // read the story first
+  e.preventDefault();
+  if (turning) { avg = avg * .8 + size * .2; return; }
+  if ((spent || inCard) && !fresh && !harder) { avg = avg * .8 + size * .2; return; }
+  if (spent || inCard) { push = 0; spent = inCard = false; }
+  avg = avg * .8 + size * .2;
+  push = Math.sign(push) === Math.sign(d) ? push + d : d;
+  if (Math.abs(push) >= PUSH) { const dir = Math.sign(push); push = 0; spent = true; turn(dir); }
+}, { passive: false });
+addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("button,a,input,.card")) return;
+  const dir = { ArrowDown:1, PageDown:1, " ":e.shiftKey ? -1 : 1, ArrowUp:-1, PageUp:-1 }[e.key];
+  if (!dir) return;
+  e.preventDefault();
+  if (!e.repeat && !moving()) turn(dir);
+});
 
 // progress bar + minaret builds from the base
 const bar = document.getElementById("progress");
@@ -685,6 +770,18 @@ window.onYouTubeIframeAPIReady = () => {
     }
   });
 };
+
+// ----- Scroll sound: a soft page turn, made in the browser. Off until the visitor taps it on. -----
+const sfxBtn = document.getElementById("sfxBtn");
+function setSfx(on, say){
+  sfxOn = on;
+  sfxBtn.setAttribute("aria-pressed", on);
+  sfxBtn.querySelector(".lbl").textContent = on ? "on" : "off";
+  try { localStorage.setItem("qadian-sfx", on ? "1" : "0"); } catch (_) {}
+  if (say) { sfxAt = 0; pageSound(); }
+}
+sfxBtn.addEventListener("click", () => setSfx(!sfxOn, true));
+try { if (localStorage.getItem("qadian-sfx") === "1") setSfx(true); } catch (_) {}
 
 // ----- Nazm player -----
 const NAZM_AUDIO = "audio/khusha-naseeb.mp3";   // "Khusha Naseeb Keh Tum Qadian" (see SOURCES.md)
