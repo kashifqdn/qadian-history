@@ -210,6 +210,15 @@
     .gallery.col .small{width:70%} .gallery.col .small .pic{height:13vh;aspect-ratio:auto}
     .gallery.col .tabs button{font-size:.56rem;padding:.35rem .28rem}
   }
+  /* 1908: the entrance of Bahishti Maqbarah */
+  .bg .photo.garden{inset:0;background-position:50% 100%;transform:none;filter:brightness(1.12) saturate(1.12)}
+  @media (min-width:701px){
+    #y1908 .gallery{align-content:start;padding-top:5vh;gap:.8rem 1.2rem}
+    #y1908 .gallery .pic{max-height:16.5vh}
+  }
+  @media (min-width:1201px){ #y1908 .gallery .shot:has(.tabs) span{min-height:1.45em} }
+  #y1908 .card{background:rgba(22,34,52,.76)}
+  #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -634,10 +643,71 @@ const events = [
     mapnote:"Tap a picture to see it larger. Use the buttons to see more old photos.<br>Background: Minaratul Masih and Masjid Aqsa today, photo by Mastermaak, <a href=\"https://commons.wikimedia.org/wiki/File:Masjid_Aqsa_Large.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>; the sky was extended on the left.<br>Pictures: Old Qadian, alislam.org; 1939 and view from the minaret, Makhzan-e-Tasaweer, as published by Al Hakam; Baitud Dua, Makhzan-e-Tasaweer, as published by Light of Islam (India).",
     verify:false },
 
-  { id:"y1908", year:"1908", kicker:"A new era", title:"Khilafat-e-Ahmadiyya begins",
-    text:"The Promised Messiah (as) passes away, and Khilafat-e-Ula, the first Khilafat, begins.",
-    fact:"",
-    src:"Source needed", verify:true },
+  { id:"y1908", year:"1908", kicker:"The promise of Khilafat · 1908", title:"A day of grief, a day of promise", layout:"left",
+    photo:"images/bahishti-maqbarah-view.jpg", photoClass:"garden",
+    gallery:[
+      { src:"images/promised-messiah-grave.jpg", name:"Grave of the Promised Messiah (as)", line:"People praying at his grave, an old photo", pos:"0% 45%",
+        alt:"Old black and white photograph of the marble headstone of the Promised Messiah, with people standing beside it in prayer",
+        tabs:[
+          { tab:"Grave" },
+          { tab:"Garden", src:"images/bahishti-maqbarah-old.jpg", name:"Bahishti Maqbarah", line:"Headstones among the flowers, an old photo", pos:"40% 80%",
+            alt:"Old colour photograph of white headstones among flowers and palms in Bahishti Maqbarah, Qadian" },
+          { tab:"Cemetery", src:"images/bahishti-maqbarah-graves.jpg", name:"Bahishti Maqbarah", line:"Rows of graves and memorial stones", pos:"50% 80%",
+            alt:"Rows of white headstones and memorial plaques in Bahishti Maqbarah, Qadian, under a blue sky" }
+        ] },
+      { src:"images/maqam-zahoor-qudrat-e-saniya.jpg", name:"Maqam Zahoor Qudrat-e-Saniya", line:"Where the first Bai'at of Khilafat was taken", pos:"50% 24%",
+        alt:"White marble monument lit up at night, engraved with writing and surrounded by a fountain" },
+      { src:"images/khalifatul-masih-1-house.jpg", name:"House of the first Khalifa", line:"Home of Hazrat Maulvi Nooruddin (ra) in Qadian", pos:"50% 40%",
+        alt:"Old photograph of a brick house with arched doorways on a street in Qadian",
+        tabs:[
+          { tab:"House" },
+          { tab:"Portrait", src:"images/khalifatul-masih-1.jpg", name:"Hazrat Maulvi Nooruddin (ra)", line:"Khalifatul Masih I", pos:"50% 50%",
+            alt:"Old black and white portrait of Hazrat Maulvi Nooruddin, the first Khalifa" }
+        ] },
+      { src:"images/masjid-noor-old.jpg", name:"Masjid Noor", line:"Where the second Khalifa was elected in 1914", pos:"50% 60%",
+        alt:"Masjid Noor in Qadian, a red building with white domes and minarets and seven arched doorways" }
+    ],
+    text:"In May 1908 the Promised Messiah (as) passed away. People who loved him were heartbroken, and some opponents thought his community would end. The very next day, in a garden in Qadian, Khilafat began.",
+    bullets:[
+      "<b>26 May 1908:</b> Hazrat Mirza Ghulam Ahmad (as) passed away in Lahore at about 10:30 in the morning.<sup class=ref>1,2</sup>",
+      "<b>27 May 1908:</b> Hazrat Maulvi Nooruddin (ra) was chosen in Qadian as Khalifatul Masih I, the first Khalifa. About 1,200 Ahmadis were there, and they all took Bai'at at his hand.<sup class=ref>3</sup>",
+      "<b>The place:</b> The garden beside Bahishti Maqbarah, “the Heavenly Graveyard”. The spot is now called Maqam Zahoor Qudrat-e-Saniya, “the place where the Second Manifestation appeared”.<sup class=ref>4,5</sup>",
+      "<b>Why it matters:</b> Ahmadi Muslims see this day as God keeping His promise of Khilafat in the Holy Quran.<sup class=ref>6,7</sup>"
+    ],
+    fact:"<b>Did you know?</b> Hazrat Maulvi Nooruddin (ra) did not want to be the leader. He named three other people and said he would gladly take Bai'at at the hand of any of them. He accepted only when everyone asked him with one voice.<sup class=ref>3</sup>",
+    hadith:{ label:"The verse of Khilafat",
+      ar:"وَعَدَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَيَسْتَخْلِفَنَّهُمْ فِى ٱلْأَرْضِ كَمَا ٱسْتَخْلَفَ ٱلَّذِينَ مِن قَبْلِهِمْ وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمُ ٱلَّذِى ٱرْتَضَىٰ لَهُمْ وَلَيُبَدِّلَنَّهُم مِّنۢ بَعْدِ خَوْفِهِمْ أَمْنًۭا ۚ يَعْبُدُونَنِى لَا يُشْرِكُونَ بِى شَيْـًۭٔا ۚ وَمَن كَفَرَ بَعْدَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْفَٰسِقُونَ",
+      en:"“Allah has promised to those among you who believe and do good works that He will surely make them Successors in the earth, as He made Successors from among those who were before them; and that He will surely establish for them their religion which He has chosen for them; and that He will surely give them in exchange security and peace after their fear: They will worship Me, and they will not associate anything with Me. Then whoso is ungrateful after that, they will be the rebellious.”",
+      ref:"The Holy Quran, Surah An-Nur, 24:56. In copies that do not count Bismillah as a verse, it is 24:55.<sup class=ref>6</sup>",
+      note:"This is called Ayat-e-Istikhlaf, the verse of Khilafat. “Successors” here means Khalifas. The verse promises that after a time of fear, God gives peace again through Khilafat.<sup class=ref>6</sup>" },
+    story:[
+      { h:"He had prepared them",
+        p:"In December 1905 he wrote a small book called Al-Wasiyyat (The Will). He told his followers that his death was near, and that God would send a “second Manifestation” of His power after him: “And that second Manifestation cannot come unless I depart.” He said that it would stay with them always.<sup class=ref>7</sup> In Urdu it is called Qudrat-e-Saniya, and it means Khilafat." },
+      { h:"His last morning",
+        p:"He was in Lahore, writing his last book, A Message of Peace. On the night of 25 May he became very ill. In the morning he asked if it was time for Fajr, and he offered the prayer lying in bed. The words people heard him repeat were “Allah, my beloved Allah.”<sup class=ref>1,2</sup>" },
+      { h:"The journey home",
+        p:"That evening he was taken by train to Batala. From there his followers carried him to Qadian on their shoulders. On the morning of 27 May he was brought to his garden, so that people could see him for the last time.<sup class=ref>1,2</sup>" },
+      { h:"The first Khalifa",
+        p:"Leading members went to the house of Hazrat Maulvi Nooruddin (ra) and asked him to lead them. He first offered a prayer, and then went with them to the garden. There he told everyone that taking Bai'at means to “sell yourselves”, and that they would have to obey him. They all agreed. The men took Bai'at first, and then the women.<sup class=ref>3</sup>" },
+      { h:"The funeral",
+        p:"Only after the Bai'at did Khalifatul Masih I (ra) lead the funeral prayer. The Promised Messiah (as) was buried in Bahishti Maqbarah at about six in the evening.<sup class=ref>2,3</sup> The place of that prayer is still known as Janazah Gah.<sup class=ref>5</sup>" },
+      { h:"Bahishti Maqbarah",
+        p:"The Promised Messiah (as) had started this graveyard himself in 1905, after God showed him in a dream a place for the graves of righteous members of his community. The first person buried there was Hazrat Maulvi Abdul Karim (ra), in December 1905.<sup class=ref>5</sup> Khalifatul Masih I (ra) is also buried there, next to the Promised Messiah (as).<sup class=ref>4</sup>" },
+      { h:"Masjid Noor and the second Khalifa",
+        p:"Masjid Noor was built in the time of Khalifatul Masih I (ra).<sup class=ref>4</sup> He passed away on Friday, 13 March 1914. The next day, after the Asr prayer, people gathered in Masjid Noor and chose Hazrat Mirza Bashiruddin Mahmud Ahmad (ra) as Khalifatul Masih II. He was 25 years old.<sup class=ref>1,8</sup>" }
+    ],
+    sources:[
+      "“Re-Institution of Khilafat”, <a href=\"https://www.alislam.org/articles/re-institution-khilafat/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“25–31 May”, This Week in History, <a href=\"https://www.alhakam.org/25-31-may\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“The birth of Khilafat-e-Ahmadiyya”, <a href=\"https://www.alhakam.org/the-birth-of-khilafat-e-ahmadiyya-baiat-at-the-hand-of-hazrat-khalifatul-masih-i\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, quoting <i>Al Badr</i>, 2 June 1908, and the announcement of 28 May 1908.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), pp. 26–28.",
+      "“Diyar-e-Masih-e-Maud (Qadian)”, in Urdu, 23 March 2021, <a href=\"https://alfazlonline.org/23/03/2021/33545/\" target=\"_blank\" rel=\"noopener\">Daily Al Fazl Online</a>.",
+      "The Holy Quran 24:56, translation by Hazrat Maulvi Sher Ali (ra), <a href=\"https://www.alislam.org/quran/app/24:56\" target=\"_blank\" rel=\"noopener\">alislam.org</a>, and “A passage from the Quran on Khilafat”, <a href=\"https://www.alislam.org/articles/passage-quran-khilafat/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Hazrat Mirza Ghulam Ahmad (as), <i>The Will (Al-Wasiyyat)</i>, pp. 5–8, quoted in the “Ahmadiyya Khilafat Centenary Message”, <a href=\"https://www.alislam.org/articles/ahmadiyya-khilafat-centenary-message/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Hazrat Mirza Bashiruddin Mahmud Ahmad”, <a href=\"https://www.alislam.org/articles/hazrat-mirza-bashiruddin-mahmud-ahmad/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>."
+    ],
+    mapnote:"Tap a picture to see it larger. Use the buttons to see more photos.<br>Background: Bahishti Maqbarah, Qadian, Makhzan-e-Tasaweer, as published by Al Hakam.<br>Pictures: grave, garden, cemetery and Maqam Zahoor Qudrat-e-Saniya, as published by Al Hakam (Makhzan-e-Tasaweer where marked); house, portrait and Masjid Noor, Al-Nahl 2008, pp. 26–27.",
+    verify:false },
 
   { id:"y1916", year:"1916", kicker:"Completed", title:"The Minaret stands tall",
     text:"Minaratul Masih is completed and rises over Qadian.",
@@ -713,7 +783,7 @@ events.forEach((e, i) => {
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
-      ${e.hadith ? `<div class="hadith"><div class="storylabel">Hadith</div><p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p><p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
+      ${e.hadith ? `<div class="hadith"><div class="storylabel">${e.hadith.label || "Hadith"}</div><p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p><p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
