@@ -227,6 +227,39 @@
   @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13vh} }
   #y1908 .card{background:rgba(22,34,52,.76)}
   #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
+  /* 1947: an old road photo, three framed pictures and a wall of names */
+  .bg .photo.road47{inset:0;transform:none;filter:none;background-image:url("images/partition-road-1947.jpg");background-position:50% 60%}
+  #y1947 .card{background:rgba(30,28,32,.8)}
+  #y1947 .gallery .shot figcaption{background:rgba(32,29,32,.97)} #y1947 .gallery .pic{background:#171518;max-height:none}
+  #y1947 .gallery img{object-fit:contain}
+  #y1947 .gallery.col{width:min(31vw,32rem,60vh);display:flex;flex-wrap:wrap;gap:.9rem}
+  #y1947 .shot{width:calc((100% - .9rem)/2)} #y1947 .shot .pic{aspect-ratio:3/2}
+  #y1947 .shot:nth-child(1){width:100%} #y1947 .shot:nth-child(1) .pic{aspect-ratio:800/378}
+  #y1947 .shot:nth-child(2){width:calc((100% - .9rem - 32px)*.401 + 16px)} #y1947 .shot:nth-child(2) .pic{aspect-ratio:894/594}
+  #y1947 .shot:nth-child(3){width:calc((100% - .9rem - 32px)*.598 + 16px)} #y1947 .shot:nth-child(3) .pic{aspect-ratio:862/384}
+  .wall{position:relative;width:100%;height:17vh;overflow:hidden;border:1px solid rgba(217,178,95,.65);border-radius:10px;background:rgba(24,20,22,.9);color:#f1dccb;cursor:pointer;padding:0;font:inherit}
+  .wall .roll{position:absolute;left:0;right:0;top:0;display:block;animation:roll 420s linear infinite paused;will-change:transform}
+  section.visible .wall .roll{animation-play-state:running}
+  .wall i{display:block;font:600 .86rem/1.7 "Cormorant Garamond",serif;white-space:nowrap}
+  .wall b{position:absolute;left:0;right:0;bottom:0;padding:1.1rem .4rem .4rem;font:600 .74rem Inter,sans-serif;color:#ffe2a6;background:linear-gradient(180deg,transparent,#181416 55%)}
+  @keyframes roll{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+  @media (prefers-reduced-motion: reduce){ .wall .roll{animation:none} }
+  .namesbtn{display:block;margin:1rem 0 0;font:600 .88rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer}
+  #names{margin:auto;width:min(94vw,1100px);height:88vh;max-height:88vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#1b1719;color:#f6ebe0;overflow:hidden}
+  #names[open]{display:flex;flex-direction:column} #names::backdrop{background:rgba(12,8,10,.82)}
+  .nhead{display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid rgba(217,178,95,.35)}
+  .nhead h2{font:700 1.7rem/1.1 "Cormorant Garamond",serif;margin:0;color:#ffe2a6}
+  .nhead button{font:600 .85rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer}
+  .nhead input{grid-column:1/-1;font:1rem Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:.6rem .8rem}
+  .nbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:.8rem 1.2rem 1.4rem;font:.86rem/1.5 Inter,sans-serif} .nbody a{color:#ffe2a6}
+  .nbody h3{font:700 1.25rem "Cormorant Garamond",serif;color:#ffe2a6;margin:1.2rem 0 .5rem}
+  .nbody ul{list-style:none;margin:0;padding:0;columns:3 17rem;column-gap:1.6rem} .nbody li{break-inside:avoid;padding:.22rem 0}
+  .nbody li b{display:block;font-size:.84rem;font-weight:600} .nbody li span{display:block;font-size:.72rem;line-height:1.35;color:#cdbdb0}
+  @media (max-width:700px){
+    #y1947 .gallery.col{width:min(50vw,25vh);gap:.4rem} #y1947 .gallery .pic{height:auto} #y1947 .shot:nth-child(2){width:calc((100% - .4rem - 16px)*.401 + 8px)} #y1947 .shot:nth-child(3){width:calc((100% - .4rem - 16px)*.598 + 8px)}
+    #y1947 .shot:nth-child(n+2) b{font-size:.68rem} .wall{height:9.5vh} .wall i{font-size:.72rem;white-space:normal;line-height:1.45;padding:0 .2rem} .wall b{font-size:.62rem}
+    .nhead h2{font-size:1.35rem}
+  }
   /* 1916: film of the minaret; plain evening colours until it has loaded */
   .bg .photo.dusk{inset:0;transform:none;filter:none;background:linear-gradient(180deg,#6f7a92 0%,#8d8790 45%,#5b4f55 100%)}
   /* lets the film get ready while the page before it is open (1% visible, so the browser draws it) */
@@ -344,6 +377,7 @@
 
 <main id="scroller"></main>
 
+<dialog id="names" aria-labelledby="namesTitle"><div class="nhead"><h2 id="namesTitle">The Darveshan-e-Qadian</h2><button type="button" class="nclose">Close</button><input type="search" placeholder="Find a name or a town" aria-label="Find a name or a town"></div><div class="nbody"></div></dialog>
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
@@ -756,7 +790,7 @@ const events = [
     "galleryCls": "col",
     "gallery": [
       {
-        "src": "images/map-damascus-qadian.jpg",
+        "src": "images/map-damascus-qadian.jpg?v=2",
         "name": "Qadian is east of Damascus",
         "line": "The line between them runs almost straight east",
         "alt": "Satellite map with a golden line running east from Damascus in Syria to Qadian in Punjab, India, about 3,600 km away"
@@ -834,10 +868,99 @@ const events = [
     "verify": false
   },
 
-  { id:"y1947", year:"1947", kicker:"Partition", title:"The 313 Darveshan",
-    text:"At Partition, most of the community moves to Pakistan. 313 Darveshan-e-Qadian stay behind to guard the holy places.",
-    fact:"",
-    src:"Source needed", verify:true },
+  {
+    "id": "y1947",
+    "year": "1947",
+    "kicker": "Partition · 1947",
+    "title": "The 313 Darveshan",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "road47",
+    "galleryCls": "col",
+    "names": true,
+    "gallery": [
+      {
+        "src": "images/darveshan-group-old.jpg",
+        "name": "The Darveshan of Qadian",
+        "line": "An old group photo, date not given",
+        "alt": "Old black and white group photo of many rows of Darveshan in Qadian"
+      },
+      {
+        "src": "images/qadian-1947-leaving.jpg",
+        "name": "Leaving Qadian",
+        "line": "Villagers set out for Pakistan",
+        "alt": "Refugees with a loaded bullock cart near Qadian in 1947"
+      },
+      {
+        "src": "images/partition-convoy-1947.jpg",
+        "name": "Both ways",
+        "line": "Families leave West Pakistan for India",
+        "alt": "A large crowd of people and vehicles in a convoy from West Pakistan to India in 1947"
+      }
+    ],
+    "text": "In 1947 British India was divided into India and Pakistan. Millions of people lost their homes, and almost everyone had to leave Qadian. But 313 Ahmadis stayed to look after its holy places. They are called the Darveshan.",
+    "bullets": [
+      "<b>17 August:</b> The new border is announced. Qadian is in India.<sup class=ref>1</sup>",
+      "<b>31 August:</b> Hazrat Khalifatul Masih II (ra) leaves for Lahore, on the advice of the community.<sup class=ref>1,2</sup>",
+      "<b>16 November:</b> The last caravan leaves Qadian. The time of the Darveshan begins.<sup class=ref>3</sup>",
+      "<b>Their promise:</b> To guard Masjid Mubarak, Masjid Aqsa, Darul Masih and Bahishti Maqbarah.<sup class=ref>4</sup>"
+    ],
+    "fact": "<b>Did you know?</b> A <i>darvesh</i> is someone who leaves worldly comforts to live for God.<sup class=ref>4</sup> The number 313 recalls the Companions of the Holy Prophet (sa) at the Battle of Badr.<sup class=ref>3</sup>",
+    "hadith": {
+      "label": "The pledge of the Darveshan",
+      "en": "“We shall live in peace and harmony and shall co-operate with one another.”",
+      "ref": "From the pledge each Darvesh signed, as translated by Al Hakam<sup class=ref>4</sup>",
+      "note": "They also promised not to leave Qadian until they were told to, and that their officers would carry hardships themselves before troubling others.<sup class=ref>4</sup>"
+    },
+    "story": [
+      {
+        "h": "A line on a map",
+        "p": "Most people in Gurdaspur district were Muslim, and many expected it to become part of Pakistan. On 17 August 1947, two days after Partition, the new border was announced and Qadian was in India. About 18,000 people lived in the town, and 95 in every 100 were Ahmadi Muslims.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "A time of great sorrow",
+        "p": "Violence spread across Punjab, on both sides of the border. Muslims, Hindus and Sikhs all suffered.<sup class=ref>6</sup> By some estimates more than 15 million people were uprooted and almost one million died.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "A town full of guests",
+        "p": "By the middle of September, almost 50,000 people from nearby villages had come to Qadian for safety. Homes, gardens and streets became a camp. Thousands were fed from the community’s kitchen.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "Saying goodbye",
+        "p": "The first group of women left on 25 August. Hazrat Ummul Mu’minin (ra), the wife of the Promised Messiah (as), was among them.<sup class=ref>1</sup> On 29 August, Hazrat Khalifatul Masih II (ra) gave his last Friday Sermon in Qadian, in Masjid Mubarak. Two days later he left for Lahore.<sup class=ref>2</sup> No Khalifa has lived in Qadian since.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "How they were chosen",
+        "p": "Ahmadis were asked who would stay of their own will. Then lots were drawn from different groups, so that there would be people with many skills, even tailors and barbers. Hazrat Khalifatul Masih II (ra) approved the final list of 313.<sup class=ref>4</sup>"
+      },
+      {
+        "h": "A few streets to guard",
+        "p": "For several years the Darveshan had to stay inside a small area.<sup class=ref>3</sup> They guarded it day and night, and the Adhan was still called five times a day. People in danger heard it and came to them for help, and the Darveshan arranged safe journeys for them to Pakistan.<sup class=ref>3,4</sup>"
+      },
+      {
+        "h": "More arrive",
+        "p": "In 1948 some went home and others came to take their place. One group arrived on 6 January, another on 5 March, and 35 more in May. Among them were Companions of the Promised Messiah (as).<sup class=ref>5</sup>"
+      },
+      {
+        "h": "What others said",
+        "p": "Sardar Diwan Singh Maftoon, a well-known newspaper editor in Delhi, praised their courage in 1957. He wrote that when one remembers the Darveshan, one’s head bows in respect.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "When you visit",
+        "p": "Every prayer you offer in Masjid Mubarak or Masjid Aqsa today is possible because they stayed. Find one name in the list, remember it, and pray for him in Qadian."
+      }
+    ],
+    "sources": [
+      "Hazrat Mirza Bashir Ahmad (ra), <i>The Qadian Diary</i>, foreword and pp. 5–8, <a href=\"https://new.alislam.org/library/en/books/qadian-diary\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 32.",
+      "Dr Iftikhar Ahmad Ayaz, <i>The Devotion of Life</i>, pp. 455–460, <a href=\"https://new.alislam.org/library/en/books/devotion-of-life?page=455\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Nauman Hadi, “Darweshan-e-Qadian”, 28 December 2018, <a href=\"https://www.alhakam.org/darweshan-e-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Darweshan-e-Qadian”, with the list of names from <i>Tarikh-e-Ahmadiyyat</i> vol. 10, pp. 371–387, <a href=\"https://www.ahmadipedia.org/content/institution/5/darweshan-e-qadian\" target=\"_blank\" rel=\"noopener\">Ahmadipedia</a>.",
+      "Mujeebur Rahman, <i>Fazl-e-Umar</i> (Islam International Publications, 2012), pp. 250–252, <a href=\"https://new.alislam.org/library/en/books/fazl-e-umar?page=250\" target=\"_blank\" rel=\"noopener\">alislam.org</a>."
+    ],
+    "mapnote": "Tap a picture to see it larger.<br>Background and “Both ways”: Photo Division, Government of India, 1947, marked public domain in India on <a href=\"https://commons.wikimedia.org/wiki/Category:Partition_of_India_refugees\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>.<br>“The Darveshan of Qadian”: Makhzan-e-Tasaweer, as published by Al Hakam. “Leaving Qadian”: <i>The Qadian Diary</i>.",
+    "verify": false
+  },
 
   { id:"y1991", year:"1991", kicker:"Return", title:"A Khalifa returns",
     text:"Hazrat Khalifatul Masih IV (rh) visits Qadian for the 100th Jalsa Salana.",
@@ -853,6 +976,384 @@ const events = [
     text:"Walk the streets, climb toward the Minaret, and pray where history was made. Join Jalsa Salana Qadian.",
     fact:"", src:"", verify:false, cta:true }
 ];
+
+// The Darveshan-e-Qadian: [group, [[name, father, home town], ...]], in the order of the list on Ahmadipedia
+const DARVESHAN = [["Members and workers of Sadr Anjuman and Tehrik-e-Jadid, Qadian",[["Sahibzada Mirza Zafar Ahmad Sahib","Hazrat Mirza Sharif Ahmad Sahib","Qadian"],
+["Sahibzada Mirza Khalil Ahmad Sahib","Hazrat Mirza Bashiruddin Mahmud Ahmad Sahib","Qadian"],
+["Hazrat Maulvi Abdul Rehman Sahib Jatt","Hazrat Malik Barkat Ali Sahib","Qadian"],
+["Maulvi Barakat Ahmad Rajiki Sahib","Hazrat Maulana Ghulam Rasool Rajiki Sahib","Qadian"],
+["Sheikh Abdul Hameed Aajiz Sahib","Sheikh Muhammad Hussain Sahib","Qadian"],
+["Maulvi Muhammad Ibrahim Sahib Qadiani","Mian Mehr Din Sahib","Qadian"],
+["Major Dr Mahmood Ahmad Sahib","Qazi Muhammad Sharif Sahib","Quetta"],
+["Hassan Muhammad Khan Sahib Arif","Fazal Muhammad Khan Sahib Shimlavi",""],
+["Malik Salahuddin Sahib MA","Malik Niaz Muhammad Sahib",""],
+["Qureshi Abdul Rashid Sahib","Dr Abdul Aziz Sahib","Qadian"],
+["Fazal Elahi Khan Sahib","Hakim Karam Elahi Khan Sahib","Qadian"],
+["Maulvi Sharif Ahmad Amini Sahib","Seth Muhammad Ibrahim Bangvi Sahib","Qadian"],
+["Qureshi Ata-ur-Rehman Awan Sahib","Hazrat Hafiz Muhammad Amin Sahib","Kaimalpur"],
+["Chaudhry Abdul Haq Sahib","Chaudhry Allah Ditta Sahib","Qadian"],
+["Abdul Qayyum Sahib Compounder","Muhammad Zahoor Sahib","Qadian"],
+["Maulana Bakhsh Sahib (Bawarchi, Sahabi)","Khairatullah Sahib","Qadian"],
+["Sirajuddin Sahib (Muezzin)","Ghulam Qadir Sahib","Qadian"],
+["Maulvi Abdul Qadir Ehsan Sahib","Haji Muhammad Bakhsh Sahib","Qadian"],
+["Mirza Muhammad Zaman Sahib","Mirza Ahmad Din Sahib","Qadian"]]],
+["Ahmadis from Qadian and the surrounding areas",[["Mirza Muhammad Hayat Sahib","Hakim Ata Muhammad Sahib","Qadian"],
+["Sufi Abdul Qadir Sahib","Maulvi Abdul Haq Sahib","Qadian"],
+["Khawaja Abdul Karim Khalid Sahib","Khawaja Abdul Wahid Sahib","Qadian"],
+["Mian Zia-ud-Din Sahib","Mian Roshan Sahib Zargar","Qadian"],
+["Majeed Ahmad Sahib Driver","Ghulam Rasool Sahib","Qadian"],
+["Mirza Zaheeruddin Munawar Ahmad Sahib","Mirza Barkat Ali Sahib","Qadian"],
+["Abdul Wahid Sahib Pan-Firosh","Sheikh Abdullah Sahib","Qadian"],
+["Abdul Rahim Dayanat Sahib (Soda Water Factory)","Hazrat Maulvi Fazal Sahib Harsianwale","Qadian"],
+["Abdul Wahid Sahib","Muhammad Ramzan Sahib","Qadian"],
+["Abdul Hameed Sahib","Chaudhry Khudabakhsh Sahib","Qadian"],
+["Sain Abdul Rahman Sahib","Mistari Fazal Din Sahib","Qadian"],
+["Fazal Din Sahib Mashki","Noor Muhammad Sahib","Qadian"],
+["Lal Din Sahib","Faqir Din Sahib","Qadian"],
+["Muhammad Ahmad Khan Sahib","Munshi Noor Muhammad Khan Sahib","Qadian"],
+["Muhammad Abdullah Sahib","Noor Muhammad Sahib","Qadian"],
+["Bashir Ahmad Contractor Sahib Bhutta","Muhammad Abdullah Sahib","Qadian"],
+["Chaudhry Abdul Ghafoor Sahib","Chaudhry Allah Ditta Sahib","Qadian"],
+["Mistari Muhammad Hussain Sahib","Muhammad Qasim Sahib Rajput","Qadian"],
+["Muhammad Hussain Sahib Khurd","Mian Noor Muhammad Sahib","Qadian"],
+["Qureshi Fazal Haq Sahib","Mian Kamal Din Sahib","Qadian"],
+["Bashir Ahmad Sahib","Alam Din Khan Sahib","Qadian"],
+["Tayyab Ali Sahib Bengali","Abdul Mubarak Sahib","Qadian"],
+["Rafiq Ahmad Younis Sahib","Muhammad Ismail Sahib Sarsawi","Qadian"],
+["Muhammad Yahya Sahib","Muhammad Ismail Sahib Sarsawi",""],
+["Muhammad Abdullah Sahib","Sadruddin Sahib","Qadian"],
+["Ata Elahi Sahib","Imam Din Sahib","Qadian"],
+["Nasir Ahmad Sahib","Muhammad Abdullah Sahib","Qadian"],
+["Khawaja Majeed Ahmad Sahib","Khawaja Muhammad Sharif Sahib","Qadian"],
+["Khalifa Muniruddin Sahib","Khalifa Rashiduddin Sahib","Qadian"],
+["Muhammad Master Abdul Ghani Sahib","Muhammad Fazl Din","Qadian"],
+["Mirza Muhammad Iqbal Sahib","Mirza Azam Baig Sahib","Qadian"],
+["Jalaluddin Sahib","Muhammad Rahim Bakhsh Sahib","Qadian"],
+["Muhammad Ishaq Sahib","Abdul Karim Sahib","Qadian"],
+["Muhammad Siddique Sahib","Azizuddin Sahib","Qadian"],
+["Abdul Ghani Sahib","Muhammad Bakhsh Sahib","Qadian"],
+["Muhammad Ismail Sahib","Faqir Muhammad Sahib","Qadian"],
+["Abdul Rahman Sahib","Rehmatullah Sahib","Qadian"],
+["Muhammad Din Sahib","Muhammad Abdullah Sahib","Qadian"],
+["Nazir Ahmad Sahib","Elahi Bakhsh Sahib","Qadian"],
+["Muhammad Sadiq Sahib","Wariam Din Sahib","Qadian"],
+["Muhammad Sharif Sahib","Mehr Din Sahib","Qadian"],
+["Ali Muhammad Sahib","Din Muhammad Sahib","Qadian"],
+["Mahmood Ahmad Sahib","Sheikh Allah Bakhsh Peshawari Sahib","Qadian"],
+["Amiruddin Sahib","Fazluddin Sahib","Qadian"],
+["Ghulam Hussain Sahib","Nizamuddin Sahib","Qadian"],
+["Muhammad Ismail Sahib","Muhammad Abdullah Sahib","Qadian"],
+["Muhammad Shafi Sahib","Maula Bakhsh Sahib","Qadian"],
+["Jalaluddin Sahib","Sadruddin Sahib","Qadian"],
+["Din Muhammad Sahib","Abdul Sattar Sahib","Qadian"],
+["Abdul Ghafoor Sahib","Ahmad Din Sahib","Qadian"],
+["Qamaruddin Sahib","Ibrahim Hem Sahib","Qadian"],
+["Muhammad Sulaiman Sahib","Rasool Bakhsh Sahib","Qadian"],
+["Fazlur Rehman Sahib","Roshanuddin Sahib","Qadian"],
+["Muhammad Ahmad Sahib (Sahabi)","Ghulam Hussain Sahib","Qadian"],
+["Mumtaz Ahmad Hashmi Sahib","Qureshi Shah Din Sahib","Qadian"],
+["Syed Mahmood Ahmad Sahib","Syed Hussain Ali Shah Sahib Dharam Koti","Qadian"],
+["Chaudhry Ghafoor Ahmad Sahib","Chaudhry Noor Ahmad Sahib","Qadian"],
+["Umar Din Sahib","Muhammad Khan Sahib","Qadian"],
+["Muhammad Sultan Sahib (Khushnavis)","Mian Juma Khan Sahib","Qadian"],
+["Mistari Hidayatullah Sahib","Mian Mehr Din Sahib","Qadian"],
+["Mian Abdul Azeem Sahib (Jildsaaz)","Mian Rahmatullah Sahib","Qadian"],
+["Muhammad Shafi Sahib (Painter)","Mian Lal Din Sahib (Zargar)","Qadian"],
+["Mistari Ghulam Qadir Sahib","Muhammad Din Sahib","Qadian"],
+["Mahmood Ahmad Sargodhavi Sahib","Sheikh Maula Bakhsh Sahib","Qadian"],
+["Sher Muhammad Poonchhi Sahib","Fazluddin Sahib","Qadian"],
+["Abdul Rashid Anwar Sahib Baddomalhi","Maulvi Abdul Haq Sahib","Qadian"],
+["Ghulam Ahmad Sahib","Muhammad Din Sahib Jalal Puri","Qadian"],
+["Maulvi Ghulam Mustafa Sahib","Maulvi Abdul Haq Sahib","Qadian"],
+["Nazir Ahmad Sahib (Tailor)","Noor Ahmad Sahib","Qadian"],
+["Qureshi Abdul Qadir Sahib Awan","Hazrat Hafiz Muhammad Amin Sahib Awan","Qadian"],
+["Muhammad Din Sahib","Ghulam Nabi Sahib","Qadian"],
+["Abdul Muttalib Sahib Bengali","Munshi Daimullah Sahib","Qadian"],
+["Mirza Abdul Latif Sahib","Mirza Mehtab Sahib","Qadian"],
+["Syed Muhammad Ajmal Sahib","Syed Muhammad Afzal Sahib","Qadian"],
+["Khawaja Abdul Sattar Sahib","Khawaja Muhammad Abdullah Sahib","Qadian"],
+["Mir Ghulam Rasool Hazaravi Sahib","Mir Wali Khan Sahib Hazaravi","Qadian"],
+["Maulvi Ghulam Ahmad Sahib Arshad","Maulvi Noor Muhammad Sahib","Qadian"],
+["Khawaja Muhammad Ismail Sahib (Sahabi)","Hazrat Khawaja Ghulam Rasool Sahib","Qadian"],
+["Hafiz Abdul Rahman Sahib Peshawari Sahabi","Mian Ahmad Jan Sahib","Qadian"],
+["Hakim Nematullah Sahib","Hakim Allah Ditta Sahib (Qalisaaz)","Qadian"],
+["Qazi Abdul Hameed Sahib","Qazi Abdul Aziz Sahib","Qadian"],
+["Muhammad Ibadullah Sahib","Abdul Hameed Sahib","Qadian"],
+["Amir Ahmad Sahib (former Muezzin Masjid Mubarak)","Mehr Din Sahib","Qadian"],
+["Chaudhry Badruddin Sahib (Amil)","Chaudhry Abdul Ghani Sahib","Qadian"],
+["Abdul Rashid Niaz Sahib","Chaudhry Abdul Hakim Sahib","Qadian"],
+["Fakhruddin Malabari Sahib","Mahan Kati Sahib","Qadian"],
+["Saeed Ahmad Sahib","Abdul Karim Sahib","Qadian"],
+["Sheikh Abdul Qadir Sahib","Abdul Karim Sahib","Qadian"],
+["Ahmad Hussain Sahib","Muhammad Hussain Sahib","Qadian"],
+["Muhammad Yusuf Sahib Zirvi","Nizamuddin Sahib","Qadian"],
+["Sirajuddin Sahib (Salis)","Chiraghuddin Sahib","Qadian"],
+["Muhammad Tufail Sahib (former Patwari)","Chaudhry Faiz Muhammad Sahib","Qadian"],
+["Muhammad Din Sahib","Umar Din Sahib","Qadian"],
+["Sher Ahmad Khan Sahib","Khan Mir Sahib Kabuli","Qadian"],
+["Baba Allah Bakhsh Sahib (Sahabi)","Muhkam Din Sahib Harchwal","Qadian"],
+["Bhai Hazrat Sher Muhammad Sahib (Sahabi)","Miran Bakhsh Sahib","Qadian"],
+["Hakim Abdul Rahim Sahib","Mian Muhammad Jafar Sahib","Qadian"],
+["Sadruddin Sahib (Sahabi)","Rahim Bakhsh Sahib","Qadian"],
+["Bhaag Din Sahib (Sahabi)","Muhammad Bakhsh Sahib","Qadian"],
+["Baba Bhag Sahib Amritsar (Sahabi)","Mian Jivah Sahib","Qadian"],
+["Khudabakhsh Sahib","Gago Sahib","Qadian"],
+["Ali Muhammad Sahib","Jamaluddin Sahib","Qadian"],
+["Sheikh Ahmad Sahib (Sahabi)","Ghulam Ha-Meem Sahib","Qadian"],
+["Syed Abdul Rahim Sahib Afghan","Syed Amir Sahib Pathan","Qadian"],
+["Sufi Ali Muhammad Sahib","Maula Bakhsh Sahib","Qadian"],
+["Shamsuddin Sahib (Ma‘zoor)","Shirin Khan Sahib","Qadian"],
+["Mir Abdul Subhan Sahib (Sahabi)","Rehman Khan Sahib",""],
+["Munshi Muhammad Sadiq Sahib","Muhammad Tufail Sahib",""],
+["Aziz Goonga Sahib","Shamsuddin Sahib",""],
+["Muhammad Abdullah Sahib","Hazrat Khan Zulfiqar Ali Khan",""]]],
+["Village preachers",[["Syed Manzoor Ahmad Shah","Muhammad Syed Hussain Shah","Gujrat"],
+["Bashir Sahib Mahilpuri","Ali Bakhsh Sahib","Hoshiarpur"],
+["Nawab Muhammad Khan Sahib","Khawaja Din Sahib","Gujrat"],
+["Ataullah Sahib","Maulvi Sher Muhammad Sahib","Sargodha"],
+["Muhammad Sharif Sahib","Nabi Bakhsh Sahib",""],
+["Faiz Ahmad Sahib","Habibullah Sahib","Sindh"],
+["Muhammad Sultan Ahmad Sahib","Syed Fazal Ahmad Shah Sahib","Qadian"],
+["Abdul Rahim Kashmiri Sahib","Abdul Aziz Sahib","Ogam, Kashmir"],
+["Ali Muhammad Sahib Kashmiri","Abdul Samad Sahib","Kulgam, Kashmir"],
+["Muhammad Ramzan Sahib","Choghta Ghulam Ahmad Sahib","Hamusan, Kashmir"],
+["Abdul Ghani Sahib","Muhammad Din Sahib","Sargodha"],
+["Muhammad Sadiq Sahib","Sheikh Rahim Bakhsh Sahib","Lahore"],
+["Bashir Ahmad Sahib Khadim","Mian Allah Bakhsh Sahib","Qadian"],
+["Fateh Muhammad Sahib Aslam","Roda Sahib","Gurdaspur"],
+["Syed Manzoor Ahmad Sahib (Amil)","Syed Fazal Muhammad Shah Sahib","Lyallpur"],
+["Bashir Ahmad Sahib Baangravi","Muhammad Ismail Sahib","Sialkot"],
+["Bashir Ahmad Sahib Dhillu","Muhammad Hussain Sahib","Sialkot"],
+["Qureshi Muhammad Shafi Sahib Abid","Mian Allah Rakha Sahib","Gujranwala"],
+["Maulvi Khurshid Ahmad Sahib Prabhakar","Choudhry Nawab Din Sahib","Lyallpur"],
+["Hakim Sirajuddin Sahib","Hakim Muhammad Bakhsh Sahib","Gujrat"],
+["Sirajul Haq Sahib","Hazrat Munshi Abdul Haq Sahib (Katib)","Gujrat"],
+["Ghulam Nabi Sahib","Chaudhry Fazluddin Sahib","Sialkot"],
+["Muhammad Ahmad Sahib (Faqir Sani)","Maula Bakhsh Sahib","Sialkot"],
+["Muhammad Yusuf Sahib","Rahim Bakhsh Sahib","Lahore"],
+["Muhammad Sharif Sahib","Muhammad Ali Sahib","Sialkot"],
+["Abdul Latif Sahib","Abdul Rahman Sahib","Lyallpur"],
+["Muhammad Abdullah Sahib Kashmiri","Ghulam Muhammad Sahib","Ratyal, Jammu"],
+["Hafiz Aladdin Sahib","Nawab Din Sahib","Kaimalpur"],
+["Maulvi Abdul Hameed Mumin Sahib","Allah Ditta Sahib","Lyallpur"],
+["Aslam Khan Sahib","Asadullah Khan Sahib","Fatehpur, UP"],
+["Ferozuddin Sahib","Karimullah Sahib","Gurdaspur"],
+["Maulvi Muhammad Sadiq (Naqid) Sahib","Allah Rakha Sahib","Lyallpur"],
+["Abdul Haq Fazl Sahib","Ahmad Din Sahib","Sialkot"],
+["Allah Bakhsh Sahib","Khuda Bakhsh Sahib","Sargodha"],
+["Khan Muhammad Sahib","Imam Din Sahib","Gujrat"],
+["Abdul Sattar Sahib","Allah Bakhsh Sahib","Sheikhupura"],
+["Ghulam Muhammad Sahib","Rahim Bakhsh Sahib","Gujrat"],
+["Muhammad Usman Ali Sahib Bengali","Abbas Ali Sahib","Halqa Masjid Fazl"],
+["Obaidul Rahman Sahib Fani","Hafiz Ata-ur-Rehman Sahib","Chattogram, Bangladesh"],
+["Nematullah Khan Sahib","Inayatullah Khan Sahib",""],
+["Motahhar Ali Bengali Sahib","Akbar Ali Sahib","East Bengal"],
+["Maulvi Muhammad Umar Ali Sahib Bengali","Bashiruddin Sahib","East Bengal"],
+["Abdul Salam Sahib Bengali","Qalu Jee Sahib","Memon Singh, East Bengal"],
+["Abdul Muttalib Sahib Bengali","Munshi Daimullah Sahib","Memon Singh, East Bengal"]]],
+["Permanent Khuddam",[["Captain Sher Wali Sahib","Hayat Khan Sahib","Jhelum"],
+["Subedar Abdul Ghafoor","Subedar Khushhaal Khan Sahib","Mardan"],
+["Subedar Barkat Ali Sahib","Muhammad Ismail Sahib","Gujrat"],
+["Jamadar Raja Subah Khan Sahib","Raja Ghulam Muhammad Sahib (Zaildaar)","Jhelum"],
+["Subedar Allah Yar Khan Sahib","Fateh Muhammad Khan Sahib","Sargodha"],
+["Jamadar Muhammad Abdullah Sahib","Choudhry Noor Muhammad Sahib","Multan"],
+["Jamadar Abdul Hameed Sahib","Ahmad Din Sahib","Sialkot"],
+["Jamadar Mubashir Ahmad Sahib","Master Hussain Khan Sahib","Qadian"],
+["Jamadar Malik Muhammad Rafiq Sahib","Chaudhry Ali Bakhsh Sahib","Sialkot"],
+["Maulvi Abdul Qadir Sahib Danish","Hazrat Dr Abdul Rahim Dehlvi Sahib","Qadian"],
+["Chaudhry Mahmood Ahmad Arif Sahib","Hakim Sher Muhammad Khan Sahib","Sheikhupura"],
+["Aziz Ahmad Sahib","Munshi Abdul Khaliq Sahib","Qadian"],
+["Jalaluddin Sahib","Mian Shahabuddin Sahib","Gurdaspur"],
+["Muhammad Buta Sahib (Muhammad Khizar Sahib)","Chaudhry Jhande Khan Sahib","Sialkot"],
+["Muhammad Sharif Sahib","Miran Bakhsh Sahib","Gujrat"],
+["Ghulam Qadir Sahib","Abdul Ghaffar Sahib","Gujrat"],
+["Bashir Ahmad Sahib","Nizamuddin Sahib","Sialkot"],
+["Muhammad Yusuf Sahib","Muhammad Ismail Sahib","Gujrat"],
+["Muhammad Aziz Sahib","Mansab Khan Sahib","Gujrat"],
+["Bahadur Khan Sahib","Mian Shadi Khan Sahib","Sargodha"],
+["Muhammad Yusuf Sahib","Yaqub Khan Sahib","Qadian"],
+["Khurshid Ahmad Zia Sahib","Sanaullah Sahib","Sialkot"],
+["Ahmad Khan Sahib","Baz Khan Sahib","Gujrat"],
+["Muhammad Musa Sahib","Mian Abdullah Sahib","Sheikhupura"],
+["Mirza Muhammad Ishaq Sahib","Mian Muhammad Din Sahib","Gujranwala"],
+["Fazal Elahi Gujrati Sahib","Mian Abdullah Sahib","Gujrat"],
+["Nawab Din Sahib","Mian Khawaj Din Sahib","Qadian"],
+["Ghulam Ahmad Sufi Sahib","Sardar Muhammad Khan Sahib","Gurdaspur"],
+["Manzoor Ahmad Sahib","Chaudhry Noor Muhammad Cheema Sahib","Sialkot"],
+["Sharif Ahad Dogar Sahib","Sardar Khan Sahib","Sialkot"],
+["Muhammad Fazil Sahib","Shah Muhammad Sahib","Gujrat"],
+["Chaudhry Sikandar Khan Sahib","Lal Khan Sahib","Gujrat"],
+["Atta Ullah Sahib","Mian Sultan Bakhsh Sahib","Jhelum"],
+["Rafiuddin Miran Sahib","Miran Bakhsh Sahib Kashmiri","Gujrat"],
+["Sultan Ahmad Sahib","Muhammad Bakhsh Sahib","Gujrat"],
+["Ziaul Haq Sahib","Malik Bahaul Haq Sahib","Jhelum"],
+["Masihullah Sahib","Abdul Ghafoor Sahib","Jhelum"],
+["Muhammad Khan Sahib","Kalay Khan Sahib","Gujrat"],
+["Hawaldar Muhammad Ashraf Sahib","Rehmat Khan Sahib","Gujrat"],
+["Muzaffar Ahmad Sahib","Abdul Majeed Sahib","Sialkot"],
+["Amir Ali Sahib","Abdul Majeed Sahib","Sialkot"],
+["Bashir Muhaar Sahib","Haji Khud Bakhsh Sahib","Gujrat"],
+["Mirza Muhammad Din Sahib","Mirza Ghulam Muhammad Sahib","Gujrat"],
+["Fazal Ahmad Sahib","Munshi Ahmad Din Sahib","Gujrat"],
+["Fateh Muhammad Sahib","Qutbuddin Sahib","Qadian"],
+["Hassan Muhammad Sahib","Nooruddin Sahib","Gujrat"],
+["Abdul Qayyum Sahib","Ahmad Din Sahib","Gujrat"],
+["Ghulam Muhammad Sahib","Rahim Bakhsh Sahib","Gujrat"],
+["Salahuddin Sahib","Mian Fazal Haq Sahib","Sahiwal"],
+["Abdul Salam Sahib","Chaudhry Abdul Hakim Sahib","Sialkot"],
+["Abdul Ghafoor Sahib","Maulvi Rahmat Sahib","Sahiwal"],
+["Nazir Ahmad Sahib","Khuda Bakhsh Sahib","Lyallpur"],
+["Muhammad Khan Sahib","Raja Khan Sahib","Gujrat"],
+["Abdul Karim Sahib","Maula Bakhsh Sahib","Amritsar"],
+["Bashir Ahmad Sahib","Maula Bakhsh Sahib","Gujrat"],
+["Muhammad Ismail Sahib","Mian Jhande Khan Sahib","Gurdaspur"],
+["Muhammad Shafi Sahib","Umar Din Khan Sahib","Gujrat"],
+["Shah Muhammad Sahib","Sahibda Sahib","Gujrat"],
+["Wali Muhammad Khan Sahib","Shah Muhammad Sahib","Gujrat"],
+["Muhammad Bashir Sahib","Malik Muhammad Ibrahim Sahib","Gujrat"],
+["Zahoor Ahmad Nasir Sahib","Muhammad Murad Sahib","Gujranwala"],
+["Mirza Bashir Ahmad Sahib","Mirza Bahadur Baig Sahib","Gujrat"],
+["Zahoor Ahmad Sahib","Fatehuddin Sahib","Gujrat"],
+["Bashir Ahmad Hafizabadi Sahib","Mian Muhammad Murad Sahib","Gujranwala"],
+["Miran Bakhsh Sahib","Moladad Sahib","Gujrat"],
+["Muhammad Ramzan Sahib","Omar Bakhsh Sahib","Gujrat"],
+["Abdul Hameed Sahib","Elahi Bakhsh Sahib","Sheikhupura"],
+["Siddique Khan Sahib","Chirag Din Sahib","Lyallpur"],
+["Zakaria Khan Sahib","Muhammad Siddique Sahib","Sargodha"],
+["Nazir Ahmad Jajja Sahib","Ahmad Din Sahib","Sargodha"],
+["Mahmood Ahmad Sahib","Ghulam Muhammad Sahib","Sargodha"],
+["Hawaldar Muhammad Nawaz Goraya Sahib","Mehr Din Sahib","Gujranwala"],
+["Mirza Ghalib Baig Sahib","Mirza Muhammad Akram Sahib","Lahore Cantonment"],
+["Ataullah Gujrati Sahib","Allah Ditta Sahib","Gujrat"],
+["Ghulam Rasool Sahib","Chaudhry Shah Muhammad Sahib","Sheikhupura"],
+["Chaudhry Ataullah Sahib","Abdul Rehman Sahib","Sialkot"],
+["Malik Nazir Ahmad Sahib","Malik Mushtaq Ahmad Sahib","Peshawar"]]],
+["Khuddam from outside",[["Chaudhry Saeed Ahmad Sahib","Chaudhry Faiz Ahmad Sahib","Sialkot"],
+["Chaudhry Abdul Ghani Sahib","Chaudhry Muhammad Hayat Sahib","Gujrat"],
+["Chaudhry Muhammad Sadiq Sahib","Muhammad Ibrahim Sahib","Gujranwala"],
+["Basharat Khan Sahib","Munshi Sultan Alam Sahib","Gujrat"],
+["Mir Rafi Sahib","Dr. Barkatullah Sahib","Gujrat"],
+["Mirza Muhammad Sadiq Sahib","Mirza Imamuddin Sahib","Quetta"],
+["Malik Sultan Ahmad Sahib","Malik Khan Muhammad Sahib","Attock"],
+["Sheikh Abdul Haq Sahib","Sheikh Miran Bakhsh Sahib","Gujrat"],
+["Mian Ghulam Rasool Sahib","Mian Nabi Bakhsh Sahib","Sindh"],
+["Chaudhry Roshanuddin Sahib","Chaudhry Allah Ditta Sahib","Sialkot"],
+["Ghulam Muhammad Sahib","Abdullah Khan Sahib","Bahawalpur"],
+["Muhammad Shafi Sahib","Fazl Din Sahib","Bahawalpur"],
+["Muhammad Aslam Sahib","Pir Muhammad Sahib","Bahawalpur"],
+["Wadera Abdul Rehman Sahib","Wadera Ramzan Khan Sahib","Sindh"],
+["Chaudhry Ghulam Muhammad Sahib","Chaudhry Fateh Ali Sahib","Gujrat"],
+["Chaudhry Muhammad Hussain Sahib","Chaudhry Ghulam Hussain Sahib","Sheikhupura"],
+["Mian Muhammad Ismail Sahib","Mian Alam Din Sahib","Gujrat"],
+["Chaudhry Ali Muhammad Sahib","Chaudhry Akbar Ali Sahib","Gujrat"],
+["Master Muhammad Ibrahim Sahib Tailor","Mian Fazal Karim Sahib","Camp Maripur"],
+["Yas Ahmad Aslam Sahib","Master Shafi Sahib Aslam","Karachi"],
+["Chaudhry Bashir Ahmad Sahib","Chaudhry Hayat Ahmad Sahib","Sialkot"],
+["P. Muhammad Sahib","Abdullah Malabari Sahib","Malabar"],
+["Zainul Abidin Sahib","Abdul Qadir Sahib","Malabar"],
+["Khan Abdul Rehman Sahib","Khan Abdullah Sahib","Quetta"],
+["Mian Ghulam Rasool Sahib","Mian Ahaduddin Sahib","Gujranwala"],
+["Chaudhry Nabi Ahmad Sahib","Chaudhry Ghulam Ahmad Sahib","Sindh"],
+["Chaudhry Alam Din Sahib","Imam Bakhsh Sahib","Sindh"],
+["Ghulam Rasool Sahib","Sardar Khan Sahib","Bahawalpur"],
+["(Tailor Master) Abdul Haq Nasir Sahib","Master Abdul Haye (Tailor) Sahib","Gujranwala"],
+["Abdul Rahim Sahib","Elahi Bakhsh Sahib","Sindh"],
+["Mian Sultan Ahmad Sahib","Mian Muhammad Din Sahib","Sheikhupura"],
+["Muhammad Amin Sahib","Mubarak Ahmad Krishan Sahib","Sheikhupura"],
+["Chaudhry Shah Sahib","Chaudhry Fateh Muhammad Sahib","Bahawalpur"],
+["Chaudhry Manzoor Sahib","Chaudhry Ghulam Qadir Sahib","Bahawalpur"],
+["Chaudhry Muhammad Ahmad Sahib","Chaudhry Fazal Ahmad Sahib","Gujrat"],
+["Maulvi Muhammad Ayub Shams Sahib","Maulvi Ghulam Muhyiddin Sahib","Jhelum"],
+["Chaudhry Nazir Ahmad Sahib","Chaudhry Khudabakhsh Sahib","Sindh"],
+["Malik Bashir Ahmad Sahib","Malik Abdul Karim Sahib","Gujranwala"],
+["Karim Bakhsh Dar Sahib","Muhammad Abdullah Sahib","Quetta"],
+["Chaudhry Munawwar Ali Sahib","Chaudhry Sher Ali Sahib","Quetta"],
+["Mian Ahmad Din Sahib","Mian Alam Din Sahib","Gujrat"],
+["Mistari Roshanuddin Sahib","Mistari Hassan Din Sahib","Sialkot"],
+["Malik Ghulam Muhammad Sahib","Malik Buddhay Khan Sahib","Gujranwala"],
+["Mian Allah Rakha Sahib","Mian Arora Sahib","Sialkot"],
+["Mistri Muhammad Ahmad Sahib","Mistri Muhammad Ismail Sahib","Lahore"],
+["Muhammad Khan Sahib","Ahmad Khan Sahib","Sindh"],
+["Gehna Khan Sahib","Ali Bakhsh Sahib","Sindh"],
+["Rai Sardar Sahib","Rai Ghulam Qadir Sahib","Lyallpur"],
+["Master Abdul Haye Sahib Tailor","Babu Ata Muhammad Sahib","Gujrat"],
+["Chaudhry Nabi Ahmad Sahib","Chaudhry Hakim Din Sahib","Gujrat"],
+["Mian Nazir Ahmad Sahib","Mian Allah Ditta Sahib","Gujranwala"],
+["Daffadar Muhammad Abdullah Sahib","Mian Muhammad Ibrahim Sahib","Gujrat"],
+["Mian Jalaluddin Sahib","Mian Tajuddin Sahib","Gujrat"],
+["Mistari Manzoor Ahmad Sahib","Mistari Nizamuddin Sahib","Sialkot"],
+["Abdul Karim Sahib","Chaudhry Nabi Bakhsh Sahib","Gujranwala"],
+["Chaudhry Ataullah Sahib","Chaudhry Nabi Bakhsh Sahib","Sindh"],
+["Chaudhry Nazir Ahmad Sahib","Chaudhry Rustam Sahib","Gurdaspur"],
+["Chaudhry Ghulam Rasool Sahib","Chaudhry Muhammaduddin Sahib","Lyallpur"],
+["Chaudhry Bashir Sahib","Chaudhry Ghulam Ahmad Sahib","Sialkot"],
+["Chaudhry Khudabakhsh Sahib","Chaudhry Muhammad Ali Sahib","Sindh"],
+["Sharif Ahmad Khan Sahib","Mian Ghulam Muhammad Sahib","Sheikhupura"],
+["Ghulam Hussain Sahib","Malik Fateh Sahib","Lahore"],
+["Sheikh Sirajuddin Sahib","Sheikh Chiraguddin Sahib","Sheikhupura"],
+["Chaudhry Bashir Ahmad Sahib","Chaudhry Ghulam Muhammad Sahib","Sindh"],
+["Chaudhry Muhammad Sharif Sahib","Chaudhry Hassan Khan Sahib","Sheikhupura"],
+["Chaudhry Mubarak Ali Sahib","Chaudhry Banay Khan Sahib","Gurdaspur"]]],
+["First caravan, 6 January 1948",[["Captain Dr. Bashir Ahmad Sahib","Mehr Din Sahib","Dasuha, District Lyallpur"],
+["Maulvi Muhammad Hafeez Sahib Baqapuri","Maulvi Muhammad Ismail Sahib Baqapuri","Baqapur, District Gujranwala"],
+["Basharat Ahmad Sahib","Khoshi Muhammad Sahib","Qadian"],
+["Muhammad Ibrahim Sahib Khadim","Mehtab Din Sahib","Qadian"],
+["Master Muhammad Yaseen Sahib","Alam Din Sahib","Quetta"],
+["Sufi Khuda Bakhsh Sahib","Gohar Khan Sahib","Zira"],
+["Mir Muhammad Akbar Sahib","Mir Muhammad Bakhsh Sahib Wakil","Gujranwala"],
+["Hafiz Noor Elahi Sahib","Muhammad Arif Sahib","Kot Momin, District Sargodha"],
+["Abdul Karim Sahib (Hijam)","Allah Ditta Sahib","Taragri, District Gujranwala"],
+["Manzoor Ahmad Sahib Ghanoke","Master Yaqub Ali Sahib","Ghanoke Jajja, District Sialkot"]]],
+["Second caravan, 5 March 1948",[["Sahibzada Hazrat Mirza Wasim Ahmad Sahib","Hazrat Mirza Bashiruddin Mahmud Ahmad Sahib","ra"],
+["Maulvi Abdul Wahab Sahib Umar","Hazrat Maulvi Nooruddin Sahib Khalifatul Masih I","ra"],
+["Qureshi Iftikhar Ahmad Ashraf Sahib","Master Muhammad Ali Sahib Azhar","Qadian"],
+["Baba Allah Ditta Sahib","Mahiya Sahib","Qadian"],
+["Mistri Jan Muhammad Sahib","Hassan Bakhsh Sahib","Qadian"],
+["Abdul Ahad Khan Sahib","Muhammad Abdullah Sahib","Qadian"],
+["Baba Muhammaduddin Sahib","Bhola Sahib","Qadian"],
+["Haji Mataz Ali Sahib (Sahabi)","Hazrat Maulvi Zulfiqar Ali Khan Sahib Gohar","Qadian"],
+["Fateh Muhammad Sahib (Naanbai)","Abdullah Sahib","Qadian"],
+["Baba Noor Ahmad Sahib","Umaruddin Sahib","Qadian"],
+["Tamim Sahib Ceyloni","Mohiuddin Sahib","Ceylon"],
+["Malik Muhammad Abdullah Sahib","Malik Abdul Rahman Sahib","Nowshera Kakkay Zai, District Sialkot"],
+["Malik Muhammad Yusuf Sahib","Malik Ali Muhammad Sahib","Ratuchah, District Jhelum"],
+["Master Muhammad Ismail Sahib","Nizamuddin Sahib","Rajgarh, Lahore"],
+["Chaudhry Abdul Qadeer Sahib","Chaudhry Sardar Khan Sahib","Maulan Kay Chattha, District Gujranwala"]]],
+["Third caravan, May 1948",[["Hazrat Munshi Muhammad Din Sahib Wasilbaqi","Nooruddin Sahib","Kharian, Gujrat District"],
+["Hazrat Bhai Abdul Rahim Sahib Qadiani (Sahabi)","Jhandasangh Sahib","Qadian"],
+["Hazrat Bhai Abdul Rahman Sahib Qadiani (Sahabi)","Mehta Goran Datta Sahib","Qadian"],
+["Baba Sher Shah Sahib (Sahabi)","Vita Khan Sahib","Qadian"],
+["Baba Sultan Ahmad Sahib Sahabi","Noor Ali Sahib","Qadian"],
+["Malik Khair Din Sahib","Karim Din Sahib","Qadian"],
+["Chaudhry Hassan Din Sahib (Sahabi)","Fazal Din Sahib","Qadian"],
+["Chaudhry Faiz Ahmad Sahib","Ghulam Ghaus Sahib","Qadian"],
+["Mirza Mahmood Ahmad Baig Sahib","Mirza Karim Baig Sahib","Qadian"],
+["Noor Muhammad Sahib (Mashki)","Allah Ditta Sahib","Qadian"],
+["Siddiq Ahmad Sahib","Noor Muhammad (Mashki) Sahib","Qadian"],
+["Muhammad Ibrahim Sahib Ghalib","Dilawar Ali Sahib","Qadian"],
+["Noor Muhammad Sahib Poonchi","Fazal Ahmad Poonchi Sahib","Qadian"],
+["Dr. Attar Din Sahib (Sahabi)","Bhola Sahib","Qadian"],
+["Hafiz Abdul Aziz Sahib","Muhammad Bakhsh Sahib","Qadian"],
+["Hazrat Haji Muhammad-ud-Din Sahib (Sahabi)","Noor Ahmad Sahib","Tihaal, District Gujrat"],
+["Baba Sadruddin Sahib","Fazal Dada Sahib","Kakrali, District Gujrat"],
+["Chaudhry Jan Muhammad Sahib","Chaudhry Shah Muhammad Sahib","Ghatalian, District Sialkot"],
+["Chaudhry Fazal Ahmad Sahib","Chaudhry Mir Dad Sahib","Ghatalian, District Sialkot"],
+["Chaudhry Muhammad Abdullah Sahib","Ali Gohar Sahib","Lyallpur"],
+["Chaudhry Shukar Din Sahib","Nawab Din Sahib","Bann Bajwa, District Sialkot"],
+["Baba Ghulam Muhammad Sahib (Sahabi)","Faujdar Sahib","Manga, District Sialkot"],
+["Chaudhry Ata Muhammad Sahib","Jamiat Khan Sahib","Chak 290, District Lyallpur"],
+["Qazi Fazal Muhammad Sahib","Chaudhry Moj Din Sahib","Kapurthala"],
+["Sheikh Muhammad Yaqub Sahib","Taj Mahmood Sahib","Chiniot, District Jhang"],
+["Sheikh Ghulam Jilani Sahib","Samandar Din Sahib","Saman, District Lyallpur"],
+["Hafiz Sadruddin Sahib (Sahabi)","Muhammaduddin Sahib","Qadirabad, District Sialkot"],
+["Baba Allah Ditta Sahib","Shah Baz Khan Sahib","Dulmial, District Jhelum"],
+["Baba Karam Elahi Sahib (Sahabi)","Eida Sahib","Shamkay, District Sheikhupura"],
+["Khawaja Zia-ul-Haq Sahib","Abdul Haq Sahib","Gojrah, District Lyallpur"],
+["Abdullah Khan Sahib","Fateh Muhammad Sahib","Bhadal, District Sialkot"],
+["Syed Muhammad Sharif Shah Sahib","Syed Hussain Shah Sahib","Sialkot"],
+["Maulvi Aladdin Sahib","Ahmad Din Sahib","Shahdara, Lahore"],
+["Muhammad Ahmad Sahib Naseem","T. Hussain Kutty Sahib","Malabar"]]]];
+const DARVESHAN_COUNT = DARVESHAN.reduce((n, g) => n + g[1].length, 0);
 
 const scroller = document.getElementById("scroller");
 const menu = document.getElementById("menu");
@@ -893,7 +1394,7 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.names ? `<button type="button" class="wall" data-names aria-label="Read the names of the Darveshan"><span class="roll" aria-hidden="true">${DARVESHAN.map(g => g[1].map(n => `<i>${n[0]}</i>`).join("")).join("")}</span><b>Their names · tap to read</b></button>` : ""}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
@@ -903,7 +1404,8 @@ events.forEach((e, i) => {
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
-      ${e.hadith ? `<div class="hadith"><div class="storylabel">${e.hadith.label || "Hadith"}</div><p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p><p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
+      ${e.names ? `<button type="button" class="namesbtn" data-names>Read all ${DARVESHAN_COUNT} names</button>` : ""}
+      ${e.hadith ? `<div class="hadith"><div class="storylabel">${e.hadith.label || "Hadith"}</div>${e.hadith.ar ? `<p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p>` : ""}<p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
@@ -984,7 +1486,7 @@ scroller.addEventListener("wheel", e => {
   if (Math.abs(push) >= PUSH) { const dir = Math.sign(push); push = 0; spent = true; turn(dir); }
 }, { passive: false });
 addEventListener("keydown", e => {
-  if (document.getElementById("zoom").open) return;
+  if (document.querySelector("dialog[open]")) return;
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("button,a,input,.card")) return;
   const dir = { ArrowDown:1, PageDown:1, " ":e.shiftKey ? -1 : 1, ArrowUp:-1, PageUp:-1 }[e.key];
   if (!dir) return;
@@ -1037,6 +1539,21 @@ function fitMap89(){
   bg.querySelectorAll(".mk").forEach(m => { m.style.left = (m.dataset.x - x0) * s + "px"; m.style.top = (m.dataset.y - y0) * s + "px"; });
 }
 fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMap89);
+// 1947: the list of names, with a search box
+(function(){
+  const d = document.getElementById("names"), body = d.querySelector(".nbody"), q = d.querySelector("input");
+  function fill(){
+    const w = q.value.trim().toLowerCase(); let n = 0;
+    const h = DARVESHAN.map(([g, list]) => {
+      const L = list.filter(x => !w || x.join(" ").toLowerCase().includes(w)); n += L.length;
+      return L.length ? `<h3>${g}</h3><ul>${L.map(x => `<li><b>${x[0]}</b><span>son of ${x[1]}${x[2] ? " · " + x[2] : ""}</span></li>`).join("")}</ul>` : "";
+    }).join("");
+    body.innerHTML = (w ? `<p>${n} found</p>` : `<p>${DARVESHAN_COUNT} names, as listed on <a href="https://www.ahmadipedia.org/content/institution/5/darweshan-e-qadian" target="_blank" rel="noopener">Ahmadipedia</a> from <i>Tarikh-e-Ahmadiyyat</i>. The list is longer than 313 because it includes people who came in 1948 and later. The word “Respected” before each name is left out to save space. <i>Sahabi</i> means a Companion of the Promised Messiah (as).</p>`) + h;
+  }
+  document.querySelectorAll("[data-names]").forEach(b => b.addEventListener("click", () => { q.value = ""; fill(); d.showModal(); body.scrollTop = 0; d.querySelector(".nclose").focus(); }));
+  q.addEventListener("input", fill);
+  d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
+})();
 // 1891: tap a framed photo to see it large
 const zoom = document.getElementById("zoom");
 document.querySelectorAll(".gallery .pic").forEach(b => b.addEventListener("click", () => {
