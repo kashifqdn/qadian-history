@@ -264,6 +264,11 @@
     .wall{padding:.2rem .2rem .35rem} .wall .wen{font-size:.92rem} .wall .wur{font-size:.72rem;line-height:1.75} .wall .wtap{font-size:.66rem;padding:.4rem .55rem;white-space:nowrap}
   }
   .mapnote a{color:#ffe2a6}
+  /* 2005 and Today */
+  .bg .photo.jalsa05{inset:0;transform:none;filter:saturate(.75) brightness(.8);background-image:url("images/jalsa-qadian-2005-bg.jpg");background-position:60% 60%}
+  .bg .photo.qtoday{inset:0;transform:none;filter:saturate(.8) brightness(.75);background-image:url("images/qadian-today-bg.jpg");background-position:60% 40%}
+  .jump{display:inline-block;margin:.45rem .4rem 0 0;padding:.32rem .75rem;border:1px solid rgba(255,226,166,.55);border-radius:999px;color:#ffe2a6;text-decoration:none;font-size:.92em}
+  .jump:hover,.jump:focus-visible{background:var(--terra);border-color:var(--terra);color:#fff}
   /* 1991: the 100th Jalsa, with a photo slider */
   .bg .photo.jalsa91{inset:0;transform:none;filter:saturate(.7) brightness(.95);background-image:url("images/jalsa-qadian-1991-bg.jpg");background-position:50% 40%}
   .gallery.slider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
@@ -1101,14 +1106,237 @@ const events = [
     "verify": false
   },
 
-  { id:"y2005", year:"2005", kicker:"Live to the world", title:"Khalifatul Masih V (aba) in Qadian",
-    text:"Hazrat Khalifatul Masih V (aba) visits Qadian and delivers a Friday Sermon at Masjid Aqsa.",
-    fact:"<b>16 Dec:</b> Friday Sermon at Masjid Aqsa.<br><b>23 Dec:</b> first worldwide live broadcast from the Jalsa Gah.",
-    src:"Source needed", verify:true },
+  {
+    "id": "y2005",
+    "year": "2005",
+    "kicker": "A Khalifa returns · 2005",
+    "title": "Qadian speaks live to the world",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "jalsa05",
+    "galleryCls": "slider",
+    "slider": true,
+    "gallery": [
+      {
+        "src": "images/qadian-2005-children.jpg",
+        "name": "Waiting for their Khalifa",
+        "line": "Boys with the flags of India and of Ahmadiyyat, December 2005",
+        "alt": "Boys in caps holding small Indian and Ahmadiyya flags behind a rope"
+      },
+      {
+        "src": "images/qadian-2005-welcome.jpg",
+        "name": "Hazrat Khalifatul Masih V (aba) greets the people",
+        "line": "From the album of the journey from Delhi to Qadian",
+        "alt": "Hazrat Khalifatul Masih V (aba) raising his hand to greet a large crowd in a street"
+      },
+      {
+        "src": "images/qadian-2005-masjid-aqsa-sermon.jpg",
+        "name": "The first Friday Sermon",
+        "line": "Masjid Aqsa, 16 December 2005",
+        "alt": "Worshippers fill the courtyard of Masjid Aqsa, Qadian, facing the sermon"
+      },
+      {
+        "src": "images/qadian-2005-jalsa-gah-sermon.jpg",
+        "name": "Friday in the Jalsa Gah",
+        "line": "Thousands listen in the fog, 23 December 2005",
+        "alt": "A large seated crowd in front of a blue covered stage in the fog, with shoes left along the edge"
+      },
+      {
+        "src": "images/qadian-2005-huzoor-podium.jpg",
+        "name": "Live on MTA",
+        "line": "Hazrat Khalifatul Masih V (aba), 23 December 2005",
+        "alt": "Hazrat Khalifatul Masih V (aba) speaking behind a wooden podium with the Kalima written on it"
+      },
+      {
+        "src": "images/jalsa-qadian-2005.jpg",
+        "name": "Jalsa Salana Qadian 2005",
+        "line": "About 70,000 people came",
+        "alt": "Wide view of the Jalsa ground at Qadian in 2005, filled with people, with a blue stage on the right"
+      },
+      {
+        "src": "images/qadian-2006-farewell.jpg",
+        "name": "The day of goodbye",
+        "line": "Huge crowds see him off, 15 January 2006",
+        "alt": "Hazrat Khalifatul Masih V (aba) walking with a very large crowd behind him on the day he left Qadian"
+      }
+    ],
+    "text": "In December 2005 Hazrat Khalifatul Masih V (aba) came to Qadian for the first time as Khalifa. From this small town his voice went out live on MTA to the whole world.",
+    "bullets": [
+      "<b>16 December:</b> His first Friday Sermon in Qadian, in Masjid Aqsa. MTA goes live from Qadian for the first time.<sup class=ref>1,2</sup>",
+      "<b>23 December:</b> The first live broadcast to the world from the Jalsa Gah, the Jalsa ground.<sup class=ref>3</sup>",
+      "<b>26 to 28 December:</b> Jalsa Salana. About 70,000 people come.<sup class=ref>4,5</sup>",
+      "<b>15 January 2006:</b> He leaves, after about a month in Qadian.<sup class=ref>4,6</sup>"
+    ],
+    "fact": "<b>Did you know?</b> The live broadcast almost did not happen. The permission was still missing on 14 December, and offices had said it would take more time. That same afternoon it suddenly came. Two days later the whole world could listen.<sup class=ref>5</sup>",
+    "story": [
+      {
+        "h": "By train to Qadian",
+        "p": "He flew from Mauritius to Delhi, stayed there for two or three days, and took the train towards Qadian. He later said that the Minaret can be seen standing in glory from far away. At the grave of the Promised Messiah (as), prayer brings a peace that words cannot describe.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "Two reasons to be happy",
+        "p": "In his first sermon he said the day was special for two reasons. He had come to the town of the Promised Messiah (as) for the first time as Khalifa. And for the first time the message was going out from this town, live, to every corner of the earth.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "A promise comes true again",
+        "p": "About a hundred years before, God had told the Promised Messiah (as): “I shall cause thy message to reach the corners of the earth.” In 2005 it came true in a new way, from Qadian itself.<sup class=ref>1,4</sup>"
+      },
+      {
+        "h": "Like friends who were lost",
+        "p": "Guests came from all over India and from many countries. He said people met as if they had been apart for centuries. Families in Qadian gave their homes to the guests. Those with a courtyard put up tents in it.<sup class=ref>7</sup>"
+      },
+      {
+        "h": "Seven days on the road",
+        "p": "Some poor families came from small islands. They crossed the sea, waited, and then sat in trains for days. The journey took six or seven days. They were from hot places and Qadian was bitterly cold, but they were patient and happy. They said they came because the Khalifa would be there.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "A few seconds",
+        "p": "More than 5,000 people came from Pakistan. Most of them had time for only a handshake or one word. He said those few seconds told him the story of years.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "His mother",
+        "p": "His mother also travelled to Qadian. It was the first time he met her since he had become Khalifa. She was very weak, and he went to see her every evening.<sup class=ref>8</sup>"
+      },
+      {
+        "h": "At almost every door",
+        "p": "After the guests had gone, he visited almost every Ahmadi home in Qadian. He asked how the families were and prayed for them.<sup class=ref>4</sup> He also thanked the people of other faiths in the town, whose faces showed love in every street.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "Two kinds of tears",
+        "p": "When he came, the people of Qadian cried with joy. When he left, they cried because he was going. He said that of all his journeys so far, this was the first whose memory would not let him rest.<sup class=ref>6</sup>"
+      }
+    ],
+    "sources": [
+      "Friday Sermon, 16 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-16/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“This Week in History: 16–22 December”, <a href=\"https://www.alhakam.org/this-week-in-history-16-22-december\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“This Week in History: 23–29 December”, <a href=\"https://www.alhakam.org/this-week-in-history-23-29-december\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Historical importance of Jalsa Salana Qadian 2005”, <a href=\"https://www.alhakam.org/historical-importance-of-jalsa-salana-qadian-2005\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "Friday Sermon, 30 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-30/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>; attendance: “This Week in History: 27 December – 2 January”, <a href=\"https://www.alhakam.org/this-week-in-history-27-december-2-january\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "Friday Sermon, 20 January 2006 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2006-01-20/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon, 23 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-23/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Cherished memories of Jalsa Salana Qadian”, <a href=\"https://www.alhakam.org/cherished-memories-of-jalsa-salana-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+    ],
+    "mapnote": "Swipe or use the arrows to see more pictures. Tap a picture to see it larger.<br>The Urdu sermons are retold here in short, simple English.<br>Watch on alislam.org: <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-2005-opening-address/\" target=\"_blank\" rel=\"noopener\">opening address</a> and <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-2005-concluding-address/\" target=\"_blank\" rel=\"noopener\">concluding address</a>.<br>Pictures: <a href=\"https://www.ahmadiyyagallery.org/Historical-Event/India-Tour-2005\" target=\"_blank\" rel=\"noopener\">Ahmadiyya Gallery, India Tour 2005</a>; wide view of the Jalsa (also the background), Makhzan-e-Tasaweer, as published by Al Hakam.",
+    "verify": false
+  },
 
-  { id:"today", year:"Today", kicker:"Your turn", title:"Come to Qadian",
-    text:"Walk the streets, climb toward the Minaret, and pray where history was made. Join Jalsa Salana Qadian.",
-    fact:"", src:"", verify:false, cta:true }
+  {
+    "id": "today",
+    "year": "Today",
+    "kicker": "Your turn",
+    "title": "Come to Qadian",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "qtoday",
+    "galleryCls": "slider",
+    "slider": true,
+    "gallery": [
+      {
+        "src": "images/qadian-visit-station.jpg",
+        "name": "You arrive",
+        "line": "Guests at the old railway station of Qadian, Jalsa 2018",
+        "alt": "Crowds of guests with suitcases outside the red brick railway station of Qadian"
+      },
+      {
+        "src": "images/qadian-visit-darul-masih.jpg",
+        "name": "Darul Masih",
+        "line": "The home of the Promised Messiah (as), Jalsa 2017",
+        "alt": "The red and white gate of Darul Masih with visitors outside and Minaratul Masih behind"
+      },
+      {
+        "src": "images/qadian-visit-baitud-dua.jpg",
+        "name": "Baitud Dua",
+        "line": "Visitors take turns in the small room of prayer, 2018",
+        "alt": "Visitors climbing wooden steps to the door of Baitud Dua"
+      },
+      {
+        "src": "images/qadian-visit-masjid-mubarak.jpg",
+        "name": "Masjid Mubarak",
+        "line": "Covered in lights for the Jalsa of 2025",
+        "alt": "The stairs and dome of Masjid Mubarak, Qadian, covered in coloured lights at night"
+      },
+      {
+        "src": "images/qadian-visit-masjid-aqsa.jpg",
+        "name": "Masjid Aqsa and Minaratul Masih",
+        "line": "The courtyard on a Jalsa night, 2017",
+        "alt": "The white courtyard of Masjid Aqsa and the lit Minaratul Masih at night"
+      },
+      {
+        "src": "images/bahishti-maqbarah-view.jpg",
+        "name": "Bahishti Maqbarah",
+        "line": "The garden where the Promised Messiah (as) is buried",
+        "alt": "Bahishti Maqbarah in Qadian"
+      },
+      {
+        "src": "images/qadian-visit-langar.jpg",
+        "name": "Langar Khana",
+        "line": "Food for every guest, cooked on wood fires, 2018",
+        "alt": "A row of large black cooking pots on wood fires"
+      },
+      {
+        "src": "images/qadian-visit-roti.jpg",
+        "name": "Bread for thousands",
+        "line": "The roti plant in Qadian, 2018",
+        "alt": "Rows of fresh round rotis on a moving belt in the bakery of the Langar Khana"
+      }
+    ],
+    "text": "Every story you have read happened in one small town, and you can still walk into it. The Minaret shines at night. The Langar still feeds its guests. The streets are waiting for you.",
+    "bullets": [
+      "<b>Pray</b> in Masjid Mubarak, Masjid Aqsa and Baitud Dua.<sup class=ref>1</sup>",
+      "<b>Visit</b> Bahishti Maqbarah, and pray at the grave of the Promised Messiah (as).<sup class=ref>1</sup>",
+      "<b>Eat</b> in the Langar of the Promised Messiah (as), with people from many countries.<sup class=ref>2,3</sup>",
+      "<b>Join</b> Jalsa Salana Qadian, in the last days of December.<sup class=ref>3</sup>"
+    ],
+    "fact": "<b>Then and now:</b> 75 people came to the first Jalsa in 1891. At the 130th Jalsa, in December 2025, more than 13,000 people were in Qadian, and 37 countries were represented.<sup class=ref>3,4</sup>",
+    "story": [
+      {
+        "h": "A feeling to take home",
+        "p": "In Masjid Aqsa in 2005, Hazrat Khalifatul Masih V (aba) spoke about what Ahmadis feel when they enter this town. It is like an electric wave of spirituality running through the body. He said: do not let it fade. Make it a part of your life.<sup class=ref>5</sup>"
+      },
+      {
+        "h": "The best kind of journey",
+        "p": "He also said that there are many kinds of journeys, but a journey made for faith is a very blessed one.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "“People will come to you”",
+        "p": "There was a time when nobody visited Qadian, and even a little flour was hard to find. Then God told the Promised Messiah (as) that people would come to him from every distant track.<sup class=ref>7</sup> Today machines bake the bread, because so many guests come.<sup class=ref>2</sup> When you travel to Qadian, you become a part of that promise."
+      },
+      {
+        "h": "Stand where it happened",
+        "p": "See the places from this story with your own eyes:<br><a class=\"jump\" href=\"#y1835\">1835: the house where he was born</a><a class=\"jump\" href=\"#y1891\">1891: the mosque of the first Jalsa</a><a class=\"jump\" href=\"#y1903\">1903: the Minaret and Baitud Dua</a><a class=\"jump\" href=\"#y1908\">1908: Bahishti Maqbarah</a><a class=\"jump\" href=\"#y1947\">1947: the Darveshan</a>"
+      },
+      {
+        "h": "Salaam from strangers",
+        "p": "A professor from Kazakhstan who studies religions visited Qadian for the Jalsa. At every step, people he did not know greeted him with “Assalamu alaikum”. He was sad to leave, and wrote that the trip left a mark on his heart that cannot be removed.<sup class=ref>1</sup>"
+      },
+      {
+        "h": "Bring your prayers",
+        "p": "In 2005 Huzoor (aba) saw people praying in Baitud Dua and Masjid Mubarak at all hours, or waiting for their turn. He prayed that this habit would stay with them, and with every Ahmadi, for life.<sup class=ref>8</sup> So write down your prayers before you go."
+      },
+      {
+        "h": "Plan your trip",
+        "p": "<b>Ask first.</b> Talk to your Qaid or your local president. They can tell you how to travel with the Jamaat and what you need to register.<br><b>Papers.</b> Check your passport and the visa rules for India early.<br><b>The way.</b> The railway runs from Amritsar through Batala to Qadian.<sup class=ref>9</sup><br><b>Clothes.</b> December nights in Qadian are very cold. Pack warm things.<sup class=ref>8</sup>"
+      },
+      {
+        "h": "The next page is yours",
+        "p": "Mirza Hadi Beg came in 1530. The 75 came in 1891. The Darveshan stayed in 1947. When will you come?"
+      }
+    ],
+    "sources": [
+      "Professor Artur I. Artemyev, “Qadian – A Sacred Place of Spiritual Birth and Brotherhood”, <a href=\"https://www.reviewofreligions.org/11625/qadian-a-sacred-place-of-spiritual-birth-and-brotherhood-for-the-ahmadiyya-muslim-community/\" target=\"_blank\" rel=\"noopener\">The Review of Religions</a>, 2014–15.",
+      "“Glimpses of Jalsa Salana Qadian” 2018, <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2018/Glimpses\" target=\"_blank\" rel=\"noopener\">Ahmadiyya Gallery</a>.",
+      "“130th Jalsa Salana Qadian Ends”, 28 December 2025, <a href=\"https://www.pressahmadiyya.com/press-releases/2025/12/130th-jalsa-salana-qadian-ends-with-address-by-hazrat-mirza-masroor-ahmad-who-urges-the-community-to-tread-the-path-of-righteousness-and-adopt-compassion-for-all-of-mankind/\" target=\"_blank\" rel=\"noopener\">Press and Media Office</a>.",
+      "For the first Jalsa, see the page <a href=\"#y1891\">1891</a>.",
+      "Friday Sermon, 16 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-16/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon, 23 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-23/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon, 25 December 2015 (summary), <a href=\"https://www.alislam.org/friday-sermon/2015-12-25.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon, 20 January 2006 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2006-01-20/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Arrival of electric train engine in Qadian”, <a href=\"https://www.alhakam.org/arrival-of-electric-train-engine-in-qadian-a-new-milestone\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+    ],
+    "mapnote": "Swipe or use the arrows to see more pictures. Tap a picture to see it larger.<br>Pictures: Ahmadiyya Gallery, Jalsa Salana Qadian <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2017/Qadian\" target=\"_blank\" rel=\"noopener\">2017</a>, <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2018/Glimpses\" target=\"_blank\" rel=\"noopener\">2018</a> and <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/Jalsa-Salana-Qadian-India-2025/Preparations-of-Arrangements-Jalsa-Salana-Qadian-2025-01\" target=\"_blank\" rel=\"noopener\">2025</a> (the background is Masjid Aqsa in 2025). Bahishti Maqbarah: see the 1908 page.",
+    "verify": false,
+    "cta": true
+  }
 ];
 
 // The Darveshan-e-Qadian: [group, [[name, father, home town], ...]], in the order of the list on Ahmadipedia
