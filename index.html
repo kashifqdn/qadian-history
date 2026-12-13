@@ -2019,13 +2019,13 @@ fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMa
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
 // Last page: the box that helps people plan a visit.
-// Put the email address of External Affairs India between the quotes, and the box will show it.
+// Put the email address of External Affairs India between the quotes, and the box will show it instead of xxxxxx.
 const HELP_EMAIL = "";
 (function(){
   const d = document.getElementById("help");
   document.getElementById("helpMail").innerHTML = HELP_EMAIL
     ? `<a class="hmail" href="mailto:${HELP_EMAIL}?subject=${encodeURIComponent("Visit to Qadian")}">${HELP_EMAIL}</a>`
-    : `<em class="hmail soon">The email address will be added here soon.</em>You can also call Jamaat India on <a href="tel:18001032131">1800-103-2131</a> (the number on their <a href="https://amjindia.org/JalsaSalanaQadian/" target="_blank" rel="noopener">website</a>).`;
+    : `<span class="hmail soon">Email: xxxxxx</span>You can also call Jamaat India on <a href="tel:18001032131">1800-103-2131</a> (the number on their <a href="https://amjindia.org/JalsaSalanaQadian/" target="_blank" rel="noopener">website</a>).`;
   document.querySelectorAll("[data-help]").forEach(b => b.addEventListener("click", () => { d.showModal(); d.querySelector(".hbody").scrollTop = 0; }));
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
