@@ -195,6 +195,21 @@
     .gallery .shot figcaption{padding:.2rem .2rem .3rem} .gallery .shot b{font-size:.86rem}
     .gallery .shot span{display:none} .gallery .note{font-size:.92rem;line-height:1.15}
   }
+  /* 1903: the minaret in the open space, one column of framed photos on the right */
+  .bg .photo.minaret{inset:0;background-position:45% 12%;transform:none;filter:brightness(1.12);background-color:#b3c3d9}
+  #y1903 .card{background:rgba(24,34,56,.74)}
+  .gallery.col{grid-template-columns:minmax(0,1fr);left:auto;width:min(22vw,21rem);gap:1.3rem;margin:0}
+  .gallery.col .small{width:74%;justify-self:center}
+  .gallery.col .small .pic{aspect-ratio:1/1.12;max-height:33vh}
+  .gallery.col .shot figcaption{background:rgba(27,35,56,.96)}
+  @media (max-width:1200px){ .gallery.col{left:auto;width:22vw} .gallery.col .small{width:88%} }
+  @media (max-width:700px){
+    .bg .photo.minaret{inset:0 0 auto;height:56vh;background-size:auto 56vh;background-position:calc(115px - 34.5vh*1.67) 0}
+    .bg.photobg:has(.minaret){background:linear-gradient(180deg,#b3c3d9 50vh,#33405c 62vh)}
+    .gallery.col{left:auto;right:3vw;width:44vw;gap:.6rem}
+    .gallery.col .small{width:70%} .gallery.col .small .pic{height:13vh;aspect-ratio:auto}
+    .gallery.col .tabs button{font-size:.56rem;padding:.35rem .28rem}
+  }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -562,10 +577,62 @@ const events = [
     mapnote:"Tap a picture to see it larger. Use the buttons under the old Jalsa picture to see 1939.<br>Pictures: Makhzan-e-Tasaweer, as published by Al Hakam.<br>Background: a gallery wall drawn for this site. It does not show a real room.",
     verify:false },
 
-  { id:"y1903", year:"1903", kicker:"The White Minaret", title:"Foundation of Minaratul Masih",
-    text:"The foundation stone of the Minaratul Masih is laid. Baitud Dua is also built.",
-    fact:"<b>Friday, 13 March 1903</b>",
-    src:"Source needed", verify:true },
+  { id:"y1903", year:"1903", kicker:"The White Minaret · 1903", title:"A minaret for the whole world", layout:"left",
+    photo:"images/minaratul-masih-view.jpg", photoClass:"minaret", galleryCls:"col",
+    gallery:[
+      { src:"images/qadian-old-view.jpg", name:"Old Qadian", line:"The minaret rising above the town", pos:"50% 40%",
+        alt:"Old black and white photograph of Qadian across a pond, with Minaratul Masih rising above the houses",
+        tabs:[
+          { tab:"Town" },
+          { tab:"1939", src:"images/minaratul-masih-1939.jpg", name:"Minaratul Masih, 1939", line:"An old photo of the finished minaret", pos:"50% 14%",
+            alt:"Old black and white photograph of Minaratul Masih against a dark sky" },
+          { tab:"View", src:"images/qadian-from-minaret-old.jpg", name:"View from the minaret", line:"Old photo of Muhalla Darul Anwar, Qadian", pos:"50% 60%",
+            alt:"Old black and white photograph looking down from the minaret over the rooftops and fields of Qadian" }
+        ] },
+      { cls:"small", src:"images/baitud-dua.jpg", name:"Baitud Dua", line:"The small prayer room in Darul Masih", pos:"50% 12%",
+        alt:"Wooden steps leading up to the narrow doorway of Baitud Dua in Darul Masih, with the name of the room above the door" }
+    ],
+    text:"On one Friday in March 1903, Hazrat Mirza Ghulam Ahmad (as) began two buildings in Qadian. One was a tall white minaret, to be seen and heard from far away. The other was a tiny room, where he could be alone with God.",
+    bullets:[
+      "<b>The date:</b> Friday, 13 March 1903, for both of them.<sup class=ref>1,2,3</sup>",
+      "<b>Minaratul Masih:</b> “The Minaret of the Messiah”. It stands beside Masjid Aqsa. It is about 105 feet high, with three storeys and 92 steps.<sup class=ref>2,3</sup>",
+      "<b>Baitud Dua:</b> “The House of Prayer”. It is less than seven feet long and less than five feet wide.<sup class=ref>2</sup>",
+      "<b>Why the minaret matters:</b> It gives a visible form to a prophecy of the Holy Prophet Muhammad (sa) about the coming of the Messiah.<sup class=ref>1,4</sup>",
+      "<b>Why Baitud Dua matters:</b> He used it only for prayer, above all for the success of Islam.<sup class=ref>2</sup>"
+    ],
+    fact:"<b>Did you know?</b> He did not live to see the minaret finished. When someone asked when it would be completed, he answered that if he finished all the work himself, nothing would be left for those who came later to earn a reward.<sup class=ref>5</sup>",
+    hadith:{
+      ar:"إِذْ بَعَثَ اللَّهُ الْمَسِيحَ ابْنَ مَرْيَمَ فَيَنْزِلُ عِنْدَ الْمَنَارَةِ الْبَيْضَاءِ شَرْقِيَّ دِمَشْقَ",
+      en:"“When Allah will send the Messiah, son of Mary, he will descend at the white minaret east of Damascus.”",
+      ref:"Sahih Muslim, Book 54 (Kitab al-Fitan wa Ashrat as-Sa'ah, The Book of Tribulations and Portents of the Last Hour), Hadith 2937a<sup class=ref>4,6</sup>",
+      note:"Qadian lies to the east of Damascus. The Promised Messiah (as) explained that the minaret in this hadith is a sign of his time: roads and communication would make it easy for his light and voice to reach the whole world, as if he were standing on a minaret. He also built a real minaret, so that the words of the Holy Prophet (sa) would be fulfilled in their literal form too.<sup class=ref>1,4</sup> This is part of the same long hadith as the “Gate of Ludd” on the 1889 page." },
+    story:[
+      { h:"Three purposes",
+        p:"He announced the plan on 28 May 1900 and gave three purposes. First, the Adhan would be called from the minaret five times a day, to tell the world that there is only one God. Second, bright lamps at the top would shine in the dark, as a sign of an age of heavenly light. Third, a large clock would tell people the time, and remind them that this is a time for peace and not for war.<sup class=ref>1</sup>" },
+      { h:"People gave what they had",
+        p:"On 1 July 1900 he asked for donations. He promised that the names of those who helped would be written on the minaret, so that later generations would pray for them.<sup class=ref>1</sup> Some people sold things from their homes to take part. His wife, Hazrat Nusrat Jehan Begum (ra), promised one thousand rupees and offered to sell her house in Delhi. Today 211 names are engraved on the minaret.<sup class=ref>5</sup>" },
+      { h:"One brick and a long prayer",
+        p:"After the Friday prayer on 13 March 1903, a brick was brought to him in the mosque. He rested it on his thigh and prayed for a long time, and everyone prayed with him. Then he gave the brick to Hakim Fadl Ilahi of Lahore. A mason, Fadl Din (ra), placed it in the western side of the eight-sided foundation.<sup class=ref>1</sup>" },
+      { h:"Some people tried to stop it",
+        p:"Some neighbours complained to the government that visitors would look down into their homes. He replied that the minaret had only three purposes: the Adhan, light, and a clock. On 13 May 1903 the Deputy Commissioner decided that there was no reason to stop the work.<sup class=ref>1</sup>" },
+      { h:"A room for prayer",
+        p:"On the same 13 March, the foundation of Baitud Dua was laid. He had wished for a small, private room where he could pray. It was built on the western side of Bait-ul-Fikr, the study where he had written Barahin-e-Ahmadiyya.<sup class=ref>2,7</sup> He used this room only for prayer. There he asked God for the success of Islam.<sup class=ref>2</sup>" },
+      { h:"Two buildings, one lesson",
+        p:"The minaret calls out to the world. Baitud Dua is silent and hidden. Together they show his way: first ask God in private, then carry the message to everyone." },
+      { h:"The minaret is finished",
+        p:"Money ran out, and the work stopped when the minaret was only about six feet above the ground. On 27 November 1914, Hazrat Khalifatul Masih II (ra) started it again, and it was completed in 1916.<sup class=ref>2,3</sup> Large clocks were added in the early 1930s, and white marble slabs in the early 1980s.<sup class=ref>2,3</sup>" }
+    ],
+    sources:[
+      "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), Chapter 72, “The White Minaret”, pp. 771–782. Also on <a href=\"https://new.alislam.org/library/books/life-of-ahmad\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), pp. 16, 33–34.",
+      "“Construction of Minara-tul-Masih Qadian”, <a href=\"https://www.alislam.org/library/ahmadiyya-history/construction-minara-tul-masih-qadian/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“Minaratul Masih”, with quotations from the Promised Messiah (as), <a href=\"https://www.alislam.org/question/minaratul-masih/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“The White Minaret – Minarat-ul-Masih, Qadian”, <a href=\"https://www.alhakam.org/the-white-minaret-minarat-ul-masih-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "<i>Sahih Muslim</i> 2937a (Book 54, Hadith 134), on <a href=\"https://sunnah.com/muslim:2937a\" target=\"_blank\" rel=\"noopener\">sunnah.com</a>.",
+      "“12–18 March”, This Week in History, <a href=\"https://www.alhakam.org/12-18-march\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+    ],
+    mapnote:"Tap a picture to see it larger. Use the buttons to see more old photos.<br>Background: Minaratul Masih and Masjid Aqsa today, photo by Mastermaak, <a href=\"https://commons.wikimedia.org/wiki/File:Masjid_Aqsa_Large.jpg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>; the sky was extended on the left.<br>Pictures: Old Qadian, alislam.org; 1939 and view from the minaret, Makhzan-e-Tasaweer, as published by Al Hakam; Baitud Dua, Makhzan-e-Tasaweer, as published by Light of Islam (India).",
+    verify:false },
 
   { id:"y1908", year:"1908", kicker:"A new era", title:"Khilafat-e-Ahmadiyya begins",
     text:"The Promised Messiah (as) passes away, and Khilafat-e-Ula, the first Khilafat, begins.",
@@ -636,7 +703,7 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
@@ -784,6 +851,7 @@ document.querySelectorAll(".gallery .pic").forEach(b => b.addEventListener("clic
   const im = b.querySelector("img"), c = b.parentNode.querySelector("figcaption");
   zoom.querySelector("img").src = im.src; zoom.querySelector("img").alt = im.alt;
   zoom.querySelector("p").textContent = c.querySelector("b").textContent + ". " + c.querySelector("span").textContent;
+  zoom.querySelector("img").style.width = `min(92vw, ${Math.min(1000, Math.round(im.naturalWidth * 1.4))}px)`;
   zoom.showModal();
 }));
 document.querySelectorAll(".gallery").forEach(box => {
