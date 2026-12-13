@@ -227,8 +227,8 @@
   @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13vh} }
   #y1908 .card{background:rgba(22,34,52,.76)}
   #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
-  /* 1947: an old road photo, three framed pictures and a wall of names */
-  .bg .photo.road47{inset:0;transform:none;filter:none;background-image:url("images/partition-road-1947.jpg");background-position:50% 60%}
+  /* 1947: a refugee train, three framed pictures and a panel that opens the names */
+  .bg .photo.train47{inset:0;transform:none;filter:none;background-image:url("images/partition-train-1947.jpg");background-position:50% 22%}
   #y1947 .card{background:rgba(30,28,32,.8)}
   #y1947 .gallery .shot figcaption{background:rgba(32,29,32,.97)} #y1947 .gallery .pic{background:#171518;max-height:none}
   #y1947 .gallery img{object-fit:contain}
@@ -237,13 +237,11 @@
   #y1947 .shot:nth-child(1){width:100%} #y1947 .shot:nth-child(1) .pic{aspect-ratio:800/378}
   #y1947 .shot:nth-child(2){width:calc((100% - .9rem - 32px)*.401 + 16px)} #y1947 .shot:nth-child(2) .pic{aspect-ratio:894/594}
   #y1947 .shot:nth-child(3){width:calc((100% - .9rem - 32px)*.598 + 16px)} #y1947 .shot:nth-child(3) .pic{aspect-ratio:862/384}
-  .wall{position:relative;width:100%;height:17vh;overflow:hidden;border:1px solid rgba(217,178,95,.65);border-radius:10px;background:rgba(24,20,22,.9);color:#f1dccb;cursor:pointer;padding:0;font:inherit}
-  .wall .roll{position:absolute;left:0;right:0;top:0;display:block;animation:roll 420s linear infinite paused;will-change:transform}
-  section.visible .wall .roll{animation-play-state:running}
-  .wall i{display:block;font:600 .86rem/1.7 "Cormorant Garamond",serif;white-space:nowrap}
-  .wall b{position:absolute;left:0;right:0;bottom:0;padding:1.1rem .4rem .4rem;font:600 .74rem Inter,sans-serif;color:#ffe2a6;background:linear-gradient(180deg,transparent,#181416 55%)}
-  @keyframes roll{from{transform:translateY(0)}to{transform:translateY(-100%)}}
-  @media (prefers-reduced-motion: reduce){ .wall .roll{animation:none} }
+  .wall{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border:2px solid #d9b25f;border-radius:10px;background:linear-gradient(170deg,rgba(44,34,32,.97),rgba(22,18,20,.97));box-shadow:0 22px 40px rgba(20,6,2,.6);color:#fff;cursor:pointer;padding:.7rem .8rem .95rem;font:inherit}
+  .wall .wen{font:700 clamp(1.5rem,2.3vw,2.2rem)/1.1 "Cormorant Garamond",serif}
+  .wall .wur{font:400 clamp(1.35rem,2.1vw,2rem)/2.1 "Noto Nastaliq Urdu",serif;color:#ffe2a6}
+  .wall .wtap{margin-top:.6rem;font:600 clamp(.95rem,1.15vw,1.12rem)/1.2 Inter,sans-serif;background:var(--terra);border-radius:999px;padding:.7rem 1.5rem}
+  .wall:hover .wtap{background:#cc6a51} .wall:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .namesbtn{display:block;margin:1rem 0 0;font:600 .88rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer}
   #names{margin:auto;width:min(94vw,1100px);height:88vh;max-height:88vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#1b1719;color:#f6ebe0;overflow:hidden}
   #names[open]{display:flex;flex-direction:column} #names::backdrop{background:rgba(12,8,10,.82)}
@@ -257,8 +255,12 @@
   .nbody li b{display:block;font-size:.84rem;font-weight:600} .nbody li span{display:block;font-size:.72rem;line-height:1.35;color:#cdbdb0}
   @media (max-width:700px){
     #y1947 .gallery.col{width:min(50vw,25vh);gap:.4rem} #y1947 .gallery .pic{height:auto} #y1947 .shot:nth-child(2){width:calc((100% - .4rem - 16px)*.401 + 8px)} #y1947 .shot:nth-child(3){width:calc((100% - .4rem - 16px)*.598 + 8px)}
-    #y1947 .shot:nth-child(n+2) b{font-size:.68rem} .wall{height:9.5vh} .wall i{font-size:.72rem;white-space:normal;line-height:1.45;padding:0 .2rem} .wall b{font-size:.62rem}
+    #y1947 .shot:nth-child(n+2) b{font-size:.68rem} .wall{padding:.3rem .3rem .45rem} .wall .wen{font-size:1.12rem} .wall .wur{font-size:.88rem;line-height:1.9} .wall .wtap{font-size:.74rem;padding:.45rem .7rem;margin-top:.1rem}
     .nhead h2{font-size:1.35rem}
+  }
+  @media (max-width:700px) and (max-height:720px){
+    #y1947 .gallery.col{width:22.5vh;min-width:150px;gap:.3rem} #y1947 .shot:nth-child(n+2) b{font-size:.56rem;white-space:nowrap}
+    .wall{padding:.2rem .2rem .35rem} .wall .wen{font-size:1rem} .wall .wur{font-size:.78rem;line-height:1.75} .wall .wtap{font-size:.66rem;padding:.4rem .55rem;white-space:nowrap}
   }
   /* 1916: film of the minaret; plain evening colours until it has loaded */
   .bg .photo.dusk{inset:0;transform:none;filter:none;background:linear-gradient(180deg,#6f7a92 0%,#8d8790 45%,#5b4f55 100%)}
@@ -875,7 +877,7 @@ const events = [
     "title": "The 313 Darveshan",
     "layout": "left",
     "photo": true,
-    "photoClass": "road47",
+    "photoClass": "train47",
     "galleryCls": "col",
     "names": true,
     "gallery": [
@@ -958,7 +960,7 @@ const events = [
       "“Darweshan-e-Qadian”, with the list of names from <i>Tarikh-e-Ahmadiyyat</i> vol. 10, pp. 371–387, <a href=\"https://www.ahmadipedia.org/content/institution/5/darweshan-e-qadian\" target=\"_blank\" rel=\"noopener\">Ahmadipedia</a>.",
       "Mujeebur Rahman, <i>Fazl-e-Umar</i> (Islam International Publications, 2012), pp. 250–252, <a href=\"https://new.alislam.org/library/en/books/fazl-e-umar?page=250\" target=\"_blank\" rel=\"noopener\">alislam.org</a>."
     ],
-    "mapnote": "Tap a picture to see it larger.<br>Background and “Both ways”: Photo Division, Government of India, 1947, marked public domain in India on <a href=\"https://commons.wikimedia.org/wiki/Category:Partition_of_India_refugees\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>.<br>“The Darveshan of Qadian”: Makhzan-e-Tasaweer, as published by Al Hakam. “Leaving Qadian”: <i>The Qadian Diary</i>.",
+    "mapnote": "Tap a picture to see it larger.<br>Background: a refugee train at Ambala station, Punjab. Background and “Both ways”: Photo Division, Government of India, 1947, marked public domain in India on <a href=\"https://commons.wikimedia.org/wiki/Category:Partition_of_India_refugees\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>.<br>“The Darveshan of Qadian”: Makhzan-e-Tasaweer, as published by Al Hakam. “Leaving Qadian”: <i>The Qadian Diary</i>.",
     "verify": false
   },
 
@@ -1394,7 +1396,7 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.names ? `<button type="button" class="wall" data-names aria-label="Read the names of the Darveshan"><span class="roll" aria-hidden="true">${DARVESHAN.map(g => g[1].map(n => `<i>${n[0]}</i>`).join("")).join("")}</span><b>Their names · tap to read</b></button>` : ""}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
