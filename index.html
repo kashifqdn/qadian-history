@@ -213,12 +213,36 @@
   /* 1908: the entrance of Bahishti Maqbarah */
   .bg .photo.garden{inset:0;background-position:50% 100%;transform:none;filter:brightness(1.12) saturate(1.12)}
   @media (min-width:701px){
-    #y1908 .gallery{align-content:start;padding-top:5vh;gap:.8rem 1.2rem}
-    #y1908 .gallery .pic{max-height:16.5vh}
+    /* photos paired by shape, so every frame fits its whole picture */
+    #y1908 .gallery{display:flex;flex-wrap:wrap;align-content:center;gap:.8rem 1.2rem;max-width:min(62rem,calc((100vh - 290px)*1.3))}
+    #y1908 .gallery .pic{max-height:none;aspect-ratio:var(--r)}
+    #y1908 .shot:nth-child(1){--r:1195/720;width:calc((100% - 1.2rem)*.532)}
+    #y1908 .shot:nth-child(2){--r:600/414;width:calc((100% - 1.2rem)*.466)}
+    #y1908 .shot:nth-child(3){--r:765/720;width:calc((100% - 1.2rem)*.466)}
+    #y1908 .shot:nth-child(4){--r:403/329;width:calc((100% - 1.2rem)*.532)}
   }
   @media (min-width:1201px){ #y1908 .gallery .shot:has(.tabs) span{min-height:1.45em} }
+  #y1908 .gallery .pic,#y1916 .gallery .pic{background:#0f1a26}
+  #y1908 .gallery img,#y1916 .gallery img{object-fit:contain}
+  @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13vh} }
   #y1908 .card{background:rgba(22,34,52,.76)}
   #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
+  /* 1916: film of the minaret; the old photo shows until the film has loaded */
+  .bg .photo.oldminaret{inset:0;background-image:url("images/minaratul-masih-old-wide.jpg");background-position:60% 0;transform:none;filter:brightness(1.3)}
+  .bg.photobg .ytbg{z-index:1} .bg.photobg:has(.ytbg)::after{z-index:2}
+  #y1916 .card{background:rgba(26,34,48,.76)}
+  #y1916 .gallery .shot figcaption{background:rgba(28,36,50,.97)}
+  #y1916 .gallery .pic{aspect-ratio:3/2;max-height:none}
+  #y1916 .gallery .small{width:62%} #y1916 .gallery .small .pic{aspect-ratio:293/593;max-height:44vh}
+  @media (min-width:701px){ .bg.photobg .ytbg iframe{transform:translate(-50%,-50%) translateX(7vw) scale(1.17)} }
+  @media (max-width:700px){
+    .bg .photo.oldminaret{background-image:url("images/minaratul-masih-old.jpg");background-position:100% 0}
+    #y1916 .gallery.col{width:36vw} #y1916 .gallery .pic{height:auto} #y1916 .gallery .small .pic{height:19vh;aspect-ratio:auto}
+    .bg.photobg .ytbg{bottom:auto;height:54vh}
+    .bg.photobg .ytbg iframe{width:96vh;height:54vh;min-width:100vw;min-height:0}
+    .bg.photobg:has(.ytbg.playing)::after{background:linear-gradient(180deg,rgba(23,32,48,.12) 44vh,#222c3d 54vh)}
+  }
+  @media (max-width:700px) and (max-height:720px){ #y1916 .gallery.col{width:30vw;gap:.4rem} #y1916 .gallery .small .pic{height:15vh} #y1916 .gallery .shot b{font-size:.74rem} }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -249,7 +273,7 @@
 
   .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* YouTube background clip, scaled to cover the screen like a photo */
-  .ytbg{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  .ytbg{position:absolute;inset:0;overflow:hidden;opacity:.01;transition:opacity 1.2s ease;pointer-events:none}
   .ytbg.playing{opacity:1}
   .ytbg .ytlayer,.ytbg .ytlayer iframe{transition:opacity .7s ease}
   .ytbg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
@@ -655,6 +679,8 @@ const events = [
           { tab:"Cemetery", src:"images/bahishti-maqbarah-graves.jpg", name:"Bahishti Maqbarah", line:"Rows of graves and memorial stones", pos:"50% 80%",
             alt:"Rows of white headstones and memorial plaques in Bahishti Maqbarah, Qadian, under a blue sky" }
         ] },
+      { src:"images/masjid-noor-old.jpg", name:"Masjid Noor", line:"Where the second Khalifa was elected in 1914", pos:"50% 60%",
+        alt:"Masjid Noor in Qadian, a red building with white domes and minarets and seven arched doorways" },
       { src:"images/maqam-zahoor-qudrat-e-saniya.jpg", name:"Maqam Zahoor Qudrat-e-Saniya", line:"Where the first Bai'at of Khilafat was taken", pos:"50% 24%",
         alt:"White marble monument lit up at night, engraved with writing and surrounded by a fountain" },
       { src:"images/khalifatul-masih-1-house.jpg", name:"House of the first Khalifa", line:"Home of Hazrat Maulvi Nooruddin (ra) in Qadian", pos:"50% 40%",
@@ -663,9 +689,7 @@ const events = [
           { tab:"House" },
           { tab:"Portrait", src:"images/khalifatul-masih-1.jpg", name:"Hazrat Maulvi Nooruddin (ra)", line:"Khalifatul Masih I", pos:"50% 50%",
             alt:"Old black and white portrait of Hazrat Maulvi Nooruddin, the first Khalifa" }
-        ] },
-      { src:"images/masjid-noor-old.jpg", name:"Masjid Noor", line:"Where the second Khalifa was elected in 1914", pos:"50% 60%",
-        alt:"Masjid Noor in Qadian, a red building with white domes and minarets and seven arched doorways" }
+        ] }
     ],
     text:"In May 1908 the Promised Messiah (as) passed away. People who loved him were heartbroken, and some opponents thought his community would end. The very next day, in a garden in Qadian, Khilafat began.",
     bullets:[
@@ -709,10 +733,91 @@ const events = [
     mapnote:"Tap a picture to see it larger. Use the buttons to see more photos.<br>Background: Bahishti Maqbarah, Qadian, Makhzan-e-Tasaweer, as published by Al Hakam.<br>Pictures: grave, garden, cemetery and Maqam Zahoor Qudrat-e-Saniya, as published by Al Hakam (Makhzan-e-Tasaweer where marked); house, portrait and Masjid Noor, Al-Nahl 2008, pp. 26–27.",
     verify:false },
 
-  { id:"y1916", year:"1916", kicker:"Completed", title:"The Minaret stands tall",
-    text:"Minaratul Masih is completed and rises over Qadian.",
-    fact:"<b>About 105 ft</b> high, with <b>92 steps</b>.",
-    src:"Source needed", verify:true },
+  {
+    "id": "y1916",
+    "year": "1916",
+    "kicker": "The minaret is complete · 1916",
+    "title": "Light over Qadian",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "oldminaret",
+    "yt": {
+      "id": "rxaH3GXx3Nc",
+      "start": 184,
+      "end": 205
+    },
+    "galleryCls": "col",
+    "gallery": [
+      {
+        "src": "images/minaratul-masih-day.jpg",
+        "name": "Minaratul Masih today",
+        "line": "White marble beside Masjid Aqsa",
+        "alt": "The white Minaratul Masih rising behind Masjid Aqsa in Qadian under a blue sky"
+      },
+      {
+        "cls": "small",
+        "src": "images/minaratul-masih-night.jpg",
+        "name": "Lit up at night",
+        "line": "Its lamps shine over the town",
+        "alt": "Minaratul Masih at night, glowing with golden lights"
+      }
+    ],
+    "text": "For more than eleven years the minaret stood only about six feet high. Then Hazrat Khalifatul Masih II (ra) placed one more brick, and the work began again. Soon a white tower rose above the roofs of Qadian.",
+    "bullets": [
+      "<b>27 November 1914:</b> After the Friday prayer, Hazrat Khalifatul Masih II (ra) prayed and placed a brick to start the work again.<sup class=ref>1,2,3</sup>",
+      "<b>Early 1916:</b> Minaratul Masih was complete, a little over a year later.<sup class=ref>1,4</sup>",
+      "<b>What was built:</b> Eight sides, three storeys, 92 steps and a height of about 105 feet.<sup class=ref>1,2</sup>",
+      "<b>Why it matters:</b> A work begun by the Promised Messiah (as) was finished in the time of his second Khalifa.<sup class=ref>1,2</sup>"
+    ],
+    "fact": "<b>Did you know?</b> Bricks for the minaret were baked in a special kiln, built in the garden of the Promised Messiah (as).<sup class=ref>2</sup>",
+    "hadith": {
+      "label": "The verse and the minaret",
+      "ar": "هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ",
+      "en": "“He it is Who has sent His Messenger with the guidance and the Religion of Truth, that He may cause it to prevail over all religions.”",
+      "ref": "Holy Quran, Surah As-Saff, from verse 61:10<sup class=ref>5</sup>",
+      "note": "The Promised Messiah (as) linked this verse to the minaret. The voice of a person calling the Adhan from a tall minaret rises above all other voices. In the same way, he explained, the truth of Islam would rise high in the time of the Messiah.<sup class=ref>5</sup>"
+    },
+    "story": [
+      {
+        "h": "A sermon, then a brick",
+        "p": "On Friday 27 November 1914, Hazrat Musleh-e-Maud (ra) spoke about the minaret in his Friday Sermon. It had waited for years because there was not enough money. He said it should now be completed, and that its completion would bring many blessings. After the prayer he placed a brick at the site.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "The people who built it",
+        "p": "Syed Abdur Rashid (ra) had designed the minaret in the time of the Promised Messiah (as).<sup class=ref>1,4</sup> Hazrat Qazi Abdur Rahim Bhatti (ra) now looked after the building work.<sup class=ref>1,4</sup> Fine marble was brought from Ajmer.<sup class=ref>2,6</sup>"
+      },
+      {
+        "h": "A small community, a tall tower",
+        "p": "This second part of the work cost 5,963 rupees. That does not include the first six feet.<sup class=ref>1</sup> The money came from the donations of Ahmadis.<sup class=ref>4</sup>"
+      },
+      {
+        "h": "211 names",
+        "p": "The Promised Messiah (as) had decided that those who gave at least one hundred rupees would be remembered on the minaret. In 1929, 211 names were engraved on it. They can still be seen.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "A clock, a light, a voice",
+        "p": "He had wanted three things from the minaret: the Adhan, a light and a clock. Large clocks were added on four sides in the early 1930s, and they rang every hour. The first gas lamps were replaced with electric lights in 1935.<sup class=ref>2</sup>"
+      },
+      {
+        "h": "White again",
+        "p": "The minaret was covered with white marble plaster in 1938–39. In the early 1980s, in the time of Hazrat Khalifatul Masih III (rh), white marble slabs were added. They give it the shine you see today.<sup class=ref>1,2</sup>"
+      },
+      {
+        "h": "When you visit",
+        "p": "Look for the minaret as you come near Qadian. Then stand beside it at prayer time and listen. The Adhan, the light and the clock were all part of his plan, years before the tower was finished."
+      }
+    ],
+    "sources": [
+      "“Construction of Minara-tul-Masih Qadian”, <a href=\"https://www.alislam.org/library/ahmadiyya-history/construction-minara-tul-masih-qadian/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "<i>Al-Nahl</i> Vol. 19 No. 1 (Majlis Ansarullah USA, 2008), p. 34.",
+      "“24–30 November”, This Week in History, <a href=\"https://www.alhakam.org/this-week-in-history-24-30-november\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, quoting <i>Tarikh-e-Ahmadiyyat</i> vol. 4, p. 161.",
+      "“A brief history of the construction of Minarat-ul-Masih Qadian”, <a href=\"https://www.alhakam.org/a-brief-history-of-the-construction-of-minarat-ul-masih-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Minaratul Masih”, with quotations from the Promised Messiah (as), <a href=\"https://www.alislam.org/question/minaratul-masih/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“The White Minaret – Minarat-ul-Masih, Qadian”, <a href=\"https://www.alhakam.org/the-white-minaret-minarat-ul-masih-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+    ],
+    "mapnote": "Tap a picture to see it larger.<br>About the date: sources place the completion between December 1915 and early 1916. This page follows alislam.org, <i>Al-Nahl</i> and <i>Life of Ahmad</i>.<br>Background film: “Mosques Of Qadian”, <a href=\"https://www.youtube.com/watch?v=rxaH3GXx3Nc&t=184s\" target=\"_blank\" rel=\"noopener\">MTA International on YouTube</a>. An old photo of the minaret shows while it loads.<br>Pictures: Minaratul Masih today, MTA, as published by Al Hakam; at night, alislam.org.",
+    "verify": false
+  },
 
   { id:"y1947", year:"1947", kicker:"Partition", title:"The 313 Darveshan",
     text:"At Partition, most of the community moves to Pakistan. 313 Darveshan-e-Qadian stay behind to guard the holy places.",
@@ -753,11 +858,11 @@ events.forEach((e, i) => {
     wrap.className = "ytbg";
     wrap.innerHTML = `<div id="yt-${e.id}"></div>`;
     bg.appendChild(wrap);
-    ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap });
+    ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap, page: i });
   }
   if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : "")); }
   if (e.map89) { bg.classList.remove("placeholder"); bg.classList.add("mapbg","m89"); bg.insertAdjacentHTML("beforeend", MAP_1889); }
-  if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("beforeend", `<div class="photo ${e.photoClass || ""}" style="background-image:url('${e.photo}')"></div>`); }
+  if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("afterbegin", `<div class="photo ${e.photoClass || ""}"${e.photo === true ? "" : ` style="background-image:url('${e.photo}')"`}></div>`); }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
 
@@ -802,6 +907,7 @@ events.forEach((e, i) => {
 });
 
 let currentId = null;
+let clipsReady = false;
 function activate(id){
   currentId = id;
   const ev = events.find(x => x.id === id);
@@ -810,6 +916,7 @@ function activate(id){
   document.body.classList.toggle("galleryview", !!(ev && ev.gallery));
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
+  if (typeof clipsSoon === "function") clipsReady && clipsSoon();
 }
 activate(events[0].id);
 
@@ -977,41 +1084,86 @@ if (ytClips.length) {
   tag.src = "https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
 }
-window.onYouTubeIframeAPIReady = () => {
-  ytClips.forEach(c => {
-    c.wrap.innerHTML = `<div class="ytlayer" id="${c.el}-a"></div><div class="ytlayer" id="${c.el}-b"></div>`;
-    // Both players autoplay muted and are never paused (pausing makes YouTube flash its
-    // pause icon). The hidden one is simply seeked back to the start and faded in.
-    const vars = { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3, start:c.start };
-    let front = 0, swapping = false, started = false;
-    const el = i => document.getElementById(`${c.el}-${"ab"[i]}`);
-    const players = [0,1].map(i => new YT.Player(`${c.el}-${"ab"[i]}`, {
-      videoId: c.id, host: "https://www.youtube-nocookie.com", playerVars: vars,
-      events: {
-        onReady: ev => { ev.target.mute(); el(i).style.opacity = i === 0 ? 1 : 0; },
-        onStateChange: ev => {
-          if (ev.data === YT.PlayerState.PLAYING && i === 0 && !started) {
-            started = true; c.wrap.classList.add("playing"); showNazmButton(); setInterval(tick, 120);
-          }
+// A clip is loaded when its page is the current one or next to it, and removed when the
+// reader is further away, so phones never run more players than they need.
+function makeClip(c){
+  c.wrap.innerHTML = `<div class="ytlayer" id="${c.el}-a"></div><div class="ytlayer" id="${c.el}-b"></div>`;
+  // Both players autoplay muted and are never paused (pausing makes YouTube flash its
+  // pause icon). Each one starts a few seconds early while hidden, because YouTube also
+  // shows an icon for a moment after a start or a jump, and is shown once that has gone.
+  // The waiting player is kept at 1% visibility, on top: browsers stop drawing players that
+  // are invisible or covered, which would show as a black flash or a film that never loads.
+  const lead = Math.min(4, c.end - c.start - 2);
+  const vars = { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0, playsinline:1, iv_load_policy:3, start:c.start - lead };
+  let front = 0, swapping = false, started = false, timer = 0, gone = false;
+  const el = i => document.getElementById(`${c.el}-${"ab"[i]}`);
+  const players = [0,1].map(i => new YT.Player(`${c.el}-${"ab"[i]}`, {
+    videoId: c.id, host: "https://www.youtube-nocookie.com", playerVars: vars,
+    events: {
+      onReady: ev => { if (gone) return; ev.target.mute(); el(i).style.zIndex = i ? 2 : 1; el(i).style.opacity = i ? .01 : 1; },
+      onApiChange: ev => noCaptions(ev.target),
+      onStateChange: ev => {
+        noCaptions(ev.target);
+        if (!gone && ev.data === YT.PlayerState.PLAYING && i === 0 && !started) {
+          started = true; showNazmButton(); timer = setInterval(tick, 120);
+          reveal();
         }
       }
-    }));
-    function tick(){
-      const p = players[front], t = p.getCurrentTime ? p.getCurrentTime() : 0;
-      if (!swapping && t >= c.end - 1.0) {
-        swapping = true;
-        const back = 1 - front;
-        players[back].seekTo(c.start, true);       // still playing, just jumps back
-        setTimeout(() => {
-          el(back).style.opacity = 1; el(front).style.opacity = 0;
-          setTimeout(() => { front = back; swapping = false; }, 900);
-        }, 350);
-      }
     }
+  }));
+  function noCaptions(p){ try { p.unloadModule("captions"); p.setOption("captions", "track", {}); } catch (_) {} }
+  const ready = p => p.getPlayerState && p.getPlayerState() === YT.PlayerState.PLAYING && p.getCurrentTime() >= c.start && p.getCurrentTime() < c.end;
+  function reveal(){                             // the photo stays until the film runs
+    if (gone) return;
+    if (ready(players[front])) c.wrap.classList.add("playing"); else setTimeout(reveal, 200);
+  }
+  let woken = 0;
+  function tick(){
+    // Phones may pause a film on their own (after switching apps, for example): start it again
+    if (!document.hidden && performance.now() - woken > 1500) players.forEach(q => {
+      if (q.getPlayerState && q.getPlayerState() === YT.PlayerState.PAUSED) { woken = performance.now(); q.playVideo(); }
+    });
+    const p = players[front], t = p.getCurrentTime ? p.getCurrentTime() : 0, back = 1 - front;
+    if (!swapping && t >= c.end - 1 - lead) {
+      swapping = true;
+      players[back].seekTo(c.start - lead, true); // still playing, just jumps back
+      const since = performance.now();
+      const wait = setInterval(() => {
+        if (gone) return clearInterval(wait);
+        if (p.getCurrentTime() > c.end - .2 && !ready(players[back])) {
+          // The other one is stuck loading: show the photo while this one rewinds
+          clearInterval(wait); c.wrap.classList.remove("playing");
+          setTimeout(() => { if (gone) return; p.seekTo(c.start - lead, true); setTimeout(() => { reveal(); swapping = false; }, 600); }, 1300);
+          return;
+        }
+        if (performance.now() - since < lead * 900 || !ready(players[back])) return;
+        clearInterval(wait);
+        el(back).style.opacity = 1;              // fades in over the other one
+        setTimeout(() => {
+          if (gone) return;
+          el(front).style.opacity = .01; el(front).style.zIndex = 2; el(back).style.zIndex = 1;
+          front = back; swapping = false;
+        }, 900);
+      }, 100);
+    }
+  }
+  return () => {                                 // remove the clip; the photo behind it shows again
+    gone = true; clearInterval(timer); c.wrap.classList.remove("playing");
+    players.forEach(p => { try { p.destroy(); } catch (_) {} }); c.wrap.innerHTML = "";
+  };
+}
+function nearClips(){
+  if (!window.YT || !YT.Player) return;
+  const at = events.findIndex(x => x.id === currentId);
+  ytClips.forEach(c => {
+    const near = Math.abs(c.page - at) <= 1;
+    if (near && !c.stop) c.stop = makeClip(c);
+    else if (!near && c.stop) { c.stop(); c.stop = null; }
   });
-};
-
-
+}
+let nearTimer = 0;
+function clipsSoon(){ clearTimeout(nearTimer); nearTimer = setTimeout(nearClips, 250); }  // wait until a menu jump has settled
+window.onYouTubeIframeAPIReady = () => { clipsReady = true; nearClips(); };
 
 // ----- Nazm player -----
 const NAZM_AUDIO = "audio/khusha-naseeb.mp3";   // "Khusha Naseeb Keh Tum Qadian" (see SOURCES.md)
