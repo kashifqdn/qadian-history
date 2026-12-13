@@ -227,52 +227,29 @@
   @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13vh} }
   #y1908 .card{background:rgba(22,34,52,.76)}
   #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
-  /* 1916: film of the minaret; the old photo shows until the film has loaded */
-  .bg .photo.oldminaret{inset:0;background-image:url("images/minaratul-masih-old-wide.jpg");background-position:60% 0;transform:none;filter:brightness(1.3)}
+  /* 1916: film of the minaret; plain evening colours until it has loaded */
+  .bg .photo.dusk{inset:0;transform:none;filter:none;background:linear-gradient(180deg,#6f7a92 0%,#8d8790 45%,#5b4f55 100%)}
+  /* lets the film get ready while the page before it is open (1% visible, so the browser draws it) */
+  .bg:not(.active):has(.ytbg iframe){opacity:.01} .bg:not(.active) .ytbg{opacity:1} .ytbg:not(.playing){transition:none}
   .bg.photobg .ytbg{z-index:1} .bg.photobg:has(.ytbg)::after{z-index:2}
   #y1916 .card{background:rgba(26,34,48,.76)}
   #y1916 .gallery .shot figcaption{background:rgba(28,36,50,.97)}
+  /* the map on top, the two photos side by side under it at the same height */
+  #y1916 .gallery.col{width:min(29vw,30rem,56vh);display:flex;flex-wrap:wrap;gap:1rem}
   #y1916 .gallery .pic{aspect-ratio:3/2;max-height:none}
-  #y1916 .gallery .small{width:62%} #y1916 .gallery .small .pic{aspect-ratio:293/593;max-height:44vh}
+  #y1916 .shot:nth-child(1){width:100%}
+  #y1916 .shot:nth-child(2){width:calc((100% - 1rem - 32px)*.752 + 16px)}
+  #y1916 .shot:nth-child(3){width:calc((100% - 1rem - 32px)*.248 + 16px)} #y1916 .shot:nth-child(3) .pic{aspect-ratio:293/593}
+  #y1916 .shot:nth-child(3) span{display:none}
   @media (min-width:701px){ .bg.photobg .ytbg iframe{transform:translate(-50%,-50%) translateX(7vw) scale(1.17)} }
   @media (max-width:700px){
-    .bg .photo.oldminaret{background-image:url("images/minaratul-masih-old.jpg");background-position:100% 0}
-    #y1916 .gallery.col{width:36vw} #y1916 .gallery .pic{height:auto} #y1916 .gallery .small .pic{height:19vh;aspect-ratio:auto}
+    #y1916 .gallery.col{width:min(50vw,25vh);gap:.5rem} #y1916 .gallery .pic{height:auto}
+    #y1916 .shot:nth-child(2){width:calc((100% - .5rem - 16px)*.752 + 8px)} #y1916 .shot:nth-child(3){width:calc((100% - .5rem - 16px)*.248 + 8px)}
+    #y1916 .shot:nth-child(n+2) b{font-size:.68rem}
     .bg.photobg .ytbg{bottom:auto;height:54vh}
     .bg.photobg .ytbg iframe{width:96vh;height:54vh;min-width:100vw;min-height:0}
     .bg.photobg:has(.ytbg.playing)::after{background:linear-gradient(180deg,rgba(23,32,48,.12) 44vh,#222c3d 54vh)}
   }
-  @media (max-width:700px) and (max-height:720px){ #y1916 .gallery.col{width:30vw;gap:.4rem} #y1916 .gallery .small .pic{height:15vh} #y1916 .gallery .shot b{font-size:.74rem} }
-  /* 1916: map of Damascus and Qadian, taking turns with the film (never fully opaque: see makeClip) */
-  .eastmap{position:absolute;inset:0;z-index:3;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;pointer-events:none;background:#0a1430}
-  .showmap .eastmap{opacity:.985}
-  .eastmap .line{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-  .showmap .eastmap .line{animation:drawRoute 3.2s ease-in-out 1.4s forwards}
-  .eastmap .late,.eastmap .qad{opacity:0;transition:opacity 1s}
-  .showmap .eastmap .late{opacity:1;transition-delay:2.6s} .showmap .eastmap .qad{opacity:1;transition-delay:4.2s}
-  .eastmap text{font-family:Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(8,14,34,.6);stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
-  .eastmap .city{font:700 30px "Cormorant Garamond",serif} .eastmap .land{font-size:12.5px;letter-spacing:.06em}
-  .eastmap .east{font-weight:600;font-size:15px;letter-spacing:.5em;fill:#ffe2a6;stroke:rgba(8,14,34,.8)} .eastmap .km{font-size:13.5px;font-weight:600}
-  .eastmap .ray{transform-box:fill-box;transform-origin:center;animation:pulse 3.4s ease-in-out infinite}
-  .eastmap .sun{transform-box:fill-box;transform-origin:center;animation:sun 4.5s ease-in-out infinite}
-  @keyframes sun{50%{transform:scale(1.14);opacity:.82}}
-  .eastbox{position:absolute;z-index:1;right:3vw;bottom:7vh;left:calc(6vw + min(38rem,50vw) + 3.5vw);max-width:34rem;margin:0 auto;padding:1rem 1.3rem 1.1rem;border-radius:14px;color:#fff;background:rgba(16,24,44,.74);border:1px solid rgba(255,226,166,.45);opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s;pointer-events:none}
-  .eastbox b{display:block;font:700 1.65rem/1.15 "Cormorant Garamond",serif;margin-bottom:.35rem}
-  .eastbox p{font-size:.95rem;line-height:1.55;margin:0} .eastbox small{display:block;margin-top:.5rem;font-size:.76rem;color:#ffe2a6}
-  section.showmap .eastbox{opacity:1;transform:none;transition-delay:2.6s}
-  section.visible.showmap .gallery{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .7s,transform .7s}
-  .scenes{position:absolute;z-index:3;top:2.2vh;right:3vw;display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:rgba(16,24,44,.72);border:1px solid rgba(255,255,255,.3)}
-  .scenes button{font:600 .78rem Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;padding:.45rem .95rem;cursor:pointer}
-  .scenes button[aria-pressed=true]{background:var(--terra)}
-  #y1916 .gallery{top:5vh}
-  @media (min-width:701px) and (max-width:1200px){ .eastbox{padding:.8rem 1rem} .eastbox b{font-size:1.35rem} .eastbox p{font-size:.85rem} }
-  @media (max-width:700px){
-    .eastbox{left:20px;right:20px;top:29vh;bottom:auto;padding:.5rem .8rem .55rem;border-radius:10px} .eastbox b{font-size:1.08rem;margin-bottom:.15rem} .eastbox p{font-size:.76rem;line-height:1.4} .eastbox small,.eastbox .more{display:none}
-    .scenes{top:1.2vh;right:auto;left:20px;padding:.18rem} .scenes button{font-size:.7rem;padding:.38rem .7rem}
-    .eastmap .city{font-size:22px} .eastmap .land{font-size:10.5px} .eastmap .east{font-size:12px} .eastmap .km{font-size:11.5px}
-    .bg.photobg:has(.eastmap)::after{z-index:2}
-  }
-  @media (prefers-reduced-motion: reduce){ .showmap .eastmap .line{animation:none;stroke-dashoffset:0} .eastmap .ray,.eastmap .sun{animation:none} }
   body.mapview #minaret{opacity:.28;transition:opacity .8s}
   body.bookview #minaret{opacity:.08}
   #minaret{transition:opacity .8s}
@@ -770,7 +747,7 @@ const events = [
     "title": "Light over Qadian",
     "layout": "left",
     "photo": true,
-    "photoClass": "oldminaret",
+    "photoClass": "dusk",
     "yt": {
       "id": "rxaH3GXx3Nc",
       "start": 184,
@@ -779,15 +756,20 @@ const events = [
     "galleryCls": "col",
     "gallery": [
       {
+        "src": "images/map-damascus-qadian.jpg",
+        "name": "Qadian is east of Damascus",
+        "line": "The line between them runs almost straight east",
+        "alt": "Satellite map with a golden line running east from Damascus in Syria to Qadian in Punjab, India, about 3,600 km away"
+      },
+      {
         "src": "images/minaratul-masih-day.jpg",
         "name": "Minaratul Masih today",
         "line": "White marble beside Masjid Aqsa",
         "alt": "The white Minaratul Masih rising behind Masjid Aqsa in Qadian under a blue sky"
       },
       {
-        "cls": "small",
         "src": "images/minaratul-masih-night.jpg",
-        "name": "Lit up at night",
+        "name": "At night",
         "line": "Its lamps shine over the town",
         "alt": "Minaratul Masih at night, glowing with golden lights"
       }
@@ -800,7 +782,6 @@ const events = [
       "<b>Why it matters:</b> A work begun by the Promised Messiah (as) was finished in the time of his second Khalifa.<sup class=ref>1,2</sup>"
     ],
     "fact": "<b>Did you know?</b> Bricks for the minaret were baked in a special kiln, built in the garden of the Promised Messiah (as).<sup class=ref>2</sup>",
-    "eastmap": true,
     "hadith": {
       "ar": "إِذْ بَعَثَ اللَّهُ الْمَسِيحَ ابْنَ مَرْيَمَ فَيَنْزِلُ عِنْدَ الْمَنَارَةِ الْبَيْضَاءِ شَرْقِيَّ دِمَشْقَ",
       "en": "“At this very time Allah would send Jesus, son of Mary, and he will descend at the white minaret to the east of Damascus...”",
@@ -849,7 +830,7 @@ const events = [
       "Positions on the map: Damascus 33.5° N, 36.3° E; Qadian 31.8° N, 75.4° E (Wikipedia). The distance was worked out from these.",
       "A. R. Dard, <i>Life of Ahmad</i> (Islam International Publications, 2008), pp. 772–773."
     ],
-    "mapnote": "Tap a picture to see it larger. Use the buttons to choose the map or the film.<br>About the date: sources place the completion between December 1915 and early 1916. This page follows alislam.org, <i>Al-Nahl</i> and <i>Life of Ahmad</i>.<br>Background film: “Mosques Of Qadian”, <a href=\"https://www.youtube.com/watch?v=rxaH3GXx3Nc&t=184s\" target=\"_blank\" rel=\"noopener\">MTA International on YouTube</a>. An old photo of the minaret shows while it loads.<br>Map: NASA Blue Marble and Black Marble, blended to show morning coming from the east.<br>Pictures: Minaratul Masih today, MTA, as published by Al Hakam; at night, alislam.org.",
+    "mapnote": "Tap a picture to see it larger.<br>About the date: sources place the completion between December 1915 and early 1916. This page follows alislam.org, <i>Al-Nahl</i> and <i>Life of Ahmad</i>.<br>Background film: “Mosques Of Qadian”, <a href=\"https://www.youtube.com/watch?v=rxaH3GXx3Nc&t=184s\" target=\"_blank\" rel=\"noopener\">MTA International on YouTube</a>.<br>Map: NASA Blue Marble and Black Marble, blended to show morning coming from the east.<br>Pictures: Minaratul Masih today, MTA, as published by Al Hakam; at night, alislam.org.",
     "verify": false
   },
 
@@ -951,7 +932,6 @@ function activate(id){
   bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
   if (typeof clipsSoon === "function") clipsReady && clipsSoon();
-  if (window.eastScene) eastScene();
 }
 activate(events[0].id);
 
@@ -1166,7 +1146,7 @@ function makeClip(c){
       const wait = setInterval(() => {
         if (gone) return clearInterval(wait);
         if (p.getCurrentTime() > c.end - .2 && !ready(players[back])) {
-          // The other one is stuck loading: show the photo while this one rewinds
+          // The other one is stuck loading: hide the film while this one rewinds
           clearInterval(wait); c.wrap.classList.remove("playing");
           setTimeout(() => { if (gone) return; p.seekTo(c.start - lead, true); setTimeout(() => { reveal(); swapping = false; }, 600); }, 1300);
           return;
@@ -1182,11 +1162,10 @@ function makeClip(c){
       }, 100);
     }
   }
-  const stop = () => {                           // remove the clip; the photo behind it shows again
+  const stop = () => {                           // remove the clip; the background behind it shows again
     gone = true; clearInterval(timer); c.wrap.classList.remove("playing");
     players.forEach(p => { try { p.destroy(); } catch (_) {} }); c.wrap.innerHTML = "";
   };
-  stop.rewind = () => { if (!swapping && started) players[front].seekTo(c.start - lead, true); };   // used while the map covers the film
   return stop;
 }
 function nearClips(){
@@ -1201,61 +1180,6 @@ function nearClips(){
 let nearTimer = 0;
 function clipsSoon(){ clearTimeout(nearTimer); nearTimer = setTimeout(nearClips, 250); }  // wait until a menu jump has settled
 window.onYouTubeIframeAPIReady = () => { clipsReady = true; nearClips(); };
-
-// ----- 1916: the map and the film take turns -----
-// Photo first, then the map, then one round of the film, and so on. The map stays while the
-// hadith about "the east of Damascus" is being read. The buttons let the reader choose.
-(() => {
-  const e = events.find(x => x.eastmap), sec = document.getElementById(e.id), bg = bgs.querySelector(`.bg[data-id=${e.id}]`);
-  const DX = 2311.4, DY = 891.7, QX = 3249, QY = 939.7;            // the two cities on the 4080 x 1982 map
-  const pathD = `M${DX} ${DY} L${QX} ${QY}`;
-  bg.insertAdjacentHTML("beforeend", `<svg class="eastmap" preserveAspectRatio="none" role="img" aria-label="Map with a line running east from Damascus to Qadian">
-    <defs><radialGradient id="dawn"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45c" stop-opacity="0"/></radialGradient></defs>
-    <image href="images/map-east-nasa.jpg" x="0" y="0" width="4080" height="1982"/>
-    <path class="line glow" pathLength="1" d="${pathD}" stroke="#ffcf70" stroke-opacity=".4"/><path class="line core" pathLength="1" d="${pathD}" stroke="#fff1cf"/>
-    <g class="k" data-x="${DX}" data-y="${DY}"><circle r="15" fill="#fff" fill-opacity=".25" class="ray"/><circle r="6.5" fill="#fff" stroke="#b9573f" stroke-width="3"/><text class="city" y="-38">Damascus</text><text class="land" y="-21">Syria</text></g>
-    <g class="k late" data-x="${(DX + QX) / 2}" data-y="${(DY + QY) / 2}"><text class="east" y="-16">EAST →</text><text class="km" y="26">about 3,600 km</text></g>
-    <g class="k qad" data-x="${QX}" data-y="${QY}"><circle class="sun" cy="-22" r="135" fill="url(#dawn)"/><g class="tower" fill="#fff" stroke="#7a4a2c" stroke-width="1"><path d="M0 -84 v9" stroke="#fff" stroke-width="2"/><path d="M-6 -66 a6 8.5 0 0 1 12 0 z"/><rect x="-6" y="-66" width="12" height="11"/><rect x="-8.5" y="-55" width="17" height="3"/><rect x="-6.5" y="-52" width="13" height="19"/><rect x="-9.5" y="-33" width="19" height="3"/><rect x="-7.5" y="-30" width="15" height="27"/><rect x="-10.5" y="-3" width="21" height="4"/></g><text class="city" y="32">Qadian</text><text class="land" y="49">Punjab, India</text></g>
-  </svg>`);
-  sec.insertAdjacentHTML("beforeend", `<div class="eastbox"><b>Qadian is east of Damascus</b><p>It lies 39° further east and less than 2° further south, so the line between them runs almost straight east.<span class="more"> Ahmadi Muslims see in this the words of the hadith: “to the east of Damascus”.</span></p><small>Damascus 33.5° N, 36.3° E &nbsp;·&nbsp; Qadian 31.8° N, 75.4° E</small></div>
-    <div class="scenes" role="group" aria-label="Background"><button type="button" data-s="map">Map</button><button type="button" data-s="film">Film</button></div>`);
-  const svg = bg.querySelector(".eastmap"), btns = [...sec.querySelectorAll(".scenes button")];
-  function fit(){                                                    // the line fills the open space beside (or above) the card
-    const W = innerWidth, H = innerHeight, phone = W <= 700, r = sec.querySelector(".card").getBoundingClientRect();
-    const x1 = phone ? W * .17 : Math.max(r.right, W * .3) + W * .065, x2 = phone ? W * .83 : W * .905, y = phone ? H * .165 : H * .36;
-    const s = (x2 - x1) / (QX - DX), u = 1 / s;
-    svg.setAttribute("viewBox", `${DX - x1 * u} ${DY - y * u} ${W * u} ${H * u}`);
-    svg.querySelectorAll(".k").forEach(k => k.setAttribute("transform", `translate(${k.dataset.x} ${k.dataset.y}) scale(${u})`));
-    svg.querySelector(".tower").setAttribute("transform", phone ? "scale(.72)" : "scale(1.15)");
-    svg.querySelector(".glow").setAttribute("stroke-width", 11 * u); svg.querySelector(".core").setAttribute("stroke-width", 3 * u);
-  }
-  fit(); addEventListener("resize", fit); addEventListener("load", fit);
-  const clip = () => (ytClips.find(c => c.el === `yt-${e.id}`) || {}).stop;
-  let timers = [], chosen = null, reading = false;
-  function show(s){
-    timers.forEach(clearTimeout); timers = [];
-    const map = s === "map";
-    [bg, sec].forEach(n => n.classList.toggle("showmap", map));
-    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
-    if (chosen || reading) return;                                   // stay here until the reader moves on
-    if (map) { timers.push(setTimeout(() => { const c = clip(); if (c) c.rewind(); }, 11600), setTimeout(() => show("film"), 16000)); }
-    else timers.push(setTimeout(() => show("map"), 19000));
-  }
-  btns.forEach(b => b.addEventListener("click", () => { chosen = b.dataset.s; if (chosen === "film" && clip()) clip().rewind(); show(chosen); }));
-  new IntersectionObserver(en => {
-    const now = en[0].isIntersecting;
-    if (now === reading) return;
-    reading = now; if (currentId === e.id && !(chosen === "map")) { if (now) show("map"); else show(chosen || "map"); }
-  }, { root: sec.querySelector(".card"), threshold: .35 }).observe(sec.querySelector(".hadith"));
-  let here = false;
-  window.eastScene = () => {                                         // called whenever the page changes
-    const now = currentId === e.id; if (now === here) return; here = now;
-    timers.forEach(clearTimeout); timers = [];
-    if (now) { chosen = null; btns.forEach(b => b.setAttribute("aria-pressed", "false")); timers.push(setTimeout(() => show("map"), 2600)); }
-    else [bg, sec].forEach(n => n.classList.remove("showmap"));
-  };
-  eastScene();
-})();
 
 // ----- Nazm player -----
 const NAZM_AUDIO = "audio/khusha-naseeb.mp3";   // "Khusha Naseeb Keh Tum Qadian" (see SOURCES.md)
