@@ -263,6 +263,28 @@
     #y1947 .gallery.col{width:22.5vh;min-width:150px;gap:.3rem} #y1947 .shot:nth-child(n+2) b{font-size:.56rem;white-space:nowrap}
     .wall{padding:.2rem .2rem .35rem} .wall .wen{font-size:.92rem} .wall .wur{font-size:.72rem;line-height:1.75} .wall .wtap{font-size:.66rem;padding:.4rem .55rem;white-space:nowrap}
   }
+  .mapnote a{color:#ffe2a6}
+  /* 1991: the 100th Jalsa, with a photo slider */
+  .bg .photo.jalsa91{inset:0;transform:none;filter:saturate(.7) brightness(.95);background-image:url("images/jalsa-qadian-1991-bg.jpg");background-position:50% 40%}
+  .gallery.slider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+  .sbox{position:relative;width:min(100%,46rem,92vh);padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
+  .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:5px;background:#141b27;outline:0}
+  .track::-webkit-scrollbar{display:none}
+  .slider .shot{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:0;background:none;border-radius:0;box-shadow:none}
+  .slider .shot .pic{aspect-ratio:3/2;max-height:none;border-radius:0;background:#0f1520} .slider .shot img{object-fit:contain}
+  .slider .shot figcaption{margin:0;border-radius:0;background:#1c2536;padding:.75rem 1rem .9rem;min-height:6.6em}
+  .slider .shot b{font-size:1.5rem} .slider .shot span{font-size:.86rem}
+  .sgo{position:absolute;top:calc(10px + (100% - 20px)*.37);transform:translateY(-50%);width:48px;height:48px;border:2px solid #f3dfa6;border-radius:50%;background:var(--terra);color:#fff;font:400 2rem/1 Inter,sans-serif;padding:0 0 5px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:opacity .3s,background .2s}
+  .sgo.prev{left:-16px} .sgo.next{right:-16px} .sgo:hover{background:#cc6a51} .sgo:disabled{opacity:.3;cursor:default} .sgo:focus-visible,.sdots button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sdots{display:flex;gap:.1rem;background:rgba(20,28,44,.6);border-radius:999px;padding:.1rem .5rem}
+  .sdots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer} .sdots button::before{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s}
+  .sdots button[aria-current="true"]::before{background:#ffe2a6;transform:scale(1.35)}
+  @media (max-width:1200px){ .slider .shot b{font-size:1.2rem} .slider .shot span{font-size:.74rem} .slider .shot figcaption{min-height:7.4em} .sgo{width:40px;height:40px;font-size:1.6rem} .sgo.prev{left:-10px} .sgo.next{right:-10px} }
+  @media (max-width:700px){
+    .gallery.slider{gap:.3rem} .sbox{width:min(86vw,44vh);padding:6px} .slider .shot .pic{height:auto;aspect-ratio:3/2}
+    .slider .shot figcaption{min-height:0;padding:.35rem .5rem .45rem} .slider .shot b{font-size:1rem} .sgo{top:40%}
+    .sdots button{height:20px}
+  }
   /* 1916: film of the minaret; plain evening colours until it has loaded */
   .bg .photo.dusk{inset:0;transform:none;filter:none;background:linear-gradient(180deg,#6f7a92 0%,#8d8790 45%,#5b4f55 100%)}
   /* lets the film get ready while the page before it is open (1% visible, so the browser draws it) */
@@ -967,10 +989,117 @@ const events = [
     "verify": false
   },
 
-  { id:"y1991", year:"1991", kicker:"Return", title:"A Khalifa returns",
-    text:"Hazrat Khalifatul Masih IV (rh) visits Qadian for the 100th Jalsa Salana.",
-    fact:"<b>The first Khalifa in Qadian in 44 years.</b>",
-    src:"Source needed", verify:true },
+  {
+    "id": "y1991",
+    "year": "1991",
+    "kicker": "The 100th Jalsa Salana · 1991",
+    "title": "After 44 years, a Khalifa returns",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "jalsa91",
+    "galleryCls": "slider",
+    "slider": true,
+    "gallery": [
+      {
+        "src": "images/jalsa-qadian-1991.jpg",
+        "name": "The 100th Jalsa Salana",
+        "line": "The crowd in front of the stage, Qadian, December 1991",
+        "alt": "A large crowd seated before the stage at Jalsa Salana Qadian in 1991, with banners in Urdu, Arabic and Hindi"
+      },
+      {
+        "src": "images/jalsa-1991-podium.jpg",
+        "name": "Hazrat Khalifatul Masih IV (rh) speaks",
+        "line": "On the stage of the Jalsa, with the crowd beyond",
+        "alt": "Hazrat Khalifatul Masih IV (rh) at a green podium under a patterned canopy at Jalsa Salana Qadian, 1991"
+      },
+      {
+        "src": "images/jalsa-1991-opening-film.jpg",
+        "name": "The opening session",
+        "line": "A picture from the film of 26 December 1991",
+        "alt": "Hazrat Khalifatul Masih IV (rh) in a white turban speaking into a microphone, from the film of the opening session"
+      },
+      {
+        "src": "images/jalsa-1991-masjid-aqsa.jpg",
+        "name": "Two Khalifas in one picture",
+        "line": "Masjid Aqsa, 1991. Hazrat Khalifatul Masih IV (rh) sits in the middle. Hazrat Mirza Masroor Ahmad (aba), who became Khalifa in 2003, sits on the floor, fifth from the right.",
+        "alt": "Group photograph of about forty men under a blue and white canopy at Masjid Aqsa, Qadian, 1991"
+      },
+      {
+        "src": "images/jalsa-1991-poster.jpg",
+        "name": "The poster",
+        "line": "It invites people to the 100th Jalsa Salana on 26, 27 and 28 December 1991",
+        "alt": "Urdu poster for the 100th Jalsa Salana Qadian, with Minaratul Masih, the flag of Ahmadiyyat and the dates 26, 27, 28 December 1991"
+      },
+      {
+        "src": "images/jalsa-1991-ladies-film.jpg",
+        "name": "Minaratul Masih in the 1991 film",
+        "line": "From the start of the film of his address to the ladies, 27 December 1991",
+        "alt": "Black and white film picture of the top of Minaratul Masih with its clock, with the words Hazoor's speech to Lajna Qadian Jalsa"
+      }
+    ],
+    "text": "After 1947 no Khalifa had been able to come to Qadian. In December 1991 Hazrat Khalifatul Masih IV (rh) came home, to the town where he grew up, for the 100th Jalsa Salana. The Darveshan had waited 44 years for this day.",
+    "bullets": [
+      "<b>16 December:</b> He lands in Delhi.<sup class=ref>1,2</sup>",
+      "<b>19 December:</b> He reaches Qadian by train at 7 in the evening.<sup class=ref>2,3</sup>",
+      "<b>20 December:</b> He gives the Friday Sermon in Masjid Aqsa. No Khalifa had done this there for 44 years.<sup class=ref>4</sup>",
+      "<b>26 to 28 December:</b> The 100th Jalsa Salana. About 25,000 people come.<sup class=ref>2,5</sup>"
+    ],
+    "fact": "<b>Did you know?</b> The first train ever to reach Qadian came on 19 December 1928, one day after he was born. In 1991 the train had not run for a long time. It was started again for the Jalsa, and it brought him to Qadian on 19 December.<sup class=ref>3</sup>",
+    "story": [
+      {
+        "h": "The train stops for the Minaret",
+        "p": "The steam train left Amritsar at a quarter past four. Near Qadian it stopped, as he had wished, at the place where Minaratul Masih first comes into view. He stood in the door of the train. The minaret was shining with lights in the evening. He looked at it, raised his hands and prayed, and everyone prayed with him.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "Seven o’clock at the station",
+        "p": "A great crowd was waiting in the dark, calling out with joy. Qadian was decorated like a bride. There were lights on the minaret, on the mosques and on people’s homes. Welcome banners hung in the streets, and some of them were from people of other religions in the town.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "The Darveshan",
+        "p": "Some of the men who had stayed in 1947 did not live to see this day. Those who did were old now. They had given their youth to guarding the holy places. That evening they met their Khalifa, and forgot their old pains.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "The first prayers",
+        "p": "He first offered prayers in the old part of Masjid Mubarak. Then he led Maghrib and Isha in Masjid Aqsa. As he began Surah al-Fatihah, his voice filled with emotion. He stayed in the house of his mother, where he had lived as a child.<sup class=ref>3</sup>"
+      },
+      {
+        "h": "The Jalsa begins",
+        "p": "On the morning of 26 December he walked to the Jalsa, very fast as always, although he had a cold and a fever. The flag of Ahmadiyyat was raised at 10:20. More than 17,000 people were at the opening session.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "A man who had met the Promised Messiah (as)",
+        "p": "Hazrat Maulvi Muhammad Hussain (ra), a companion of the Promised Messiah (as), sat on the stage. Hazrat Khalifatul Masih IV (rh) had his chair moved to the front, so that everyone could see him.<sup class=ref>6</sup>"
+      },
+      {
+        "h": "A poem written on the train",
+        "p": "On the train from Delhi he wrote an Urdu poem about his home town. In English it begins “In my country, in my town”. It was sung at the Jalsa, and many hearts were moved.<sup class=ref>5</sup>"
+      },
+      {
+        "h": "A helper in the kitchen",
+        "p": "One of the men helping to run the Langar Khana, the kitchen that feeds the guests, had come from Rabwah. He worked until one or two at night and started again before Fajr. He was Hazrat Mirza Masroor Ahmad (aba). Fourteen years later he came back to Qadian as Khalifatul Masih V.<sup class=ref>7</sup>"
+      },
+      {
+        "h": "A call for peace",
+        "p": "Many Sikhs and Hindus came to hear the last speech. Indian newspapers wrote that people came from about 50 countries. They reported his message: a religion that teaches hatred is not worthy of the name.<sup class=ref>6,8</sup>"
+      },
+      {
+        "h": "“May I come here again”",
+        "p": "At the end he said that this was his first journey to Qadian, but not the last. He prayed that he would come again, and that one day a million or two million people would come to the Jalsa here.<sup class=ref>6</sup> He returned to London on 16 January 1992.<sup class=ref>2</sup>"
+      }
+    ],
+    "sources": [
+      "“This Week in History: 13–19 December”, <a href=\"https://www.alhakam.org/this-week-in-history-13-19-december\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“The 100th Jalsa Salana Qadian 1991 and some memories of this blessed journey” (Urdu), <a href=\"https://www.alfazl.com/2020/12/29/25491/\" target=\"_blank\" rel=\"noopener\">Al Fazl International</a>, 29 December 2020.",
+      "Hadi Ali Chaudhry, <i>Daura-e-Qadian 1991</i> (Urdu, 2011), pp. 45–51, <a href=\"https://new.alislam.org/library/books/daora-qadian-1991\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "“This Week in History: 15–21 December”, <a href=\"https://www.alhakam.org/this-week-in-history-15-21-december/\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Retracing Blessed Steps”, <a href=\"https://www.alhakam.org/retracing-blessed-steps/\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, by his private secretary on the journey.",
+      "<i>Daura-e-Qadian 1991</i>, pp. 89–94 and 105–106.",
+      "“Cherished memories of Jalsa Salana Qadian”, <a href=\"https://www.alhakam.org/cherished-memories-of-jalsa-salana-qadian\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "<i>The Hindu</i> and other newspapers, 29 December 1991, reprinted in <i>Daura-e-Qadian 1991</i>, pp. 256–258."
+    ],
+    "mapnote": "Swipe or use the arrows to see more pictures. Tap a picture to see it larger.<br>Watch the films on alislam.org: <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-opening-session/\" target=\"_blank\" rel=\"noopener\">opening session</a>, <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-address-to-ladies/\" target=\"_blank\" rel=\"noopener\">address to ladies</a> and <a href=\"https://www.alislam.org/video/jalsa-salana-qadian-1991-concluding-session/\" target=\"_blank\" rel=\"noopener\">closing session</a>.<br>Pictures: crowd (also the background) and Masjid Aqsa, Makhzan-e-Tasaweer, as published by Al Hakam; stage, <a href=\"https://www.ahmadiyyagallery.org/Personalities/Hazrat-Mirza-Tahir-Ahmad/Hazrat-Mirza-Tahir-Ahmad/i-FNt22dL\" target=\"_blank\" rel=\"noopener\">Ahmadiyya Gallery</a>; films, alislam.org; poster, from <i>Daura-e-Qadian 1991</i>, p. 252, coloured for this page.",
+    "verify": false
+  },
 
   { id:"y2005", year:"2005", kicker:"Live to the world", title:"Khalifatul Masih V (aba) in Qadian",
     text:"Hazrat Khalifatul Masih V (aba) visits Qadian and delivers a Friday Sermon at Masjid Aqsa.",
@@ -1399,7 +1528,7 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}">${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}"${e.slider ? ` role="group" aria-label="Pictures of the Jalsa of ${e.year}"` : ""}>${e.slider ? `<div class="sbox"><div class="track" tabindex="-1">` : ""}${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.slider ? `</div><button type="button" class="sgo prev" aria-label="Previous picture">‹</button><button type="button" class="sgo next" aria-label="Next picture">›</button></div><div class="sdots">${e.gallery.map((g, n) => `<button type="button" aria-label="Picture ${n + 1}: ${g.name}"></button>`).join("")}</div>` : ""}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
@@ -1559,6 +1688,28 @@ fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMa
   q.addEventListener("input", fill);
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
+// 1991: photo slider (swipe, arrows, dots, or the left and right keys)
+document.querySelectorAll(".gallery.slider").forEach(box => {
+  const tr = box.querySelector(".track"), dots = [...box.querySelectorAll(".sdots button")], n = dots.length;
+  const [prev, next] = box.querySelectorAll(".sgo"), id = box.closest("section").id;
+  let at = 0;
+  const mark = () => {
+    at = Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / (tr.clientWidth || 1))));
+    dots.forEach((d, k) => d.setAttribute("aria-current", k === at));
+    prev.disabled = at === 0; next.disabled = at === n - 1;
+    tr.querySelectorAll(".pic").forEach((p, k) => p.tabIndex = k === at ? 0 : -1);
+  };
+  const go = k => tr.scrollTo({ left: Math.max(0, Math.min(n - 1, k)) * tr.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
+  prev.addEventListener("click", () => go(at - 1)); next.addEventListener("click", () => go(at + 1));
+  dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+  tr.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", () => { tr.scrollLeft = at * tr.clientWidth; });
+  addEventListener("keydown", e => {
+    if (currentId !== id || document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  });
+  mark();
+});
 // 1891: tap a framed photo to see it large
 const zoom = document.getElementById("zoom");
 document.querySelectorAll(".gallery .pic").forEach(b => b.addEventListener("click", () => {
