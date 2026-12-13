@@ -269,6 +269,22 @@
   .bg .photo.qtoday{inset:0;transform:none;filter:saturate(.8) brightness(.75);background-image:url("images/qadian-today-bg.jpg");background-position:60% 40%}
   .jump{display:inline-block;margin:.45rem .4rem 0 0;padding:.32rem .75rem;border:1px solid rgba(255,226,166,.55);border-radius:999px;color:#ffe2a6;text-decoration:none;font-size:.92em}
   .jump:hover,.jump:focus-visible{background:var(--terra);border-color:var(--terra);color:#fff}
+  /* Last page: quotes, and the box that helps people plan a visit */
+  .bg .photo.planvisit{inset:0;transform:none;filter:saturate(.7) brightness(.62);background-image:url("images/qadian-plan-visit-bg.jpg");background-position:60% 50%}
+  .helpbtn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;width:100%;margin:.9rem 0 1rem;padding:.85rem 1.1rem;border:2px solid #d9b25f;border-radius:14px;background:var(--terra);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .helpbtn b{flex:1 1 12rem;font:700 clamp(1.2rem,1.5vw,1.45rem)/1.15 "Cormorant Garamond",serif} .helpbtn span{font:600 .84rem Inter,sans-serif;background:#fff;color:#8a3a26;border-radius:999px;padding:.5rem 1rem}
+  .helpbtn:hover{background:#cc6a51} .helpbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .slider .shot.quo{display:flex;flex-direction:column;justify-content:center;aspect-ratio:5/4;padding:1.6rem 3.4rem;text-align:center;background:linear-gradient(165deg,#22304a,#141b27)}
+  .slider .shot.quo blockquote{margin:0;font:600 clamp(1.7rem,2.7vw,2.7rem)/1.22 "Cormorant Garamond",serif;color:#fff;text-wrap:balance} .quo blockquote::before{content:"“";display:block;height:.55em;font-size:2.4em;line-height:1;color:#d9b25f}
+  .slider .shot.quo figcaption{flex:0 0 auto;background:none;min-height:0;padding:1.3rem 0 0} .slider .shot.quo b{font-size:1.4rem;color:#ffe2a6} .slider .shot.quo span{font-size:.88rem}
+  #help{margin:auto;width:min(94vw,680px);max-height:90vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #help[open]{display:flex;flex-direction:column} #help::backdrop{background:rgba(8,12,20,.8)}
+  .hbody{overflow:auto;overscroll-behavior:contain;padding:1rem 1.3rem 1.5rem;font:.96rem/1.6 Inter,sans-serif} .hbody a{color:#ffe2a6} .hlead{margin:0 0 1rem}
+  .hbody ol{list-style:none;counter-reset:h;margin:0;padding:0} .hbody ol li{counter-increment:h;position:relative;padding:0 0 1.1rem 3rem} .hbody ol li::before{content:counter(h);position:absolute;left:0;top:.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;line-height:2.1rem;text-align:center}
+  .hbody ol li>b{display:block;font:700 1.3rem/1.25 "Cormorant Garamond",serif;color:#fff} .hmail{display:block;width:fit-content;margin:.5rem 0;padding:.5rem .9rem;border:1px solid rgba(255,226,166,.6);border-radius:8px;overflow-wrap:anywhere} .hmail.soon{border-style:dashed;color:#ffe2a6}
+  .hchk{padding:.9rem 1.1rem;border-radius:10px;background:rgba(255,255,255,.07)} .hchk ul{margin:.4rem 0 0;padding-left:1.2rem}
+  @media (max-width:700px){ .helpbtn{flex-wrap:nowrap;margin:.6rem 0 .8rem;padding:.6rem .7rem;gap:.6rem} .helpbtn b{flex:1;font-size:1.12rem} .helpbtn span{font-size:.76rem;padding:.45rem .7rem;white-space:nowrap}
+    .slider .shot.quo{aspect-ratio:3/2.5;padding:.6rem 2rem} .slider .shot.quo blockquote{font-size:1.22rem} .slider .shot.quo figcaption{padding:.45rem 0 0} .slider .shot.quo b{font-size:.98rem} .slider .shot.quo span{display:block;font-size:.68rem} }
   /* 1991: the 100th Jalsa, with a photo slider */
   .bg .photo.jalsa91{inset:0;transform:none;filter:saturate(.7) brightness(.95);background-image:url("images/jalsa-qadian-1991-bg.jpg");background-position:50% 40%}
   .gallery.slider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
@@ -410,6 +426,17 @@
 <main id="scroller"></main>
 
 <dialog id="names" aria-labelledby="namesTitle"><div class="nhead"><h2 id="namesTitle">The Darveshan-e-Qadian</h2><button type="button" class="nclose">Close</button><input type="search" placeholder="Find a name or a town" aria-label="Find a name or a town"></div><div class="nbody"></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="nhead"><h2 id="helpTitle">Plan your visit to Qadian</h2><button type="button" class="nclose">Close</button></div><div class="hbody">
+  <p class="hlead">People from all over the world are welcome in this holy city. Here is how to start.</p>
+  <ol>
+    <li><b>Talk to someone near you</b>Contact your local Murabbi sahib, your Qaid sahib or your local president. They can guide you and tell you about groups that are travelling.</li>
+    <li><b>Visa or other help</b>Contact the External Affairs office of the Jamaat in India.<span id="helpMail"></span></li>
+    <li><b>Coming to the Jalsa from another country?</b>Fill in the official <a href="https://amjindia.org/Registration-Jalsa-Salana-Qadian-2026/" target="_blank" rel="noopener">registration form of Jamaat India</a>. For the Jalsa of 2026 it is for guests who arrive from 15 to 30 December.</li>
+    <li><b>Not an Ahmadi?</b>You are welcome too. Find the community in your country at <a href="https://www.alislam.org/contact/" target="_blank" rel="noopener">alislam.org</a> and tell them that you would like to visit.</li>
+  </ol>
+  <div class="hchk"><b>Before you go</b>
+    <ul><li>Check your passport, and apply for your visa early.</li><li>The railway runs from Amritsar through Batala to Qadian.</li><li>Pack warm clothes. December in Qadian is very cold.</li><li>Write down your prayers, and take them with you.</li></ul></div>
+</div></dialog>
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
@@ -1314,12 +1341,8 @@ const events = [
         "p": "In 2005 Huzoor (aba) saw people praying in Baitud Dua and Masjid Mubarak at all hours, or waiting for their turn. He prayed that this habit would stay with them, and with every Ahmadi, for life.<sup class=ref>8</sup> So write down your prayers before you go."
       },
       {
-        "h": "Plan your trip",
-        "p": "<b>Ask first.</b> Talk to your Qaid or your local president. They can tell you how to travel with the Jamaat and what you need to register.<br><b>Papers.</b> Check your passport and the visa rules for India early.<br><b>The way.</b> The railway runs from Amritsar through Batala to Qadian.<sup class=ref>9</sup><br><b>Clothes.</b> December nights in Qadian are very cold. Pack warm things.<sup class=ref>8</sup>"
-      },
-      {
         "h": "The next page is yours",
-        "p": "Mirza Hadi Beg came in 1530. The 75 came in 1891. The Darveshan stayed in 1947. When will you come?"
+        "p": "Mirza Hadi Beg came in 1530. The 75 came in 1891. The Darveshan stayed in 1947. When will you come?<br><a class=\"jump\" href=\"#visit\">Plan your visit</a>"
       }
     ],
     "sources": [
@@ -1330,10 +1353,88 @@ const events = [
       "Friday Sermon, 16 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-16/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "Friday Sermon, 23 December 2005 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2005-12-23/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
       "Friday Sermon, 25 December 2015 (summary), <a href=\"https://www.alislam.org/friday-sermon/2015-12-25.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
-      "Friday Sermon, 20 January 2006 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2006-01-20/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
-      "“Arrival of electric train engine in Qadian”, <a href=\"https://www.alhakam.org/arrival-of-electric-train-engine-in-qadian-a-new-milestone\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>."
+      "Friday Sermon, 20 January 2006 (Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2006-01-20/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>."
     ],
     "mapnote": "Swipe or use the arrows to see more pictures. Tap a picture to see it larger.<br>Pictures: Ahmadiyya Gallery, Jalsa Salana Qadian <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2017/Qadian\" target=\"_blank\" rel=\"noopener\">2017</a>, <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2018/Glimpses\" target=\"_blank\" rel=\"noopener\">2018</a> and <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/Jalsa-Salana-Qadian-India-2025/Preparations-of-Arrangements-Jalsa-Salana-Qadian-2025-01\" target=\"_blank\" rel=\"noopener\">2025</a> (the background is Masjid Aqsa in 2025). Bahishti Maqbarah: see the 1908 page.",
+    "verify": false
+  },
+
+  {
+    "id": "visit",
+    "year": "Visit",
+    "kicker": "Plan your visit",
+    "title": "You are welcome here",
+    "layout": "left",
+    "photo": true,
+    "photoClass": "planvisit",
+    "galleryCls": "slider quotes",
+    "slider": true,
+    "sliderLabel": "Words about visiting Qadian",
+    "gallery": [
+      {
+        "quote": "People will come to you from every distant track.",
+        "name": "A promise from God",
+        "line": "Revelation of the Promised Messiah (as)<sup class=ref>1</sup>"
+      },
+      {
+        "quote": "Those who can go to Qadian, and can afford it, should go.",
+        "name": "Hazrat Khalifatul Masih V (aba)",
+        "line": "Friday Sermon, 25 December 2015<sup class=ref>2</sup>"
+      },
+      {
+        "quote": "I believe that a day is coming when people from distant countries will come here.",
+        "name": "Hazrat Musleh Maud (ra)",
+        "line": "Second Khalifa of the Promised Messiah (as)<sup class=ref>2</sup>"
+      },
+      {
+        "quote": "The actual purpose in coming to Qadian should be nothing other than religious.",
+        "name": "The Promised Messiah (as)",
+        "line": "<i>Malfuzat</i> (English), vol. 2, p. 176<sup class=ref>3</sup>"
+      },
+      {
+        "quote": "A guest, who has travelled all this way, also has a right.",
+        "name": "The Promised Messiah (as)",
+        "line": "To a visitor in 1907, after coming out to meet him although he felt weak<sup class=ref>4</sup>"
+      }
+    ],
+    "text": "Qadian is a holy city for Ahmadi Muslims, and people from all over the world are welcome here. You can come with your family, with your Majlis, or as a guest who wants to learn.",
+    "help": true,
+    "bullets": [
+      "<b>For your faith:</b> Pray where the Promised Messiah (as) prayed, and at his grave in Bahishti Maqbarah.",
+      "<b>For your family:</b> Hazrat Musleh Maud (ra) saw that children who are brought to the Jalsa in Qadian grow up with a love for the Jamaat.<sup class=ref>1</sup>",
+      "<b>For your story:</b> Every visitor from far away is a part of God’s promise to the Promised Messiah (as).<sup class=ref>1,5</sup>"
+    ],
+    "story": [
+      {
+        "h": "Why should I go?",
+        "p": "The Promised Messiah (as) wanted every Ahmadi who could afford it to come to the Jalsa. Hazrat Musleh Maud (ra) said that Ahmadis in faraway countries who have the means should, besides Hajj, also come to Qadian once or twice in their life.<sup class=ref>1,2</sup> Hajj is a duty of Islam, and a visit to Qadian never takes its place."
+      },
+      {
+        "h": "You feel it when you are there",
+        "p": "The Khalifa does not live in Qadian today. But Hazrat Khalifatul Masih V (aba) said that the town still has a spiritual rank, and that you feel it when you go there.<sup class=ref>2</sup>"
+      },
+      {
+        "h": "The planes that came true",
+        "p": "First, horse carts wore down the road to Qadian. Then came cars, and then the train. Hazrat Musleh Maud (ra) said that one day there would be news, again and again, of planes arriving from different countries. In 2015 Huzoor (aba) said: now we see this happening. People from 20 to 25 countries had flown to that Jalsa.<sup class=ref>2</sup>"
+      },
+      {
+        "h": "Guests from Chicago",
+        "p": "In April 1908 three travellers, two of them from Chicago, came to see the Promised Messiah (as). He told them that their own long journey to this small place was a sign that he was true. Then he made sure they had tea.<sup class=ref>5</sup>"
+      },
+      {
+        "h": "Not an Ahmadi? Come too",
+        "p": "Guests of other faiths have always come to Qadian, and the Jalsa there has a special session with them.<sup class=ref>6</sup> Come, look around and ask your questions."
+      }
+    ],
+    "sources": [
+      "Friday Sermon, 25 December 2015 (summary), <a href=\"https://www.alislam.org/friday-sermon/2015-12-25.html\" target=\"_blank\" rel=\"noopener\">alislam.org</a>.",
+      "Friday Sermon, 25 December 2015 (full text, Urdu), <a href=\"https://www.alislam.org/urdu/khutba/2015-12-25/\" target=\"_blank\" rel=\"noopener\">alislam.org</a>. Translated for this site.",
+      "“Residing in the centre must be for a religious purpose”, <a href=\"https://www.alhakam.org/residing-the-centre-must-be-for-religious-purpose\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>.",
+      "“Syed Habibullah Khan Sahib visits Qadian”, <a href=\"https://www.alhakam.org/coming-from-every-distant-track-syed-habibullah-khan-sahib-visits-qadian-and-meets-with-promised-messiah\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, from <i>Malfuzat</i>, vol. 5, p. 162.",
+      "“A couple from Chicago”, <a href=\"https://www.alhakam.org/coming-from-every-distant-track-a-couple-from-chicago\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, from <i>Malfuzat</i>, vol. 5, p. 513.",
+      "“Jalsa Salana Qadian”, <a href=\"https://lightofislam.in/jalsaqadian/\" target=\"_blank\" rel=\"noopener\">Light of Islam</a>."
+    ],
+    "mapnote": "Swipe or use the arrows to read more quotes.<br>Background: Darul Masih, Qadian, 2017, <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2017/Qadian\" target=\"_blank\" rel=\"noopener\">Ahmadiyya Gallery</a>.",
     "verify": false,
     "cta": true
   }
@@ -1756,12 +1857,13 @@ events.forEach((e, i) => {
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
     ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}"${e.slider ? ` role="group" aria-label="Pictures of the Jalsa of ${e.year}"` : ""}>${e.slider ? `<div class="sbox"><div class="track" tabindex="-1">` : ""}${e.gallery.map(g => `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.slider ? `</div><button type="button" class="sgo prev" aria-label="Previous picture">‹</button><button type="button" class="sgo next" aria-label="Next picture">›</button></div><div class="sdots">${e.gallery.map((g, n) => `<button type="button" aria-label="Picture ${n + 1}: ${g.name}"></button>`).join("")}</div>` : ""}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}"${e.slider ? ` role="group" aria-label="${e.sliderLabel || "Pictures, " + e.year}"` : ""}>${e.slider ? `<div class="sbox"><div class="track" tabindex="-1">` : ""}${e.gallery.map(g => g.quote ? `<figure class="shot quo"><blockquote>${g.quote}</blockquote><figcaption><b>${g.name}</b><span>${g.line}</span></figcaption></figure>` : `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.slider ? `</div><button type="button" class="sgo prev" aria-label="Previous">‹</button><button type="button" class="sgo next" aria-label="Next">›</button></div><div class="sdots">${e.gallery.map((g, n) => `<button type="button" aria-label="${n + 1}: ${g.name}"></button>`).join("")}</div>` : ""}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
     ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
     <article class="card">
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
       <span class="kicker">${e.kicker}</span>
       ${e.first ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`}
+      ${e.help ? `<button type="button" class="helpbtn" data-help><b>Need help to plan your visit to Qadian?</b><span>Tap here</span></button>` : ""}
       <p class="text">${e.text}</p>
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
@@ -1914,6 +2016,17 @@ fitMap89(); addEventListener("resize", fitMap89); addEventListener("load", fitMa
   }
   document.querySelectorAll("[data-names]").forEach(b => b.addEventListener("click", () => { q.value = ""; fill(); d.showModal(); body.scrollTop = 0; d.querySelector(".nclose").focus(); }));
   q.addEventListener("input", fill);
+  d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
+})();
+// Last page: the box that helps people plan a visit.
+// Put the email address of External Affairs India between the quotes, and the box will show it.
+const HELP_EMAIL = "";
+(function(){
+  const d = document.getElementById("help");
+  document.getElementById("helpMail").innerHTML = HELP_EMAIL
+    ? `<a class="hmail" href="mailto:${HELP_EMAIL}?subject=${encodeURIComponent("Visit to Qadian")}">${HELP_EMAIL}</a>`
+    : `<em class="hmail soon">The email address will be added here soon.</em>You can also call Jamaat India on <a href="tel:18001032131">1800-103-2131</a> (the number on their <a href="https://amjindia.org/JalsaSalanaQadian/" target="_blank" rel="noopener">website</a>).`;
+  document.querySelectorAll("[data-help]").forEach(b => b.addEventListener("click", () => { d.showModal(); d.querySelector(".hbody").scrollTop = 0; }));
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
 // 1991: photo slider (swipe, arrows, dots, or the left and right keys)
