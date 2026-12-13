@@ -365,30 +365,31 @@
   .ytbg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
     transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 
-  /* ---------- Nazm player ---------- */
-  #nazm{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:row-reverse;align-items:center;gap:.6rem}
-  #nazmBtn{display:flex;align-items:center;gap:.55rem;padding:.6rem 1rem .6rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
-    background:rgba(185,87,63,.88);color:#fff;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,48,72,.35);
-    opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease,background .3s}
+  /* ---------- The two round-ended buttons: nazm on the left, visit on the right ---------- */
+  #nazm{position:fixed;left:16px;bottom:16px;z-index:8}
+  #planBtn{position:fixed;right:26px;bottom:16px;z-index:8;text-decoration:none}
+  .pill{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.55rem;width:10.4rem;height:46px;padding:0 .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
+    background:rgba(185,87,63,.92);color:#fff;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,48,72,.35);transition:opacity .6s ease,transform .6s ease,background .3s}
+  .pill:hover{background:#cc6a51} .pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .pill .ico{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.75rem}
+  #nazmBtn{opacity:0;transform:translateY(12px)}
   #nazmBtn.ready{opacity:1;transform:none}
-  #nazmBtn.ready:not(.playing){animation:glow 1.8s ease-in-out infinite}
-  #nazmBtn .ico{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.8rem}
-  #nazmBtn small{display:block;font-weight:400;font-size:.7rem;opacity:.85}
-  @media (max-width:700px){ #nazmBtn small{white-space:nowrap} }
-  #nazmBtn.playing{background:rgba(23,48,72,.75)}
-  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,.75),0 6px 24px rgba(23,48,72,.35)}
-                  50%{box-shadow:0 0 0 12px rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}}
+  #nazmBtn.ready:not(.playing){animation:glow 5s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}
+                  50%{box-shadow:0 0 0 6px rgba(255,220,180,.32),0 6px 24px rgba(23,48,72,.35)}}
+  @media (max-width:700px){ #planBtn{right:16px} .pill{width:min(10.4rem,43vw)} }
+  @media (max-width:700px) and (max-height:720px){ .pill{height:38px;font-size:.82rem} .pill .ico{width:22px;height:22px} #nazm,#planBtn{bottom:6px} }
 
   /* ---------- Progress bar & year menu ---------- */
   #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:6;transition:width .2s;
     background:linear-gradient(90deg,var(--sky-light),var(--terra))}
   #menu{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:.3rem;
     padding:.5rem .3rem;border-radius:12px;background:rgba(20,28,44,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  #menu a{font-size:clamp(.8rem,1.95vh,.98rem);line-height:1.25;font-weight:500;color:rgba(255,255,255,.88);text-decoration:none;text-align:center;padding:.14rem .34rem;border-radius:8px;transition:background .3s,color .3s,font-size .3s,box-shadow .3s}
+  #menu a{font-size:clamp(.74rem,1.75vh,.88rem);line-height:1.25;font-weight:500;color:rgba(255,255,255,.88);text-decoration:none;text-align:center;padding:.14rem .34rem;border-radius:8px;transition:background .3s,color .3s,font-size .3s,box-shadow .3s}
   #menu a:hover{background:rgba(255,255,255,.18);color:#fff}
-  #menu a.active{font-size:clamp(.92rem,2.3vh,1.14rem);font-weight:700;color:#fff;background:var(--terra);padding:.24rem .34rem;box-shadow:0 0 0 2px rgba(255,226,166,.85),0 4px 14px rgba(0,0,0,.4)}
-  @media (max-width:1200px){ #menu{left:3px;padding:.4rem .2rem} #menu a{font-size:.76rem;padding:.14rem .2rem} #menu a.active{font-size:.86rem;padding:.22rem .2rem} }
+  #menu a.active{font-size:clamp(.84rem,2.05vh,1.02rem);font-weight:700;color:#fff;background:var(--terra);padding:.24rem .34rem;box-shadow:0 0 0 2px rgba(255,226,166,.85),0 4px 14px rgba(0,0,0,.4)}
+  @media (max-width:1200px){ #menu{left:3px;padding:.4rem .2rem} #menu a{font-size:.7rem;padding:.14rem .2rem} #menu a.active{font-size:.8rem;padding:.22rem .2rem} }
 
   /* ---------- Minaratul Masih (builds as you scroll) ---------- */
   #minaret{position:fixed;right:2.5vw;bottom:0;height:78vh;width:auto;z-index:1;pointer-events:none;
@@ -439,11 +440,13 @@
 </div></dialog>
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
+<!-- Goes to the last page; on that page it opens the help box -->
+<a id="planBtn" class="pill" href="#visit"><span class="ico" aria-hidden="true">➜</span><span>Plan your visit</span></a>
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
-  <button id="nazmBtn" type="button" aria-pressed="false">
+  <button id="nazmBtn" class="pill" type="button" aria-pressed="false">
     <span class="ico">▶</span>
-    <span><span class="lbl">Play nazm</span><small>Khusha Naseeb Keh Tum Qadian</small></span>
+    <span><span class="lbl">Play nazm</span></span>
   </button>
 </div>
 
@@ -1361,6 +1364,7 @@ const events = [
 
   {
     "id": "visit",
+    "nomenu": true,
     "year": "Visit",
     "kicker": "Plan your visit",
     "title": "You are welcome here",
@@ -1884,7 +1888,7 @@ events.forEach((e, i) => {
 
   const a = document.createElement("a");
   a.href = "#" + e.id; a.textContent = e.menu || e.year; a.dataset.id = e.id;
-  menu.appendChild(a);
+  if (!e.nomenu) menu.appendChild(a);
 });
 
 let currentId = null;
@@ -2025,10 +2029,29 @@ const HELP_EMAIL = "";
   const d = document.getElementById("help");
   document.getElementById("helpMail").innerHTML = HELP_EMAIL
     ? `<a class="hmail" href="mailto:${HELP_EMAIL}?subject=${encodeURIComponent("Visit to Qadian")}">${HELP_EMAIL}</a>`
-    : `<span class="hmail soon">Email: xxxxxx</span>You can also call Jamaat India on <a href="tel:18001032131">1800-103-2131</a> (the number on their <a href="https://amjindia.org/JalsaSalanaQadian/" target="_blank" rel="noopener">website</a>).`;
+    : `<span class="hmail soon">Email: xxxxxx</span>`;
   document.querySelectorAll("[data-help]").forEach(b => b.addEventListener("click", () => { d.showModal(); d.querySelector(".hbody").scrollTop = 0; }));
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
+document.getElementById("planBtn").addEventListener("click", ev => {
+  if (currentId === "visit") { ev.preventDefault(); document.querySelector("[data-help]").click(); }
+});
+// On short screens: make the pictures a little smaller, so the button on the right never covers them
+function fitPics(){
+  const b = document.getElementById("planBtn").getBoundingClientRect(), H = scroller.clientHeight;
+  document.querySelectorAll(".gallery:not(.slider), .shots").forEach(g => {
+    g.style.scale = g.style.translate = "";
+    if (innerWidth <= 700) return;
+    const top = g.getBoundingClientRect().top, kids = [...g.children].map(k => k.getBoundingClientRect()).filter(r => r.width);
+    if (!kids.length) return;
+    const a = Math.min(...kids.map(r => r.top)) - top, z = Math.max(...kids.map(r => r.bottom)) - top, room = b.top - 12;
+    if (z <= room) return;
+    const s = Math.min(1, (room - 14) / (z - a)), h = (z - a) * s;
+    g.style.transformOrigin = "100% 0"; g.style.scale = s;
+    g.style.translate = `0 ${Math.min((H - h) / 2, room - h) - a * s}px`;
+  });
+}
+fitPics(); addEventListener("resize", fitPics); addEventListener("load", fitPics); document.fonts && document.fonts.ready.then(fitPics);
 // 1991: photo slider (swipe, arrows, dots, or the left and right keys)
 document.querySelectorAll(".gallery.slider").forEach(box => {
   const tr = box.querySelector(".track"), dots = [...box.querySelectorAll(".sdots button")], n = dots.length;
