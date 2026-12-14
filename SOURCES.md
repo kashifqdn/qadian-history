@@ -161,6 +161,6 @@ Every page lists its own sources at the bottom. No new pictures were added; all 
 
 - `day.html`: Al Hakam, The Review of Religions, Light of Islam and *Al-Nahl* (used because alislam.org has no page on this). For the Murrabi to check.
 - `then-now.html`: the same pictures as on the story pages, trimmed at the edges.
-- `duas.html`: Holy Quran (alislam.org), *Prayers* (Treasure House of Prayers), *Tadhkirah*, the Online Salat Guide, Al Hakam (graveyard greeting). Recordings play from alislam.org and are not copied. No recording was found for the dua on entering a town or for the graveyard greeting. The English letters (transliteration) are our own: for the Murrabi to check.
+- `duas.html`: Holy Quran (alislam.org), *Prayers* (Treasure House of Prayers), *Tadhkirah*, the Online Salat Guide, Al Hakam (graveyard greeting). No recordings for now: Kashif will add them in `audio/duas/`. The English letters (transliteration) are our own: for the Murrabi to check.
 - `visit.html`: Jalsa dates 25 to 27 December 2026 come from ahmadiyya.ca only. To be confirmed. The dates are three lines at the bottom of the file.
 - Sayings on the year pages: each has its source under it. The 1991 revelation (*Tadhkirah*, p. 398) was received in 1897 before a court case, so the link with 1991 is ours: for the Murrabi to check.

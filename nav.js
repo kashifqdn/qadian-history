@@ -5,7 +5,7 @@
     ["day.html", "A day in Qadian", "From Tahajjud to the lights of the Minaret"],
     ["then-now.html", "Then and now", "Old and new pictures, side by side"],
     ["tour.html", "Two-minute tour", "The whole story, with the nazm"],
-    ["duas.html", "Duas to learn", "Read them, hear them, take them with you"],
+    ["duas.html", "Duas to learn", "Seven short duas for your journey"],
     ["map.html", "Map of Qadian", "Find the holy places"],
     ["quiz.html", "Quiz", "Win a certificate with your name"],
     ["visit.html", "Plan your visit", "Who to ask, and what to pack"]
