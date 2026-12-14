@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=49">
+<link rel="stylesheet" href="pages.css?v=50">
 <style>
 html,body{height:100%;overflow:hidden} .mapbox{display:flex;flex-direction:column;height:100vh;height:100dvh} .mapbox h1{padding:18px 80px 8px 74px;font-size:clamp(1.7rem,3.4vw,2.6rem)}
 .mtabs{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem} .mtabs button{min-height:34px;padding:0 .75rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:500 .8rem Inter,sans-serif;cursor:pointer} .mtabs button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
@@ -32,12 +32,12 @@ html,body{height:100%;overflow:hidden} .mapbox{display:flex;flex-direction:colum
   @media (max-width:760px){ .mtabs{flex-wrap:nowrap;overflow-x:auto} .mtabs button{flex:none} .mmain{grid-template-columns:1fr;grid-template-rows:36% 1fr} }
 
 .mtabs{position:relative} @media (min-width:761px){ .mtabs{padding:.5rem 80px .8rem 74px} .mcard{padding:1.2rem 2rem 2rem} .mcard img{max-height:300px} }
-@media (max-width:760px){ .mapbox h1{padding:9px 66px 6px 46px;font-size:1.55rem} .mtabs{padding:.4rem .8rem .6rem;scrollbar-width:none} .mtabs button{min-height:38px} }
+@media (max-width:700px){ html,body{height:auto;overflow:visible} .mapbox{display:block;height:auto} .mapbox h1{padding:19px 76px 16px 50px;font-size:1.6rem;line-height:1.2} .mtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;padding:.2rem 14px 1.1rem} .mtabs button{min-height:46px;padding:.3rem .35rem;border-radius:12px;font-size:.8rem;line-height:1.25} .mmain{display:block} .mframe{height:300px;scroll-margin-top:64px} .mcard{overflow:visible;padding:1.2rem 20px 2.6rem} .mcard p{margin:.7rem 0} }
 @media (min-width:701px) and (max-height:500px){ .mapbox h1{position:absolute;opacity:0;pointer-events:none} .mtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 66px 0 44px;padding:.35rem 0;scrollbar-width:none} .mtabs button{flex:none} .mmain{grid-template-columns:1fr 1fr;grid-template-rows:1fr} }
 </style>
 </head>
 <body>
-<script src="nav.js?v=49"></script>
+<script src="nav.js?v=50"></script>
 <main class="mapbox"><h1>Map of Qadian</h1><div class="mtabs"></div><div class="mmain"><div class="mframe"><iframe title="Google map of Qadian" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mnone" hidden></div></div><div class="mcard" aria-live="polite"></div></div></main>
 
 <script>
@@ -91,6 +91,7 @@ PLACES.forEach(p => { if (p.img) p.img = lite(p.img); });
   }
   tabs.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) show([...tabs.children].indexOf(b)); });
   show(0);
+  tabs.addEventListener("click", ev => { if (innerWidth <= 700 && ev.target.closest("button")) d.querySelector(".mframe").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });   // phones: go down to the map
 })();
 </script>
 </body>

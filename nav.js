@@ -26,7 +26,8 @@
     "#nav nav{padding:.5rem .7rem 1rem} #nav nav a{display:block;padding:.6rem .8rem .65rem;border-radius:10px;color:#fff;text-decoration:none} #nav nav a+a{margin-top:2px} #nav nav b{display:block;font:700 1.32rem/1.2 'Cormorant Garamond',serif} #nav nav span{font:.82rem/1.4 Inter,sans-serif;color:rgba(255,255,255,.75)}" +
     "#nav nav a:hover{background:rgba(255,255,255,.09)} #nav nav a[aria-current]{background:#b9573f} #nav nav a[aria-current] span{color:#fff}" +
     "#nav .share{display:block;margin:0 1.5rem 1.6rem;padding:.7rem 1rem;border:1px solid rgba(255,226,166,.6);border-radius:999px;color:#ffe2a6;font:600 .88rem Inter,sans-serif;text-align:center;text-decoration:none}" +
-    "@media (max-width:700px),(max-height:500px){#top::before{height:48px} #toplogo{left:8px;top:3px} #toplogo img{height:40px} #burger{right:10px;top:6px;width:46px;height:36px;border-radius:10px} #nav nav a{padding:.45rem .8rem .5rem} .nvh{padding:8px 14px} .nvh img{height:40px}}";
+    "@media (max-width:700px),(max-height:500px){#top::before{height:48px} #toplogo{left:8px;top:3px} #toplogo img{height:40px} #burger{right:10px;top:6px;width:46px;height:36px;border-radius:10px} #nav nav a{padding:.45rem .8rem .5rem} .nvh{padding:8px 14px} .nvh img{height:40px}}" +
+    "@media (max-width:700px){#top::before{height:64px} #toplogo{left:12px;top:12px} #burger{right:14px;top:14px}}";
   document.head.appendChild(css);
 
   var top = document.createElement("div"); top.id = "top";

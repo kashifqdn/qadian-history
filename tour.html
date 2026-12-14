@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=49">
+<link rel="stylesheet" href="pages.css?v=50">
 <style>
 html,body{height:100%;overflow:hidden} [hidden]{display:none!important}
 #tour{position:fixed;inset:0;overflow:hidden;color:#fff} #tbg,#tbg div{position:absolute;inset:0} #tbg div{background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 9s ease-out} #tbg div.on{opacity:1;transform:none}
@@ -36,15 +36,16 @@ html,body{height:100%;overflow:hidden} [hidden]{display:none!important}
   .tend{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem} .tshow.alone .tend{justify-content:center} .tend[hidden]{display:none}
   .tbtns{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:.6rem}
   #tour .tbtns button{min-height:38px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(20,28,44,.7);color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer} #tour .tbtns button:hover{background:var(--terra)} #tour .tbtns button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:56px 6vw 76px} .tshow img{max-width:84vw;max-height:38dvh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
+  @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:72px 6vw 76px} .tshow img{max-width:84vw;max-height:38dvh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
 
 @media (max-width:700px),(max-height:500px){ .tbars{top:22px;left:44px;right:66px;gap:3px} .tshow.alone .twords{flex:0 0 auto;width:100%} .tbtns{bottom:16px} }
+@media (max-width:700px){ .tbars{top:31px;left:50px;right:72px} }
 @media (min-width:701px) and (max-height:500px){ .tshow{inset:50px 6vw 58px} .tshow img{max-height:58vh} .twords b{font-size:3rem} .twords p{font-size:1.3rem;margin-top:.3rem} .tbtns{bottom:8px} .tend{margin-top:.8rem} }
 @supports not (height:1dvh){ .tshow img{max-height:60vh} }
 </style>
 </head>
 <body>
-<script src="nav.js?v=49"></script>
+<script src="nav.js?v=50"></script>
 <main id="tour">
 <div id="tbg" aria-hidden="true"></div>
 <div class="tbars" aria-hidden="true"></div>
