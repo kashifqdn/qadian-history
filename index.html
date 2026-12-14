@@ -58,7 +58,8 @@
   .urdu{position:absolute;left:-.12em;right:-.02em;top:.02em;text-align:center;direction:rtl;
     font-family:"Noto Nastaliq Urdu",serif;font-size:.2em;line-height:2.2;letter-spacing:0;
     color:rgba(240,245,250,.6);text-shadow:0 1px 6px rgba(23,48,72,.25);pointer-events:none}
-  .bigyear.word{font-size:clamp(4rem,min(22vw,24dvh),16rem);top:8dvh}
+  .bigyear.word{font-size:clamp(4rem,min(20vw,22dvh),15rem);top:7dvh;white-space:nowrap}
+  .wlogo{display:inline-block;height:1.32em;width:auto;margin:0 .1em 0 0;vertical-align:-.28em;filter:drop-shadow(0 3px 14px rgba(23,48,72,.45))}   /* the white minaret beside the name */
 
   .sitename{position:absolute;top:2.2dvh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--white);text-shadow:0 1px 8px rgba(23,48,72,.5)}
@@ -508,6 +509,8 @@
     section.wide{padding:8px 12px 42px 8vw;gap:.4rem} .qstrip{display:flex;overflow-x:auto;scrollbar-width:none} .qstrip figure{flex:0 0 16rem;padding:.35rem .6rem;gap:.15rem} .qstrip blockquote{font-size:.92rem} .qstrip b{font-size:.68rem} .qstrip span{font-size:.62rem}
     section.left.wide .card{max-width:none;max-height:none}
   }
+  @media (max-width:700px){ #intro .bigyear{top:calc(2.2dvh + 17px);font-size:min(17.5vw,3.8rem)} .wlogo{height:1.24em;vertical-align:-.24em} #intro .card{padding-top:1rem} }
+  @media (max-width:700px) and (min-height:720px){ #intro .bigyear{top:calc(2.2dvh + 24px);font-size:min(19vw,5rem)} }
 </style>
 <script>
 /* Older phones do not know "dvh": give them "vh". Phones get lighter copies of the pictures, from images/m/ (same name, .webp). */
@@ -1971,7 +1974,7 @@ events.forEach((e, i) => {
   if (e.portrait || e.books || e.shots || e.gallery) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
-    <div class="bigyear${e.first ? " word" : ""}">${e.urdu
+    <div class="bigyear${e.first ? " word" : ""}">${e.first ? `<img class="wlogo" src="images/minaret-logo.webp" width="341" height="620" alt="">` : ""}${e.urdu
       ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
       : e.year}</div>
     ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img loading="lazy" src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
