@@ -11,10 +11,10 @@
 <meta property="og:title" content="Qadian: A Journey Through Time">
 <meta property="og:description" content="The story of the blessed town of Qadian, from 1530 to today. See it, then plan your visit.">
 <meta property="og:url" content="https://kashifqdn.github.io/qadian-history/">
-<meta property="og:image" content="https://kashifqdn.github.io/qadian-history/images/share-preview.jpg">
+<meta property="og:image" content="https://kashifqdn.github.io/qadian-history/images/share-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="View over Qadian with the words: Qadian, A Journey Through Time">
+<meta property="og:image:alt" content="White line drawing of Minaratul Masih, Qadian">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -253,12 +253,12 @@
   .wall .wur{font:400 clamp(.95rem,1.25vw,1.2rem)/2.1 "Noto Nastaliq Urdu",serif;color:#ffe2a6}
   .wall .wtap{margin-top:.6rem;font:600 clamp(.95rem,1.15vw,1.12rem)/1.2 Inter,sans-serif;background:var(--terra);border-radius:999px;padding:.7rem 1.5rem}
   .wall:hover .wtap{background:#cc6a51} .wall:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .namesbtn{display:block;margin:1rem 0 0;font:600 .88rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer}
+  .namesbtn{display:block;margin:1rem 0 0;font:600 .83rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
   #names{margin:auto;width:min(94vw,1100px);height:88vh;max-height:88vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#1b1719;color:#f6ebe0;overflow:hidden}
   #names[open]{display:flex;flex-direction:column} #names::backdrop{background:rgba(12,8,10,.82)}
   .nhead{display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid rgba(217,178,95,.35)}
   .nhead h2{font:700 1.7rem/1.1 "Cormorant Garamond",serif;margin:0;color:#ffe2a6}
-  .nhead button{font:600 .85rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer}
+  .nhead button{font:600 .82rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.5rem 1rem;cursor:pointer}
   .nhead input{grid-column:1/-1;font:1rem Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:.6rem .8rem}
   .nbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:.8rem 1.2rem 1.4rem;font:.86rem/1.5 Inter,sans-serif} .nbody a{color:#ffe2a6}
   .nbody h3{font:700 1.25rem "Cormorant Garamond",serif;color:#ffe2a6;margin:1.2rem 0 .5rem}
@@ -362,7 +362,7 @@
   .verify{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#ffd27a;padding:.15rem .45rem;border-radius:4px;font-weight:600}
   .hint{margin-top:1.4rem;font-size:.78rem;color:var(--white);letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 6px rgba(23,48,72,.6);animation:bob 2s infinite}
   @keyframes bob{50%{transform:translateY(6px)}}
-  .cta{display:inline-block;margin-top:1.1rem;padding:.75rem 1.3rem;border-radius:999px;background:var(--terra);color:var(--white);font-weight:600;text-decoration:none}
+  .cta{display:inline-block;margin-top:1rem;padding:.55rem 1rem;font-size:.85rem;border-radius:999px;background:var(--terra);color:var(--white);font-weight:600;text-decoration:none}
 
   .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* YouTube background clip, scaled to cover the screen like a photo */
@@ -374,23 +374,23 @@
 
   /* ---------- The two round-ended buttons: nazm on the left, visit on the right ---------- */
   #nazm{position:fixed;left:16px;bottom:16px;z-index:8}
-  #planBtn{position:fixed;right:26px;bottom:16px;z-index:8;text-decoration:none}
-  .pill{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.55rem;width:10.4rem;height:46px;padding:0 .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
-    background:rgba(185,87,63,.92);color:#fff;font:600 .88rem/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;
+  #right{position:fixed;right:26px;bottom:16px;z-index:8;display:flex;gap:8px} #planBtn{text-decoration:none} .pill .sh{display:none}
+  .pill{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.45rem;width:9.4rem;height:38px;padding:0 .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);
+    background:rgba(185,87,63,.92);color:#fff;font:600 .8rem/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,48,72,.35);transition:opacity .6s ease,transform .6s ease,background .3s}
   .pill:hover{background:#cc6a51} .pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .pill .ico{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.75rem}
+  .pill .ico{flex:none;width:21px;height:21px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:.62rem}
   #nazmBtn{opacity:0;transform:translateY(12px)}
   #nazmBtn.ready{opacity:1;transform:none}
   #nazmBtn.ready:not(.playing){animation:glow 5s ease-in-out infinite}
   @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,220,180,0),0 6px 24px rgba(23,48,72,.35)}
                   50%{box-shadow:0 0 0 6px rgba(255,220,180,.32),0 6px 24px rgba(23,48,72,.35)}}
-  @media (max-width:700px){ #planBtn{right:16px} .pill{width:min(10.4rem,43vw)} }
-  @media (max-width:700px) and (max-height:720px){ .pill{height:38px;font-size:.82rem} .pill .ico{width:22px;height:22px} #nazm,#planBtn{bottom:6px} }
+  @media (max-width:700px){ #nazm{left:12px} #right{right:12px;gap:6px} .pill{width:calc((100vw - 36px)/3);max-width:9.4rem;padding:0 .3rem;font-size:.78rem} .pill .ico,.pill .lg{display:none} .pill .sh{display:inline} }
+  @media (max-width:700px) and (max-height:720px){ .pill{height:36px} #nazm,#right{bottom:6px} }
 
   /* ---------- The two-minute tour ---------- */
-  .tourbtn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.7rem 1.3rem;border:2px solid #d9b25f;border-radius:999px;background:var(--terra);color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
-  .dobtns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1rem} .dobtns .tourbtn{margin:0;padding:.6rem 1.1rem;font-size:.94rem}
+  .tourbtn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.5rem .95rem;border:1px solid #d9b25f;border-radius:999px;background:var(--terra);color:#fff;font:600 .85rem Inter,sans-serif;cursor:pointer}
+  .dobtns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1rem} .dobtns .tourbtn{margin:0}
   .tourbtn:hover{background:#cc6a51} .tourbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
   body.touring #scroller,body.touring #menu,body.touring #progress,body.touring .pill{visibility:hidden}
   #tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(11,20,36,.5),rgba(11,20,36,.35) 35%,rgba(11,20,36,.86))}
@@ -404,9 +404,11 @@
   .tshow.alone .twords{text-align:center;flex-basis:52rem}
   .tend{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem} .tshow.alone .tend{justify-content:center} .tend[hidden]{display:none}
   .tbtns{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:.6rem}
-  #tour button{min-height:46px;padding:0 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(20,28,44,.7);color:#fff;font:600 .9rem Inter,sans-serif;cursor:pointer} #tour button:hover{background:var(--terra)} #tour button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #tour button{min-height:38px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(20,28,44,.7);color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer} #tour button:hover{background:var(--terra)} #tour button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   #tour .tend button{background:var(--terra)}
   @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:34px 6vw 84px} .tshow img{max-width:84vw;max-height:38vh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
+
+  @media (max-width:700px) and (max-height:640px){ #intro .text + .text{display:none} }   /* very small phones: keep the title clear */
 
   /* ---------- Quiz and certificate ---------- */
   #quiz{margin:auto;width:min(94vw,680px);max-height:92vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
@@ -414,18 +416,18 @@
   .qbody{overflow:auto;overscroll-behavior:contain;padding:1.1rem 1.3rem 1.4rem;font:1rem/1.55 Inter,sans-serif} .qbody h3{margin:.2rem 0 1rem;font:700 1.6rem/1.25 "Cormorant Garamond",serif;color:#fff} .qcount{color:#ffe2a6;font-size:.85rem}
   .qans{display:grid;gap:.6rem} .qans button{min-height:50px;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:500 1rem/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
   .qans button:hover:not(:disabled){background:rgba(255,255,255,.16)} .qans button.right{background:#24694a;border-color:#7fd6aa;opacity:1} .qans button.wrong{background:#7c3328;border-color:#eba08d} .qans button:disabled{cursor:default}
-  .qwhy{min-height:3.2rem;margin:1rem 0 0} .qnext{margin-top:.8rem;padding:.75rem 1.4rem;border:0;border-radius:999px;background:var(--terra);color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
+  .qwhy{min-height:3.2rem;margin:1rem 0 0} .qnext{margin-top:.8rem;padding:.55rem 1.1rem;border:0;border-radius:999px;background:var(--terra);color:#fff;font:600 .88rem Inter,sans-serif;cursor:pointer}
   .qbody input{box-sizing:border-box;width:100%;margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font:1.05rem Inter,sans-serif} .qbody canvas{display:block;width:100%;height:auto;margin:1rem 0 .2rem;border-radius:8px}
   #quiz button:focus-visible,#quiz input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   /* ---------- Map of Qadian ---------- */
   #qmap{margin:auto;width:min(96vw,1080px);height:min(92vh,720px);height:min(92dvh,720px);max-height:none;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
   #qmap[open]{display:flex;flex-direction:column} #qmap::backdrop{background:rgba(8,12,20,.8)}
-  .mtabs{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem} .mtabs button{min-height:40px;padding:0 .85rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:500 .86rem Inter,sans-serif;cursor:pointer} .mtabs button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
+  .mtabs{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem} .mtabs button{min-height:34px;padding:0 .75rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:500 .8rem Inter,sans-serif;cursor:pointer} .mtabs button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
   .mmain{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr} .mframe{position:relative;min-height:0;background:#dfe6ea} .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .mnone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:#173048;font:500 1rem/1.5 Inter,sans-serif} .mnone[hidden]{display:none}
   .mframe iframe[hidden]{display:none} .mcard{overflow:auto;overscroll-behavior:contain;padding:1rem 1.2rem 1.3rem;font:.97rem/1.55 Inter,sans-serif} .mcard h3{margin:.7rem 0 .3rem;font:700 1.7rem/1.2 "Cormorant Garamond",serif;color:#fff} .mcard p{margin:.5rem 0} .mcard img{display:block;width:100%;max-height:240px;object-fit:contain;background:#0f1828;border-radius:8px}
-  .mcard .mcap,.mcard .msrc{font-size:.8rem;color:#cfd6df} .mcard a{color:#ffe2a6} .mcard a.mgo{display:inline-block;margin:.5rem 0;padding:.65rem 1.2rem;border-radius:999px;background:var(--terra);color:#fff;font-weight:600;text-decoration:none}
+  .mcard .mcap,.mcard .msrc{font-size:.8rem;color:#cfd6df} .mcard a{color:#ffe2a6} .mcard a.mgo{display:inline-block;margin:.5rem 0;padding:.5rem 1rem;font-size:.85rem;border-radius:999px;background:var(--terra);color:#fff;font-weight:600;text-decoration:none}
   #qmap button:focus-visible,#qmap a:focus-visible{outline:3px solid #fff;outline-offset:2px}
   @media (max-width:760px){ .mtabs{flex-wrap:nowrap;overflow-x:auto} .mtabs button{flex:none} .mmain{grid-template-columns:1fr;grid-template-rows:36% 1fr} }
 
@@ -474,7 +476,10 @@
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
 <!-- Goes to the last page; on that page it opens the help box -->
-<a id="planBtn" class="pill" href="#visit"><span class="ico" aria-hidden="true">➜</span><span>Plan your visit</span></a>
+<div id="right">
+  <button id="tourBtn" class="pill" type="button" data-tour aria-label="Watch the two-minute tour"><span class="ico" aria-hidden="true">▶</span><span class="lg">Two-minute tour</span><span class="sh">2-min tour</span></button>
+  <a id="planBtn" class="pill" href="#visit" aria-label="Plan your visit"><span class="ico" aria-hidden="true">➜</span><span class="lg">Plan your visit</span><span class="sh">Plan visit</span></a>
+</div>
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
   <button id="nazmBtn" class="pill" type="button" aria-pressed="false">
@@ -1914,7 +1919,6 @@ events.forEach((e, i) => {
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
-      ${e.first ? `<button type="button" class="tourbtn" data-tour><span aria-hidden="true">▶</span> Watch the two-minute tour</button>` : ""}
       ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
       ${(e.src || e.verify) ? `<div class="meta">
         ${e.verify ? `<span class="verify">To verify</span>` : ""}
@@ -2368,7 +2372,7 @@ const QUIZ = [
 ];
 (function(){
   const d = document.getElementById("quiz"), body = d.querySelector(".qbody");
-  let at = 0, score = 0;
+  let at = 0, score = 0, who = "";
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function ask(){
     const [q, answers, why] = QUIZ[at];
@@ -2387,13 +2391,13 @@ const QUIZ = [
   function result(){
     const pass = score >= 7;
     body.innerHTML = `<div class="qcount">Your result</div><h3>${score} of ${QUIZ.length} right. ${pass ? "Masha'Allah!" : "Good try!"}</h3>` + (pass
-      ? `<label>Write your name for the certificate<input type="text" maxlength="40" autocomplete="off"></label><canvas width="1600" height="1130" role="img" aria-label="Your certificate"></canvas><p>Your name stays on this device. It is not sent anywhere.</p><button type="button" class="qnext" data-q="save">Save my certificate</button> `
+      ? `<label>Your name on the certificate<input type="text" maxlength="40" autocomplete="off"></label><canvas width="1600" height="1130" role="img" aria-label="Your certificate"></canvas><p>Your name stays on this device. It is not sent anywhere.</p><button type="button" class="qnext" data-q="save">Save my certificate</button> `
       : `<p>You need 7 right answers for the certificate. Read the pages again, then try once more.</p>`) + `<button type="button" class="qnext" data-q="again">Play again</button>`;
     body.scrollTop = 0;
     body.querySelector('[data-q="again"]').addEventListener("click", start);
     if (!pass) return;
     const inp = body.querySelector("input"), cv = body.querySelector("canvas");
-    inp.addEventListener("input", () => draw(cv, inp.value.trim())); draw(cv, "");
+    inp.value = who; inp.addEventListener("input", () => { who = inp.value.trim(); draw(cv, who); }); draw(cv, who);
     body.querySelector('[data-q="save"]').addEventListener("click", () => cv.toBlob(b => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "qadian-certificate.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }, "image/png"));
@@ -2413,7 +2417,15 @@ const QUIZ = [
     line("Qadian: A Journey Through Time", 1010, "500 28px Inter, sans-serif", "#6d6a66");
   }
   function start(){ at = score = 0; ask(); }
-  document.querySelectorAll("[data-quiz]").forEach(b => b.addEventListener("click", () => { start(); d.showModal(); }));
+  function hello(){
+    body.innerHTML = `<h3>What is your name?</h3><form novalidate><label>Answer ${QUIZ.length} questions about Qadian. Get 7 right and you will receive a certificate with your name on it.<input type="text" maxlength="40" autocomplete="off" aria-label="Your name"></label><p class="qwhy">Your name stays on this device. It is not sent anywhere.</p><button type="submit" class="qnext">Start the quiz</button></form>`;
+    const inp = body.querySelector("input"); inp.value = who;
+    body.querySelector("form").addEventListener("submit", ev => {
+      ev.preventDefault(); who = inp.value.trim();
+      if (who) start(); else { body.querySelector(".qwhy").textContent = "Please write your name first."; inp.focus(); }
+    });
+  }
+  document.querySelectorAll("[data-quiz]").forEach(b => b.addEventListener("click", () => { hello(); d.showModal(); body.querySelector("input").focus(); }));
   d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
 })();
 
@@ -2432,10 +2444,13 @@ const PLACES = [
     text:"“The Heavenly Graveyard”. The Promised Messiah (as) is buried here. In the garden beside it, Khilafat began on 27 May 1908.", todo:"Pray at the grave of the Promised Messiah (as).", src:"See the sources on the 1908 page." },
   { name:"Jalsa Gah", at:"31.8109355,75.3773723", pid:"ChIJNecakXe_GzkRE34NXP9Lgxg", q:"Bustan e Ahmad (Jalsa Gah) Qadian", img:"images/qadian-2005-jalsa-gah-sermon.jpg", cap:"In the Jalsa Gah, December 2005",
     text:"The ground where people gather for Jalsa Salana Qadian. Google Maps marks it as Bustan-e-Ahmad.", todo:"Come in the days of the Jalsa and sit with thousands of other guests.", src:"Position and name: Google Maps. See also the 2005 page." },
-  { name:"House of the first Khalifa", img:"images/khalifatul-masih-1-house.jpg", cap:"Home of Hazrat Maulvi Nooruddin (ra) in Qadian",
-    text:"Hazrat Maulvi Nooruddin (ra) lived here. On 27 May 1908 leading members came to his house and asked him to lead the Community. That day he became Khalifatul Masih I.", todo:"Stand outside and think of that day.", src:"Picture: <i>Al-Nahl</i> 2008, p. 26. See the sources on the 1908 page." },
+  { name:"House of the first Khalifa", at:"31.818416,75.377705", pid:"ChIJ8WXRUgC_GzkRyn7rscqxwmg", q:"Al Mujeeb Exhibit Qadian", note:"Google Maps marks this place as Al Mujeeb Exhibit.", img:"images/khalifatul-masih-1-house.jpg", cap:"Home of Hazrat Maulvi Nooruddin (ra) in Qadian, an old photo",
+    text:"Hazrat Maulvi Nooruddin (ra) lived here. On 27 May 1908 leading members came to his house and asked him to lead the Community. That day he became Khalifatul Masih I.", todo:"See the Al-Mujeeb Exhibition. Its name means “The Answerer of Prayers”, and it is about God, who hears and answers us.", src:'See the sources on the 1908 page. Exhibition: <a href="https://lightofislam.in/light-logic-and-living-faith-the-al-mujeeb-exhibition-at-jalsa-salana-qadian-2025/" target="_blank" rel="noopener">Light of Islam</a>. Picture: <i>Al-Nahl</i> 2008, p. 26.' },
   { name:"Library", find:"Nooruddin Library Qadian", q:"Nooruddin Library Qadian", text:"The Nooruddin Library is the Community’s library in Qadian.", todo:"Check the opening hours before you go.", src:"Google Maps." },
-  { name:"Press", text:"A press was built in Qadian on the remains of the old town wall, like the guest house and the clinic of Hazrat Maulvi Nooruddin (ra).", src:"<i>Al-Nahl</i>, Vol. 19 No. 1 (2008), p. 12." },
+  { name:"Press", at:"31.8113371,75.3809578", pid:"ChIJXd5psQS_GzkRfthsYSGSsyU", q:"Fazle Umar Printing Press Qadian", text:"The Fazle Umar Printing Press in Qadian.", src:"Google Maps." },
+  { name:"Noor Hospital", at:"31.8218315,75.3774702", pid:"ChIJa4O7Hqi_GzkRSNTmlO-y0tU", q:"Noor Hospital Qadian", text:"The first hospital built by the Community. It opened in September 1917 and is named in memory of Hazrat Khalifatul Masih I (ra). It later moved to this place. It treats people of every faith from Qadian and the towns around it.", src:'Al Hakam, <a href="https://www.alhakam.org/the-jamaats-first-hospital" target="_blank" rel="noopener">“The Jamaat’s First Hospital”</a>.' },
+  { name:"Makhzan-e-Tasaweer", at:"31.8172817,75.385644", pid:"ChIJ99I8hgG_GzkR1DjjLDm8p38", q:"Makhzan-e-Tasaweer Qadian", text:"The Community’s picture library has a permanent photo exhibition in Qadian.", todo:"See the history you have read here in photographs.", src:'<a href="https://makhzan.org/en/about/" target="_blank" rel="noopener">Makhzan-e-Tasaweer</a>; position from Google Maps.' },
+  { name:"Al-Noor Exhibition", at:"31.8294656,75.3791394", pid:"ChIJ11Wo4q6_GzkRfBYdGtsKc8M", q:"Al-Noor Exhibation Qadian", text:"An exhibition in Kothi Darus Salam, in the north of Qadian.", todo:"Check the opening hours before you go.", src:"Google Maps." },
   { name:"Sarai Tahir", at:"31.8144704,75.385804", pid:"ChIJW-CFOgC_GzkRY1k1S6LrGps", q:"Sarai Tahir Jamia Ahmadiyya Qadian", text:"A guest house. Google Maps marks it at Jamia Ahmadiyya Qadian.", todo:"Ask your local Jamaat about places to stay before you travel.", src:"Google Maps." },
   { name:"Guest houses", at:"31.8153642,75.3853351", pid:"ChIJO74ZfAC_GzkRFpezK11CQu4", q:"Guest House 1 Qadian", note:"The pin shows Guest House 1.", text:"Google Maps marks Guest Houses 1, 2 and 3 close together. Sarai Waseem and other guest houses are in the town too.", todo:"Ask your local Jamaat where you will stay before you travel.", src:"Google Maps." }
 ];
