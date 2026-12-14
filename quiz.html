@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Qadian quiz · Qadian: A Journey Through Time</title>
+<meta name="description" content="Ten questions on the history of Qadian. Get 7 right and win a certificate with your name.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Qadian quiz">
+<meta property="og:description" content="Ten questions on the history of Qadian. Get 7 right and win a certificate with your name.">
+<meta property="og:url" content="https://kashifqdn.github.io/qadian-history/quiz.html">
+<meta property="og:image" content="https://kashifqdn.github.io/qadian-history/images/share-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css?v=48">
+<style>
+main .in{width:min(820px,100%)} .ph{padding-bottom:16px} .qbox{padding:1.5rem 1.7rem 1.8rem;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:rgba(255,255,255,.05)}
+.qbody{font:1rem/1.55 Inter,sans-serif} .qbody h3{margin:.2rem 0 1rem;font:700 1.6rem/1.25 "Cormorant Garamond",serif;color:#fff} .qcount{color:#ffe2a6;font-size:.85rem}
+  .qans{display:grid;gap:.6rem} .qans button{min-height:50px;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:500 1rem/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+  .qans button:hover:not(:disabled){background:rgba(255,255,255,.16)} .qans button.right{background:#24694a;border-color:#7fd6aa;opacity:1} .qans button.wrong{background:#7c3328;border-color:#eba08d} .qans button:disabled{cursor:default}
+  .qwhy{min-height:3.2rem;margin:1rem 0 0} .qnext{margin-top:.8rem;padding:.55rem 1.1rem;border:0;border-radius:999px;background:var(--terra);color:#fff;font:600 .88rem Inter,sans-serif;cursor:pointer}
+  .qbody input{box-sizing:border-box;width:100%;margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font:1.05rem Inter,sans-serif} .qbody canvas{display:block;width:100%;height:auto;margin:1rem 0 .2rem;border-radius:8px}
+  .qbody button:focus-visible,.qbody input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.qbody .btn{margin-top:.8rem} .qbody a{color:var(--sand)}
+@media (max-width:700px){ .qbox{padding:1.1rem 1.1rem 1.3rem} }
+</style>
+</head>
+<body>
+<script src="nav.js?v=48"></script>
+<main><div class="in"><header class="ph"><h1>The Qadian quiz</h1></header><div class="qbox"><div class="qbody" aria-live="polite"></div></div><div class="foot"></div></div></main>
+
+<script>
+// ----- Quiz for Atfal and Nasirat. The first answer is always the right one; they are mixed before showing. -----
+// Every answer is on the page named at the end of the line, with its sources.
+const QUIZ = [
+  ["Where did the founder of Qadian come from?", ["Samarkand", "Damascus", "Delhi"], "Mirza Hadi Beg was a chief from Samarkand.", "y1530"],
+  ["Where was the Promised Messiah (as) born?", ["Qadian", "Lahore", "Ludhiana"], "He was born in Qadian on Friday, 13 February 1835.", "y1835"],
+  ["What was the name of his first book?", ["Barahin-e-Ahmadiyya", "The Heavenly Decree", "Malfuzat"], "Parts 1 and 2 of Barahin-e-Ahmadiyya came out in 1880.", "y1880"],
+  ["In which city did the first Bai'at take place?", ["Ludhiana", "Amritsar", "Qadian"], "It was in Ludhiana, on 23 March 1889.", "y1889"],
+  ["How many people came to the first Jalsa Salana in 1891?", ["75", "313", "1,000"], "Seventy-five companions met in Masjid Aqsa.", "y1891"],
+  ["What does the name Baitud Dua mean?", ["The House of Prayer", "The White Minaret", "The House of Books"], "The Promised Messiah (as) used this small room only for prayer.", "y1903"],
+  ["How many steps does Minaratul Masih have?", ["92", "40", "313"], "It has 92 steps and is about 105 feet high.", "y1916"],
+  ["Who were the 313 Darveshan?", ["Ahmadis who stayed to look after the holy places", "The builders of the minaret", "Guests at the first Jalsa"], "They stayed in Qadian in 1947, when almost everyone had to leave.", "y1947"],
+  ["Who came to Qadian in 1991, after 44 years without a visit by a Khalifa?", ["Hazrat Khalifatul Masih IV (rh)", "Hazrat Khalifatul Masih II (ra)", "Hazrat Khalifatul Masih V (aba)"], "He came for the 100th Jalsa Salana.", "y1991"],
+  ["What happened in Masjid Aqsa, Qadian, on 16 December 2005?", ["MTA went live from Qadian for the first time", "The first Bai'at", "The minaret was finished"], "Hazrat Khalifatul Masih V (aba) gave the Friday Sermon there.", "y2005"]
+];
+(function(){
+  const body = document.querySelector(".qbody");
+  let at = 0, score = 0, who = "";
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function ask(){
+    const [q, answers, why] = QUIZ[at];
+    body.innerHTML = `<div class="qcount">Question ${at + 1} of ${QUIZ.length}</div><h3>${q}</h3><div class="qans">${mix([...answers]).map(a => `<button type="button">${a}</button>`).join("")}</div><p class="qwhy"></p>`;
+    
+    body.querySelectorAll(".qans button").forEach(b => b.addEventListener("click", () => {
+      const ok = b.textContent === answers[0]; if (ok) score++;
+      body.querySelectorAll(".qans button").forEach(x => { x.disabled = true; if (x.textContent === answers[0]) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      body.querySelector(".qwhy").innerHTML = `<b>${ok ? "Well done!" : "Not quite."}</b> ${why}`;
+      const n = document.createElement("button"); n.type = "button"; n.className = "qnext"; n.textContent = at < QUIZ.length - 1 ? "Next question" : "See my result";
+      n.addEventListener("click", () => { at++; at < QUIZ.length ? ask() : result(); });
+      body.appendChild(n); n.focus(); n.scrollIntoView({ block: "nearest" });
+    }));
+  }
+  function result(){
+    const pass = score >= 7;
+    body.innerHTML = `<div class="qcount">Your result</div><h3>${score} of ${QUIZ.length} right. ${pass ? "Masha'Allah!" : "Good try!"}</h3>` + (pass
+      ? `<label>Your name on the certificate<input type="text" maxlength="40" autocomplete="off"></label><canvas width="1600" height="1130" role="img" aria-label="Your certificate"></canvas><p>Your name stays on this device. It is not sent anywhere.</p><button type="button" class="qnext" data-q="save">Save my certificate</button> `
+      : `<p>You need 7 right answers for the certificate. <a href="index.html">Read the story</a> again, then try once more.</p>`) + `<button type="button" class="qnext" data-q="again">Play again</button>`;
+    if (pass) body.insertAdjacentHTML("beforeend", ` <a class="btn line" href="visit.html">Plan your visit</a>`);
+    
+    body.querySelector('[data-q="again"]').addEventListener("click", start);
+    if (!pass) return;
+    const inp = body.querySelector("input"), cv = body.querySelector("canvas");
+    inp.value = who; inp.addEventListener("input", () => { who = inp.value.trim(); draw(cv, who); }); draw(cv, who);
+    body.querySelector('[data-q="save"]').addEventListener("click", () => cv.toBlob(b => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "qadian-certificate.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }, "image/png"));
+  }
+  function draw(cv, name){
+    const g = cv.getContext("2d"), W = cv.width, H = cv.height, serif = '"Cormorant Garamond", Georgia, serif';
+    g.fillStyle = "#fbf5ea"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#b9573f"; g.lineWidth = 18; g.strokeRect(36, 36, W - 72, H - 72); g.strokeStyle = "#d9b25f"; g.lineWidth = 5; g.strokeRect(62, 62, W - 124, H - 124);
+    const line = (text, y, font, color, max) => { g.font = font; g.fillStyle = color; g.textAlign = "center"; g.fillText(text, W / 2, y, max || W - 260); };
+    line("Qadian Explorer", 280, `700 150px ${serif}`, "#b9573f");
+    line("This certificate is for", 400, "500 38px Inter, sans-serif", "#173048");
+    line(name || "Your name", 550, `700 112px ${serif}`, name ? "#173048" : "#b8b0a2");
+    g.fillStyle = "#d9b25f"; g.fillRect(W / 2 - 420, 590, 840, 4);
+    line(`who answered ${score} of ${QUIZ.length} questions on the history of Qadian`, 680, "500 38px Inter, sans-serif", "#173048");
+    line("Next step: see it with your own eyes", 820, `600 72px ${serif}`, "#b9573f");
+    line(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 930, "500 32px Inter, sans-serif", "#173048");
+    line("Qadian: A Journey Through Time", 1010, "500 28px Inter, sans-serif", "#6d6a66");
+  }
+  function start(){ at = score = 0; ask(); }
+  function hello(){
+    body.innerHTML = `<h3>What is your name?</h3><form novalidate><label>Answer ${QUIZ.length} questions about Qadian. Get 7 right and you will receive a certificate with your name on it.<input type="text" maxlength="40" autocomplete="off" aria-label="Your name"></label><p class="qwhy">Your name stays on this device. It is not sent anywhere.</p><button type="submit" class="qnext">Start the quiz</button></form>`;
+    const inp = body.querySelector("input"); inp.value = who;
+    body.querySelector("form").addEventListener("submit", ev => {
+      ev.preventDefault(); who = inp.value.trim();
+      if (who) start(); else { body.querySelector(".qwhy").textContent = "Please write your name first."; inp.focus(); }
+    });
+  }
+  hello();
+})();
+
+</script>
+</body>
+</html>

@@ -154,3 +154,13 @@ Fill in the source column from the books and references you use. Do not mark any
 | favicon.svg, favicon-32.png, apple-touch-icon.png: white minaret line art on terracotta | Browser tab and phone icon | Line art supplied by Kashif ("Clean Minaret Clock Tower Line Art.png", 14 Dec 2026), recoloured; lines thickened | **Kashif to confirm who drew the line art** |
 
 Note: the folder images/m/ holds smaller copies of the pictures above for phones (same names, .webp). Sources, credits and permissions are the same as for the originals. If a picture is changed or removed, do the same with its copy.
+
+## Separate pages (v=48, December 2026)
+
+Every page lists its own sources at the bottom. No new pictures were added; all pictures are the ones listed above.
+
+- `day.html`: Al Hakam, The Review of Religions, Light of Islam and *Al-Nahl* (used because alislam.org has no page on this). For the Murrabi to check.
+- `then-now.html`: the same pictures as on the story pages, trimmed at the edges.
+- `duas.html`: Holy Quran (alislam.org), *Prayers* (Treasure House of Prayers), *Tadhkirah*, the Online Salat Guide, Al Hakam (graveyard greeting). Recordings play from alislam.org and are not copied. No recording was found for the dua on entering a town or for the graveyard greeting. The English letters (transliteration) are our own: for the Murrabi to check.
+- `visit.html`: Jalsa dates 25 to 27 December 2026 come from ahmadiyya.ca only. To be confirmed. The dates are three lines at the bottom of the file.
+- Sayings on the year pages: each has its source under it. The 1991 revelation (*Tadhkirah*, p. 398) was received in 1897 before a court case, so the link with 1991 is ours: for the Murrabi to check.
