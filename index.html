@@ -5,9 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Qadian: A Journey Through Time</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The story of the blessed town of Qadian, from 1530 to today. See it, then plan your visit.">
+<!-- Preview shown when the link is shared, for example on WhatsApp. If the site moves, change these two addresses. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qadian: A Journey Through Time">
+<meta property="og:description" content="The story of the blessed town of Qadian, from 1530 to today. See it, then plan your visit.">
+<meta property="og:url" content="https://kashifqdn.github.io/qadian-history/">
+<meta property="og:image" content="https://kashifqdn.github.io/qadian-history/images/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="View over Qadian with the words: Qadian, A Journey Through Time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -181,7 +192,6 @@
   .gallery .tabs{margin-top:.4rem;gap:.3rem} .gallery .tabs button{font-size:.7rem;padding:.35rem .65rem}
   @media (max-width:1200px){ .gallery .tabs{flex-wrap:wrap} .gallery .tabs button{font-size:.64rem;padding:.3rem .5rem} }
   @media (max-width:700px){ .gallery .tabs{flex-wrap:nowrap;margin-top:.2rem;gap:.2rem} .gallery .tabs button{font-size:.58rem;padding:.35rem .3rem} }
-  body.bookview.galleryview #minaret{opacity:0}
   .gallery .note{grid-column:1/-1;text-align:center;color:#fff;font:600 1.25rem/1.3 "Cormorant Garamond",serif;text-shadow:0 2px 8px rgba(30,8,2,.8)}
   #zoom{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh;color:#fff;text-align:center}
   #zoom::backdrop{background:rgba(24,10,7,.88)}
@@ -329,9 +339,6 @@
     .bg.photobg .ytbg iframe{width:96vh;height:54vh;min-width:100vw;min-height:0}
     .bg.photobg:has(.ytbg.playing)::after{background:linear-gradient(180deg,rgba(23,32,48,.12) 44vh,#222c3d 54vh)}
   }
-  body.mapview #minaret{opacity:.28;transition:opacity .8s}
-  body.bookview #minaret{opacity:.08}
-  #minaret{transition:opacity .8s}
   /* drawn map backgrounds */
   .bg.mapbg{background:#0b1a2e}
   .bg svg.map{position:absolute;inset:0;width:100%;height:100%}
@@ -381,6 +388,47 @@
   @media (max-width:700px){ #planBtn{right:16px} .pill{width:min(10.4rem,43vw)} }
   @media (max-width:700px) and (max-height:720px){ .pill{height:38px;font-size:.82rem} .pill .ico{width:22px;height:22px} #nazm,#planBtn{bottom:6px} }
 
+  /* ---------- The two-minute tour ---------- */
+  .tourbtn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.7rem 1.3rem;border:2px solid #d9b25f;border-radius:999px;background:var(--terra);color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
+  .dobtns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1rem} .dobtns .tourbtn{margin:0;padding:.6rem 1.1rem;font-size:.94rem}
+  .tourbtn:hover{background:#cc6a51} .tourbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  body.touring #scroller,body.touring #menu,body.touring #progress,body.touring .pill{visibility:hidden}
+  #tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(11,20,36,.5),rgba(11,20,36,.35) 35%,rgba(11,20,36,.86))}
+  #tour::backdrop{background:none}
+  .tbars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px} .tbars i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden} .tbars i::before{content:"";display:block;height:100%;width:var(--w,0%);background:#ffe2a6}
+  .tshow{position:absolute;inset:34px 6vw 92px;display:flex;align-items:center;justify-content:center;gap:5vw}
+  .tshow.in{animation:tourIn 1s ease both} @keyframes tourIn{from{opacity:0;transform:translateY(18px)}}
+  .tshow img{flex:0 1 auto;min-width:0;max-width:44vw;max-height:66vh;padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
+  .tshow img[hidden]{display:none}
+  .twords{flex:0 1 38rem;text-shadow:0 2px 16px rgba(0,0,0,.7)} .twords b{display:block;font:700 clamp(4rem,9vw,8rem)/1 "Cormorant Garamond",serif;color:#ffe2a6} .twords p{margin:.8rem 0 0;font:600 clamp(1.5rem,2.7vw,2.5rem)/1.3 "Cormorant Garamond",serif;text-wrap:balance}
+  .tshow.alone .twords{text-align:center;flex-basis:52rem}
+  .tend{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem} .tshow.alone .tend{justify-content:center} .tend[hidden]{display:none}
+  .tbtns{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:.6rem}
+  #tour button{min-height:46px;padding:0 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(20,28,44,.7);color:#fff;font:600 .9rem Inter,sans-serif;cursor:pointer} #tour button:hover{background:var(--terra)} #tour button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #tour .tend button{background:var(--terra)}
+  @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:34px 6vw 84px} .tshow img{max-width:84vw;max-height:38vh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
+
+  /* ---------- Quiz and certificate ---------- */
+  #quiz{margin:auto;width:min(94vw,680px);max-height:92vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #quiz[open]{display:flex;flex-direction:column} #quiz::backdrop{background:rgba(8,12,20,.8)}
+  .qbody{overflow:auto;overscroll-behavior:contain;padding:1.1rem 1.3rem 1.4rem;font:1rem/1.55 Inter,sans-serif} .qbody h3{margin:.2rem 0 1rem;font:700 1.6rem/1.25 "Cormorant Garamond",serif;color:#fff} .qcount{color:#ffe2a6;font-size:.85rem}
+  .qans{display:grid;gap:.6rem} .qans button{min-height:50px;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:500 1rem/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+  .qans button:hover:not(:disabled){background:rgba(255,255,255,.16)} .qans button.right{background:#24694a;border-color:#7fd6aa;opacity:1} .qans button.wrong{background:#7c3328;border-color:#eba08d} .qans button:disabled{cursor:default}
+  .qwhy{min-height:3.2rem;margin:1rem 0 0} .qnext{margin-top:.8rem;padding:.75rem 1.4rem;border:0;border-radius:999px;background:var(--terra);color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
+  .qbody input{box-sizing:border-box;width:100%;margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font:1.05rem Inter,sans-serif} .qbody canvas{display:block;width:100%;height:auto;margin:1rem 0 .2rem;border-radius:8px}
+  #quiz button:focus-visible,#quiz input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+  /* ---------- Map of Qadian ---------- */
+  #qmap{margin:auto;width:min(96vw,1080px);height:min(92vh,720px);height:min(92dvh,720px);max-height:none;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #qmap[open]{display:flex;flex-direction:column} #qmap::backdrop{background:rgba(8,12,20,.8)}
+  .mtabs{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem} .mtabs button{min-height:40px;padding:0 .85rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:500 .86rem Inter,sans-serif;cursor:pointer} .mtabs button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
+  .mmain{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr} .mframe{position:relative;min-height:0;background:#dfe6ea} .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .mnone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:#173048;font:500 1rem/1.5 Inter,sans-serif} .mnone[hidden]{display:none}
+  .mframe iframe[hidden]{display:none} .mcard{overflow:auto;overscroll-behavior:contain;padding:1rem 1.2rem 1.3rem;font:.97rem/1.55 Inter,sans-serif} .mcard h3{margin:.7rem 0 .3rem;font:700 1.7rem/1.2 "Cormorant Garamond",serif;color:#fff} .mcard p{margin:.5rem 0} .mcard img{display:block;width:100%;max-height:240px;object-fit:contain;background:#0f1828;border-radius:8px}
+  .mcard .mcap,.mcard .msrc{font-size:.8rem;color:#cfd6df} .mcard a{color:#ffe2a6} .mcard a.mgo{display:inline-block;margin:.5rem 0;padding:.65rem 1.2rem;border-radius:999px;background:var(--terra);color:#fff;font-weight:600;text-decoration:none}
+  #qmap button:focus-visible,#qmap a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @media (max-width:760px){ .mtabs{flex-wrap:nowrap;overflow-x:auto} .mtabs button{flex:none} .mmain{grid-template-columns:1fr;grid-template-rows:36% 1fr} }
+
   /* ---------- Progress bar & year menu ---------- */
   #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:6;transition:width .2s;
     background:linear-gradient(90deg,var(--sky-light),var(--terra))}
@@ -391,12 +439,8 @@
   #menu a.active{font-size:clamp(.84rem,2.05vh,1.02rem);font-weight:700;color:#fff;background:var(--terra);padding:.24rem .34rem;box-shadow:0 0 0 2px rgba(255,226,166,.85),0 4px 14px rgba(0,0,0,.4)}
   @media (max-width:1200px){ #menu{left:3px;padding:.4rem .2rem} #menu a{font-size:.7rem;padding:.14rem .2rem} #menu a.active{font-size:.8rem;padding:.22rem .2rem} }
 
-  /* ---------- Minaratul Masih (builds as you scroll) ---------- */
-  #minaret{position:fixed;right:2.5vw;bottom:0;height:78vh;width:auto;z-index:1;pointer-events:none;
-    filter:drop-shadow(0 6px 18px rgba(23,48,72,.35))}
   @media (max-width:700px){
     #menu{display:none}
-    #minaret{height:46vh;right:-2vw;opacity:.55}
     section{padding:7vh 5vw 8vh}
     .bigyear{top:9vh}
   }
@@ -406,23 +450,6 @@
 <div id="progress"></div>
 <div id="bgs"></div>
 <nav id="menu" aria-label="Years"></nav>
-
-<!-- Minaratul Masih: faint outline always visible, solid white fills from the base as you scroll -->
-<svg id="minaret" viewBox="0 0 140 480" aria-hidden="true">
-  <defs>
-    <symbol id="mshape" viewBox="0 0 140 480">
-      <rect x="69.3" y="6" width="1.4" height="30"/><ellipse cx="70" cy="24" rx="1.6" ry="2.6"/><ellipse cx="70" cy="31" rx="2.2" ry="2.2"/><ellipse cx="70" cy="37" rx="2.8" ry="1.8"/><path d="M64 46 Q70 38 76 46 Z"/><path d="M42 86 C40 66 50 47 70 45 C90 47 100 66 98 86 Z"/><path d="M29 86 L111 86 L108 94 L32 94 Z"/><rect x="40" y="94" width="60" height="27"/><rect x="34" y="121" width="72" height="7"/><rect x="40" y="128" width="60" height="30"/><rect x="30" y="158" width="80" height="11"/><rect x="27" y="169" width="86" height="4"/><path d="M30 173 L110 173 L100 186 L40 186 Z"/><rect x="40" y="186" width="60" height="76"/><rect x="30" y="262" width="80" height="11"/><rect x="27" y="273" width="86" height="4"/><path d="M30 277 L110 277 L100 290 L40 290 Z"/><rect x="40" y="290" width="60" height="78"/><rect x="30" y="368" width="80" height="11"/><rect x="27" y="379" width="86" height="4"/><path d="M30 383 L110 383 L100 396 L40 396 Z"/><rect x="40" y="396" width="60" height="50"/><rect x="40" y="446" width="60" height="34"/>
-    </symbol>
-    <clipPath id="buildclip"><rect id="buildrect" x="0" y="480" width="140" height="480"/></clipPath>
-  </defs>
-  <use href="#mshape" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>
-  <g clip-path="url(#buildclip)">
-    <use href="#mshape" fill="#ffffff"/>
-    <g fill="none" stroke="#b9573f" stroke-width="1">
-      <path d="M70 46 V85 M57 50 Q52 66 54 85 M83 50 Q88 66 86 85" stroke-width=".55"/><path d="M30 88.5 H110" stroke-width=".5"/><circle cx="70" cy="107.5" r="8"/><path d="M70 107.5 V102 M70 107.5 L74 110"/><path d="M53 94 V121 M87 94 V121" stroke-width=".7"/><path d="M45 158 V141 Q45 135 50 131 Q55 135 55 141 V158 M65 158 V141 Q65 135 70 131 Q75 135 75 141 V158 M85 158 V141 Q85 135 90 131 Q95 135 95 141 V158" fill="#b9573f"/><path d="M30 158 V169 M40 158 V169 M50 158 V169 M60 158 V169 M70 158 V169 M80 158 V169 M90 158 V169 M100 158 V169 M110 158 V169 M30 158 H110" stroke-width=".7"/><path d="M30 159 L40 168 M40 159 L30 168 M40 159 L50 168 M50 159 L40 168 M50 159 L60 168 M60 159 L50 168 M60 159 L70 168 M70 159 L60 168 M70 159 L80 168 M80 159 L70 168 M80 159 L90 168 M90 159 L80 168 M90 159 L100 168 M100 159 L90 168 M100 159 L110 168 M110 159 L100 168" stroke-width=".4"/><path d="M34 173 Q35 182 38 185 M42 173 Q43 182 46 185 M50 173 Q51 182 54 185 M58 173 Q59 182 62 185 M66 173 Q67 182 70 185 M74 173 Q75 182 70 185 M82 173 Q83 182 78 185 M90 173 Q91 182 86 185 M98 173 Q99 182 94 185 M106 173 Q107 182 102 185" stroke-width=".6"/><path d="M27 173 H113" stroke-width=".7"/><rect x="40" y="186" width="13" height="76" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="186" width="13" height="76" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 186 V262 M87 186 V262" stroke-width=".7"/><path d="M40 191 H100 M40 195 H100" stroke-width=".6"/><path d="M70 208 L67 215 L70 222 L73 215 Z" fill="#b9573f"/><rect x="61" y="230" width="18" height="8"/><path d="M62 262 V246 Q70 235 78 246 V262" fill="#b9573f"/><path d="M30 262 V273 M40 262 V273 M50 262 V273 M60 262 V273 M70 262 V273 M80 262 V273 M90 262 V273 M100 262 V273 M110 262 V273 M30 262 H110" stroke-width=".7"/><path d="M30 263 L40 272 M40 263 L30 272 M40 263 L50 272 M50 263 L40 272 M50 263 L60 272 M60 263 L50 272 M60 263 L70 272 M70 263 L60 272 M70 263 L80 272 M80 263 L70 272 M80 263 L90 272 M90 263 L80 272 M90 263 L100 272 M100 263 L90 272 M100 263 L110 272 M110 263 L100 272" stroke-width=".4"/><path d="M34 277 Q35 286 38 289 M42 277 Q43 286 46 289 M50 277 Q51 286 54 289 M58 277 Q59 286 62 289 M66 277 Q67 286 70 289 M74 277 Q75 286 70 289 M82 277 Q83 286 78 289 M90 277 Q91 286 86 289 M98 277 Q99 286 94 289 M106 277 Q107 286 102 289" stroke-width=".6"/><path d="M27 277 H113" stroke-width=".7"/><rect x="40" y="290" width="13" height="78" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="290" width="13" height="78" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 290 V368 M87 290 V368" stroke-width=".7"/><path d="M40 295 H100 M40 299 H100" stroke-width=".6"/><path d="M70 312 L67 319 L70 326 L73 319 Z" fill="#b9573f"/><rect x="61" y="334" width="18" height="8"/><path d="M62 368 V352 Q70 341 78 352 V368" fill="#b9573f"/><path d="M30 368 V379 M40 368 V379 M50 368 V379 M60 368 V379 M70 368 V379 M80 368 V379 M90 368 V379 M100 368 V379 M110 368 V379 M30 368 H110" stroke-width=".7"/><path d="M30 369 L40 378 M40 369 L30 378 M40 369 L50 378 M50 369 L40 378 M50 369 L60 378 M60 369 L50 378 M60 369 L70 378 M70 369 L60 378 M70 369 L80 378 M80 369 L70 378 M80 369 L90 378 M90 369 L80 378 M90 369 L100 378 M100 369 L90 378 M100 369 L110 378 M110 369 L100 378" stroke-width=".4"/><path d="M34 383 Q35 392 38 395 M42 383 Q43 392 46 395 M50 383 Q51 392 54 395 M58 383 Q59 392 62 395 M66 383 Q67 392 70 395 M74 383 Q75 392 70 395 M82 383 Q83 392 78 395 M90 383 Q91 392 86 395 M98 383 Q99 392 94 395 M106 383 Q107 392 102 395" stroke-width=".6"/><path d="M27 383 H113" stroke-width=".7"/><rect x="40" y="396" width="13" height="50" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="396" width="13" height="50" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 396 V446 M87 396 V446" stroke-width=".7"/><path d="M40 401 H100 M40 405 H100" stroke-width=".6"/><path d="M70 418 L67 425 L70 432 L73 425 Z" fill="#b9573f"/><rect x="61" y="440" width="18" height="8"/><rect x="60" y="412" width="20" height="9"/><rect x="40" y="446" width="13" height="34" fill="rgba(23,48,72,.07)" stroke="none"/><rect x="87" y="446" width="13" height="34" fill="rgba(23,48,72,.10)" stroke="none"/><path d="M53 446 V480 M87 446 V480 M40 450 H100" stroke-width=".7"/><path d="M62 480 V464 Q70 455 78 464 V480"/>
-    </g>
-  </g>
-</svg>
 
 <main id="scroller"></main>
 
@@ -438,6 +465,12 @@
   <div class="hchk"><b>Before you go</b>
     <ul><li>Check your passport, and apply for your visa early.</li><li>The railway runs from Amritsar through Batala to Qadian.</li><li>Pack warm clothes. December in Qadian is very cold.</li><li>Write down your prayers, and take them with you.</li></ul></div>
 </div></dialog>
+<dialog id="tour" aria-label="Two-minute tour of Qadian"><div class="tbars" aria-hidden="true"></div>
+  <div class="tshow"><img src="data:," alt=""><div class="twords" aria-live="polite"><b></b><p></p><div class="tend" hidden><button type="button" data-t="visit">Plan your visit</button><button type="button" data-t="read">Read the full story</button></div></div></div>
+  <div class="tbtns"><button type="button" data-t="back">Back</button><button type="button" data-t="pause">Pause</button><button type="button" data-t="next">Next</button><button type="button" data-t="close">Close</button></div></dialog>
+<dialog id="quiz" aria-labelledby="quizTitle"><div class="nhead"><h2 id="quizTitle">The Qadian quiz</h2><button type="button" class="nclose">Close</button></div><div class="qbody" aria-live="polite"></div></dialog>
+<dialog id="qmap" aria-labelledby="qmapTitle"><div class="nhead"><h2 id="qmapTitle">Explore Qadian</h2><button type="button" class="nclose">Close</button></div><div class="mtabs"></div>
+  <div class="mmain"><div class="mframe"><iframe title="Google map of Qadian" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mnone" hidden></div></div><div class="mcard" aria-live="polite"></div></div></dialog>
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
 <!-- Goes to the last page; on that page it opens the help box -->
@@ -1252,6 +1285,8 @@ const events = [
 
   {
     "id": "today",
+    "qmap": true,
+    "quiz": true,
     "year": "Today",
     "kicker": "Your turn",
     "title": "Come to Qadian",
@@ -1364,6 +1399,7 @@ const events = [
 
   {
     "id": "visit",
+    "qmap": true,
     "nomenu": true,
     "year": "Visit",
     "kicker": "Plan your visit",
@@ -1870,6 +1906,7 @@ events.forEach((e, i) => {
       ${e.help ? `<button type="button" class="helpbtn" data-help><b>Need help to plan your visit to Qadian?</b><span>Tap here</span></button>` : ""}
       <p class="text">${e.text}</p>
       ${e.text2 ? `<p class="text" style="margin-top:.6rem">${e.text2}</p>` : ""}
+      ${e.qmap || e.quiz ? `<div class="dobtns">${e.qmap ? `<button type="button" class="tourbtn" data-qmap>Explore the map</button>` : ""}${e.quiz ? `<button type="button" class="tourbtn" data-quiz>Take the quiz</button>` : ""}</div>` : ""}
       ${e.bullets ? `<ul class="points">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
       ${e.names ? `<button type="button" class="namesbtn" data-names>Read all names</button>` : ""}
@@ -1877,6 +1914,7 @@ events.forEach((e, i) => {
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
+      ${e.first ? `<button type="button" class="tourbtn" data-tour><span aria-hidden="true">▶</span> Watch the two-minute tour</button>` : ""}
       ${e.cta ? `<a class="cta" href="#intro">Start again</a>` : ""}
       ${(e.src || e.verify) ? `<div class="meta">
         ${e.verify ? `<span class="verify">To verify</span>` : ""}
@@ -1962,15 +2000,12 @@ addEventListener("keydown", e => {
   if (!e.repeat && !moving()) turn(dir);
 });
 
-// progress bar + minaret builds from the base
+// progress bar
 const bar = document.getElementById("progress");
-const buildrect = document.getElementById("buildrect");
 function onScroll(){
   const max = scroller.scrollHeight - scroller.clientHeight;
   const p = max > 0 ? scroller.scrollTop / max : 0;
   bar.style.width = (p * 100) + "%";
-  const shown = 0.08 + p * 0.92;           // base is always there
-  buildrect.setAttribute("y", 480 - shown * 480);
 }
 scroller.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
@@ -2244,6 +2279,186 @@ nazmBtn.addEventListener("click", () => {
   if (nazmAudio.paused) { nazmAudio.play().then(() => setNazmUI(true)).catch(() => setNazmUI(false)); }
   else { nazmAudio.pause(); setNazmUI(false); }
 });
+
+// ----- The two-minute tour: one strong line for each page, with the nazm -----
+// Every line is taken from the page with the same id, where its sources are listed.
+const TOUR = [
+  ["intro",  "Qadian", "Nearly 500 years of history, in one small town."],
+  ["y1530",  "1530",   "A chief from Samarkand founds a village in the Punjab."],
+  ["y1835",  "1835",   "Here the Promised Messiah (as) is born.", "images/promised-messiah.jpg"],
+  ["y1880",  "1880",   "From this small town his first book is heard across India.", "images/barahin-part-1-title.jpg"],
+  ["y1889",  "1889",   "People place their hand in his. The Community begins.", "images/darul-baiat-today.jpg"],
+  ["y1891",  "1891",   "Seventy-five people sit in a mosque. It is the first Jalsa Salana.", "images/masjid-aqsa-old.jpg"],
+  ["y1903",  "1903",   "He starts a white minaret, to be seen from far away."],
+  ["y1908",  "1908",   "He passes away. The very next day, Khilafat begins.", "images/maqam-zahoor-qudrat-e-saniya.jpg"],
+  ["y1916",  "1916",   "The white minaret rises above the roofs of Qadian.", "images/minaratul-masih-day.jpg"],
+  ["y1947",  "1947",   "Almost everyone has to leave. 313 stay to guard the holy places.", "images/darveshan-group-old.jpg"],
+  ["y1991",  "1991",   "After 44 years, a Khalifa comes home.", "images/jalsa-qadian-1991.jpg"],
+  ["y2005",  "2005",   "From Qadian, the voice of the Khalifa goes out live to the whole world.", "images/qadian-2005-huzoor-podium.jpg"],
+  ["today",  "Today",  "The Minaret still shines. The streets are waiting for you.", "images/qadian-visit-masjid-aqsa.jpg"],
+  ["visit",  "Your turn", "When will you come to Qadian?"]
+];
+(function(){
+  const EACH = 8600;                                  // 14 screens, about two minutes in all
+  const d = document.getElementById("tour"), show = d.querySelector(".tshow"), img = show.querySelector("img"), bars = d.querySelector(".tbars");
+  const pause = d.querySelector('[data-t="pause"]'), end = d.querySelector(".tend");
+  bars.innerHTML = TOUR.map(() => "<i></i>").join("");
+  let at = 0, spent = 0, last = 0, paused = false, frame = 0, ourNazm = false, from = "intro";
+  const jump = id => { goal = null; scroller.scrollTo({ top: document.getElementById(id).offsetTop, behavior: "instant" }); };
+  function paint(){ [...bars.children].forEach((b, k) => b.style.setProperty("--w", (k < at ? 100 : k > at ? 0 : Math.min(100, spent / EACH * 100)) + "%")); }
+  function go(k){
+    at = Math.max(0, Math.min(TOUR.length - 1, k)); spent = 0;
+    const [id, year, line, src] = TOUR[at];
+    jump(id);
+    show.classList.remove("in"); void show.offsetWidth; if (!calm.matches) show.classList.add("in");
+    show.classList.toggle("alone", !src); img.hidden = !src; if (src) img.src = src;
+    show.querySelector("b").textContent = year; show.querySelector("p").textContent = line;
+    end.hidden = at < TOUR.length - 1;
+    const next = TOUR[at + 1]; if (next && next[3]) new Image().src = next[3];
+    paint();
+  }
+  function setPaused(p){
+    paused = p; pause.textContent = p ? "Play" : "Pause";
+    if (ourNazm && nazmAudio && p !== nazmAudio.paused) nazmBtn.click();
+  }
+  function tick(now){
+    if (!d.open) return;
+    if (!paused && !document.hidden) spent += Math.min(1500, now - last);
+    last = now;
+    if (spent >= EACH && at < TOUR.length - 1) go(at + 1); else paint();
+    frame = requestAnimationFrame(tick);
+  }
+  function start(){
+    from = currentId; paused = false; pause.textContent = "Pause";
+    ourNazm = !nazmAudio || nazmAudio.paused;
+    if (ourNazm) nazmBtn.click();
+    document.body.classList.add("touring"); d.showModal(); go(0);
+    last = performance.now(); cancelAnimationFrame(frame); frame = requestAnimationFrame(tick);
+  }
+  let leaveTo = "";
+  function close(to){ leaveTo = to; d.close(); }
+  d.addEventListener("close", () => {                 // also runs when Esc is pressed
+    cancelAnimationFrame(frame); document.body.classList.remove("touring");
+    if (ourNazm && nazmAudio && !nazmAudio.paused) nazmBtn.click();
+    jump(leaveTo || from); leaveTo = "";
+  });
+  d.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    ({ back: () => go(at - 1), next: () => go(at + 1), pause: () => setPaused(!paused), close: () => close(""), visit: () => close("visit"), read: () => close("y1530") })[b.dataset.t]();
+  });
+  d.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowRight") { ev.preventDefault(); go(at + 1); } else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(at - 1); }
+  });
+  document.querySelectorAll("[data-tour]").forEach(b => b.addEventListener("click", start));
+})();
+
+// ----- Quiz for Atfal and Nasirat. The first answer is always the right one; they are mixed before showing. -----
+// Every answer is on the page named at the end of the line, with its sources.
+const QUIZ = [
+  ["Where did the founder of Qadian come from?", ["Samarkand", "Damascus", "Delhi"], "Mirza Hadi Beg was a chief from Samarkand.", "y1530"],
+  ["Where was the Promised Messiah (as) born?", ["Qadian", "Lahore", "Ludhiana"], "He was born in Qadian on Friday, 13 February 1835.", "y1835"],
+  ["What was the name of his first book?", ["Barahin-e-Ahmadiyya", "The Heavenly Decree", "Malfuzat"], "Parts 1 and 2 of Barahin-e-Ahmadiyya came out in 1880.", "y1880"],
+  ["In which city did the first Bai'at take place?", ["Ludhiana", "Amritsar", "Qadian"], "It was in Ludhiana, on 23 March 1889.", "y1889"],
+  ["How many people came to the first Jalsa Salana in 1891?", ["75", "313", "1,000"], "Seventy-five companions met in Masjid Aqsa.", "y1891"],
+  ["What does the name Baitud Dua mean?", ["The House of Prayer", "The White Minaret", "The House of Books"], "The Promised Messiah (as) used this small room only for prayer.", "y1903"],
+  ["How many steps does Minaratul Masih have?", ["92", "40", "313"], "It has 92 steps and is about 105 feet high.", "y1916"],
+  ["Who were the 313 Darveshan?", ["Ahmadis who stayed to look after the holy places", "The builders of the minaret", "Guests at the first Jalsa"], "They stayed in Qadian in 1947, when almost everyone had to leave.", "y1947"],
+  ["Who came to Qadian in 1991, after 44 years without a visit by a Khalifa?", ["Hazrat Khalifatul Masih IV (rh)", "Hazrat Khalifatul Masih II (ra)", "Hazrat Khalifatul Masih V (aba)"], "He came for the 100th Jalsa Salana.", "y1991"],
+  ["What happened in Masjid Aqsa, Qadian, on 16 December 2005?", ["MTA went live from Qadian for the first time", "The first Bai'at", "The minaret was finished"], "Hazrat Khalifatul Masih V (aba) gave the Friday Sermon there.", "y2005"]
+];
+(function(){
+  const d = document.getElementById("quiz"), body = d.querySelector(".qbody");
+  let at = 0, score = 0;
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function ask(){
+    const [q, answers, why] = QUIZ[at];
+    body.innerHTML = `<div class="qcount">Question ${at + 1} of ${QUIZ.length}</div><h3>${q}</h3><div class="qans">${mix([...answers]).map(a => `<button type="button">${a}</button>`).join("")}</div><p class="qwhy"></p>`;
+    body.scrollTop = 0;
+    body.querySelectorAll(".qans button").forEach(b => b.addEventListener("click", () => {
+      const ok = b.textContent === answers[0]; if (ok) score++;
+      body.querySelectorAll(".qans button").forEach(x => { x.disabled = true; if (x.textContent === answers[0]) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      body.querySelector(".qwhy").innerHTML = `<b>${ok ? "Well done!" : "Not quite."}</b> ${why}`;
+      const n = document.createElement("button"); n.type = "button"; n.className = "qnext"; n.textContent = at < QUIZ.length - 1 ? "Next question" : "See my result";
+      n.addEventListener("click", () => { at++; at < QUIZ.length ? ask() : result(); });
+      body.appendChild(n); n.focus(); n.scrollIntoView({ block: "nearest" });
+    }));
+  }
+  function result(){
+    const pass = score >= 7;
+    body.innerHTML = `<div class="qcount">Your result</div><h3>${score} of ${QUIZ.length} right. ${pass ? "Masha'Allah!" : "Good try!"}</h3>` + (pass
+      ? `<label>Write your name for the certificate<input type="text" maxlength="40" autocomplete="off"></label><canvas width="1600" height="1130" role="img" aria-label="Your certificate"></canvas><p>Your name stays on this device. It is not sent anywhere.</p><button type="button" class="qnext" data-q="save">Save my certificate</button> `
+      : `<p>You need 7 right answers for the certificate. Read the pages again, then try once more.</p>`) + `<button type="button" class="qnext" data-q="again">Play again</button>`;
+    body.scrollTop = 0;
+    body.querySelector('[data-q="again"]').addEventListener("click", start);
+    if (!pass) return;
+    const inp = body.querySelector("input"), cv = body.querySelector("canvas");
+    inp.addEventListener("input", () => draw(cv, inp.value.trim())); draw(cv, "");
+    body.querySelector('[data-q="save"]').addEventListener("click", () => cv.toBlob(b => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "qadian-certificate.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }, "image/png"));
+  }
+  function draw(cv, name){
+    const g = cv.getContext("2d"), W = cv.width, H = cv.height, serif = '"Cormorant Garamond", Georgia, serif';
+    g.fillStyle = "#fbf5ea"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#b9573f"; g.lineWidth = 18; g.strokeRect(36, 36, W - 72, H - 72); g.strokeStyle = "#d9b25f"; g.lineWidth = 5; g.strokeRect(62, 62, W - 124, H - 124);
+    const line = (text, y, font, color, max) => { g.font = font; g.fillStyle = color; g.textAlign = "center"; g.fillText(text, W / 2, y, max || W - 260); };
+    line("Qadian Explorer", 280, `700 150px ${serif}`, "#b9573f");
+    line("This certificate is for", 400, "500 38px Inter, sans-serif", "#173048");
+    line(name || "Your name", 550, `700 112px ${serif}`, name ? "#173048" : "#b8b0a2");
+    g.fillStyle = "#d9b25f"; g.fillRect(W / 2 - 420, 590, 840, 4);
+    line(`who answered ${score} of ${QUIZ.length} questions on the history of Qadian`, 680, "500 38px Inter, sans-serif", "#173048");
+    line("Next step: see it with your own eyes", 820, `600 72px ${serif}`, "#b9573f");
+    line(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 930, "500 32px Inter, sans-serif", "#173048");
+    line("Qadian: A Journey Through Time", 1010, "500 28px Inter, sans-serif", "#6d6a66");
+  }
+  function start(){ at = score = 0; ask(); }
+  document.querySelectorAll("[data-quiz]").forEach(b => b.addEventListener("click", () => { start(); d.showModal(); }));
+  d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
+})();
+
+// ----- Map of Qadian: Google's own map, with a card for each place -----
+// at = position of the place as marked on Google Maps (looked up 14 Dec 2026). No "at" or "find" = not marked there, so no pin is shown.
+const PLACES = [
+  { name:"Masjid Aqsa", at:"31.8188836,75.3762635", pid:"ChIJ3Yz31Ae_GzkR3HthB3tf9to", q:"Masjid-e-Aqsa Qadian", img:"images/qadian-visit-masjid-aqsa.jpg", cap:"Masjid Aqsa and Minaratul Masih",
+    text:"The father of the Promised Messiah (as) built this mosque in 1876. The first Jalsa Salana was held here in 1891. Minaratul Masih stands beside it.", todo:"Offer your prayers here, and look up at the Minaret.", src:'Al Hakam, <a href="https://www.alhakam.org/masjid-mubarak-a-blessed-mosque/" target="_blank" rel="noopener">“Masjid Mubarak: A blessed mosque”</a>; see also the 1891 and 1916 pages.' },
+  { name:"Masjid Mubarak", at:"31.8182097,75.3771527", pid:"ChIJy2xvioa_GzkRikvuVhqajLI", q:"Darul Masih Gate Qadian", note:"The pin shows the Darul Masih gate. The mosque is inside the Darul Masih compound.", img:"images/qadian-visit-masjid-mubarak.jpg", cap:"Masjid Mubarak at night",
+    text:"The Promised Messiah (as) laid its foundation in 1882/1883. From then on he offered his prayers here for the rest of his life.", todo:"Offer your prayers here. People wait for a turn in Baitud Dua, the small prayer room next to it.", src:'<i>Al-Nahl</i>, Vol. 19 No. 1 (2008), pp. 20–21; <a href="https://lightofislam.in/qadian/" target="_blank" rel="noopener">Light of Islam, “Qadian”</a>.' },
+  { name:"Darul Masih", at:"31.8182097,75.3771527", pid:"ChIJy2xvioa_GzkRikvuVhqajLI", q:"Darul Masih Gate Qadian", note:"The pin shows the Darul Masih gate.", img:"images/qadian-visit-darul-masih.jpg", cap:"The gate of Darul Masih",
+    text:"“The house of the Messiah”. The Promised Messiah (as) was born here and lived here. Most of it still has its original shape.", todo:"See the house where he was born, and pray in Baitud Dua.", src:'<a href="https://lightofislam.in/qadian/" target="_blank" rel="noopener">Light of Islam, “Qadian”</a>; see also the 1835 page.' },
+  { name:"Langar Khana", at:"31.8173274,75.3771929", pid:"ChIJk4lCFga_GzkRP1B5LhKjjAM", q:"Darul Ziafat (Langar Khana) Qadian", img:"images/qadian-visit-langar.jpg", cap:"The Langar Khana",
+    text:"The Promised Messiah (as) started this kitchen for the guests who came to him. It is also called Darul Ziafat. It welcomes Ahmadis and people of other faiths.", todo:"Sit down and eat with guests from many countries.", src:'<a href="https://lightofislam.in/qadian/" target="_blank" rel="noopener">Light of Islam, “Qadian”</a>.' },
+  { name:"Bahishti Maqbarah", find:"Bahishti Maqbara Qadian", q:"Bahishti Maqbara Qadian", img:"images/bahishti-maqbarah-view.jpg", cap:"The entrance of Bahishti Maqbarah",
+    text:"“The Heavenly Graveyard”. The Promised Messiah (as) is buried here. In the garden beside it, Khilafat began on 27 May 1908.", todo:"Pray at the grave of the Promised Messiah (as).", src:"See the sources on the 1908 page." },
+  { name:"Jalsa Gah", at:"31.8109355,75.3773723", pid:"ChIJNecakXe_GzkRE34NXP9Lgxg", q:"Bustan e Ahmad (Jalsa Gah) Qadian", img:"images/qadian-2005-jalsa-gah-sermon.jpg", cap:"In the Jalsa Gah, December 2005",
+    text:"The ground where people gather for Jalsa Salana Qadian. Google Maps marks it as Bustan-e-Ahmad.", todo:"Come in the days of the Jalsa and sit with thousands of other guests.", src:"Position and name: Google Maps. See also the 2005 page." },
+  { name:"House of the first Khalifa", img:"images/khalifatul-masih-1-house.jpg", cap:"Home of Hazrat Maulvi Nooruddin (ra) in Qadian",
+    text:"Hazrat Maulvi Nooruddin (ra) lived here. On 27 May 1908 leading members came to his house and asked him to lead the Community. That day he became Khalifatul Masih I.", todo:"Stand outside and think of that day.", src:"Picture: <i>Al-Nahl</i> 2008, p. 26. See the sources on the 1908 page." },
+  { name:"Library", find:"Nooruddin Library Qadian", q:"Nooruddin Library Qadian", text:"The Nooruddin Library is the Community’s library in Qadian.", todo:"Check the opening hours before you go.", src:"Google Maps." },
+  { name:"Press", text:"A press was built in Qadian on the remains of the old town wall, like the guest house and the clinic of Hazrat Maulvi Nooruddin (ra).", src:"<i>Al-Nahl</i>, Vol. 19 No. 1 (2008), p. 12." },
+  { name:"Sarai Tahir", at:"31.8144704,75.385804", pid:"ChIJW-CFOgC_GzkRY1k1S6LrGps", q:"Sarai Tahir Jamia Ahmadiyya Qadian", text:"A guest house. Google Maps marks it at Jamia Ahmadiyya Qadian.", todo:"Ask your local Jamaat about places to stay before you travel.", src:"Google Maps." },
+  { name:"Guest houses", at:"31.8153642,75.3853351", pid:"ChIJO74ZfAC_GzkRFpezK11CQu4", q:"Guest House 1 Qadian", note:"The pin shows Guest House 1.", text:"Google Maps marks Guest Houses 1, 2 and 3 close together. Sarai Waseem and other guest houses are in the town too.", todo:"Ask your local Jamaat where you will stay before you travel.", src:"Google Maps." }
+];
+(function(){
+  const d = document.getElementById("qmap"), tabs = d.querySelector(".mtabs"), frame = d.querySelector("iframe"), none = d.querySelector(".mnone"), card = d.querySelector(".mcard");
+  tabs.innerHTML = PLACES.map(p => `<button type="button" aria-pressed="false">${p.name}</button>`).join("");
+  function show(k){
+    const p = PLACES[k], spot = p.at || p.find;
+    [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", n === k));
+    tabs.children[k].scrollIntoView({ block: "nearest", inline: "nearest" });
+    frame.hidden = !spot; none.hidden = !!spot;
+    if (spot) frame.src = `https://maps.google.com/maps?q=${encodeURIComponent(spot)}&z=17&output=embed`;
+    else { frame.removeAttribute("src"); none.textContent = "We could not find this place on Google Maps, so we do not show a pin. Ask at the Darul Masih Visitor Office when you arrive."; }
+    const go = spot ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}${p.pid ? "&query_place_id=" + p.pid : ""}` : "";
+    card.innerHTML = (p.img ? `<img src="${p.img}" alt="${p.cap}"><div class="mcap">${p.cap}</div>` : "") + `<h3>${p.name}</h3><p>${p.text}</p>` +
+      (p.todo ? `<p><b>On your visit:</b> ${p.todo}</p>` : "") + (p.note ? `<p class="mcap">${p.note}</p>` : "") +
+      (go ? `<a class="mgo" href="${go}" target="_blank" rel="noopener">Open in Google Maps</a>` : "") + `<p class="msrc">Source: ${p.src}</p>`;
+    card.scrollTop = 0;
+  }
+  tabs.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) show([...tabs.children].indexOf(b)); });
+  document.querySelectorAll("[data-qmap]").forEach(b => b.addEventListener("click", () => { d.showModal(); show(0); }));
+  d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest(".nclose")) d.close(); });
+})();
 </script>
 </body>
 </html>
