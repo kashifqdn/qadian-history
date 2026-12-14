@@ -46,20 +46,20 @@
 
   /* ---------- Screens ---------- */
   #scroller{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-  section{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;
-          align-items:center;justify-content:flex-end;padding:8vh 6vw 10vh;overflow:hidden}
+  section{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;
+          align-items:center;justify-content:flex-end;padding:8dvh 6vw 10dvh;overflow:hidden}
 
-  .bigyear{z-index:1;position:absolute;top:6vh;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
-    font-size:clamp(6rem,min(34vw,30vh),24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
+  .bigyear{z-index:1;position:absolute;top:6dvh;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;
+    font-size:clamp(6rem,min(34vw,30dvh),24rem);line-height:.9;color:var(--white);letter-spacing:-.02em;pointer-events:none;user-select:none;
     text-shadow:0 4px 30px rgba(23,48,72,.35);opacity:0;transform:translateY(-20px);transition:opacity 1s ease .1s,transform 1s ease .1s}
   section.visible .bigyear{opacity:.95;transform:none}
   .bigyear .an{position:relative}
   .urdu{position:absolute;left:-.12em;right:-.02em;top:.02em;text-align:center;direction:rtl;
     font-family:"Noto Nastaliq Urdu",serif;font-size:.2em;line-height:2.2;letter-spacing:0;
     color:rgba(240,245,250,.6);text-shadow:0 1px 6px rgba(23,48,72,.25);pointer-events:none}
-  .bigyear.word{font-size:clamp(4rem,min(22vw,24vh),16rem);top:8vh}
+  .bigyear.word{font-size:clamp(4rem,min(22vw,24dvh),16rem);top:8dvh}
 
-  .sitename{position:absolute;top:2.2vh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  .sitename{position:absolute;top:2.2dvh;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--white);text-shadow:0 1px 8px rgba(23,48,72,.5)}
 
   /* Frosted-glass ("mirror") text panel */
@@ -90,11 +90,11 @@
   .mapnote{margin-top:.5rem;font-size:.7rem;color:rgba(255,255,255,.72);font-style:italic}
   /* screens with the card on the left (map visible on the right) */
   section.left{align-items:flex-start}
-  section.left .card{max-width:min(38rem,92vw);max-height:86vh;overflow:auto}
+  section.left .card{max-width:min(38rem,92vw);max-height:86dvh;overflow:auto}
   section.left p.text{font-size:1.1rem;line-height:1.7}
   section.left .fact{font-size:1rem;line-height:1.65}
   section.left .bigyear{display:none}
-  .cardyear{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(3.6rem,9vh,5.6rem);line-height:.9;color:#fff;
+  .cardyear{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(3.6rem,9dvh,5.6rem);line-height:.9;color:#fff;
     text-shadow:0 3px 18px rgba(23,48,72,.35);margin:.1rem 0 .9rem}
   section.left ul.points li{font-size:1.02rem;line-height:1.7}
   section.left ul.points{gap:.75rem;margin-top:1.1rem}
@@ -126,19 +126,19 @@
     background:linear-gradient(135deg,#f6e3ae 0%,#b98a3c 18%,#f1d48d 36%,#94682a 55%,#e9c877 75%,#8a5f25 100%);
     box-shadow:0 24px 60px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 5px rgba(96,62,20,.35),inset 0 0 0 6px rgba(255,240,200,.6)}
   .mat{padding:clamp(10px,1.3vw,20px);background:#f8f1e4;box-shadow:inset 0 3px 10px rgba(60,35,10,.45),0 0 0 2px #7a5420}
-  .mat img{display:block;width:auto;aspect-ratio:350/525;object-fit:cover;height:min(52vh,30rem,36vw);outline:1px solid #b98a3c;outline-offset:4px}
+  .mat img{display:block;width:auto;aspect-ratio:350/525;object-fit:cover;height:min(52dvh,30rem,36vw);outline:1px solid #b98a3c;outline-offset:4px}
   .portrait figcaption{text-align:center;color:#fff;padding:.55rem 1.3rem .65rem;border-radius:12px;background:rgba(34,38,54,.6);border:1px solid rgba(241,212,141,.55)}
   .portrait figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.4rem;line-height:1.25}
   .portrait figcaption span{font-size:.78rem;letter-spacing:.06em;color:var(--sand)}
   @media (max-width:1200px){ .portrait{right:2vw} .frame{padding:11px} .portrait figcaption b{font-size:1.1rem} .portrait figcaption span{font-size:.7rem} }
   @media (max-width:700px){
-    .portrait{left:0;right:0;top:2vh;bottom:auto;height:37vh;gap:.5rem}
-    .frame{padding:8px} .mat{padding:8px} .mat img{height:23vh;outline-offset:2px}
+    .portrait{left:0;right:0;top:2dvh;bottom:auto;height:37dvh;gap:.5rem}
+    .frame{padding:8px} .mat{padding:8px} .mat img{height:23dvh;outline-offset:2px}
     .portrait figcaption{padding:.25rem .9rem .35rem}
   }
   /* book title pages */
   .bg .photo.study{background-position:72% 70%;transform:none;filter:none}
-  .pages{position:relative;height:min(62vh,38rem,46vw);aspect-ratio:760/1180}
+  .pages{position:relative;height:min(62dvh,38rem,46vw);aspect-ratio:760/1180}
   .pages::before,.pages::after{content:"";position:absolute;inset:0;background:#d9bf8d;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.4);transform:rotate(3deg) translate(6px,4px)}
   .pages::after{background:#e2cb9c;transform:rotate(-2deg) translate(-4px,3px)}
   .pages img{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;transition:opacity .6s}
@@ -147,7 +147,7 @@
   .tabs button{font:600 .78rem Inter,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.4rem .8rem;cursor:pointer}
   .tabs button[aria-pressed=true]{background:var(--terra);border-color:var(--terra)}
   .tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  @media (max-width:700px){ .books .pages{height:24vh} .books figcaption b{display:none} .books .tabs{margin-top:.3rem} .portrait.books{height:40vh} }
+  @media (max-width:700px){ .books .pages{height:24dvh} .books figcaption b{display:none} .books .tabs{margin-top:.3rem} .portrait.books{height:40dvh} }
   /* 1889: map with two pins, and framed photos on the right */
   .map89{position:absolute;inset:0;width:100%;height:100%}
   .map89 image{filter:brightness(1.14) saturate(1.2)}
@@ -161,7 +161,7 @@
   section.visible .shots{opacity:1;transform:none}
   .shot{margin:0;padding:8px 8px 0;border-radius:10px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 18px 45px rgba(0,0,0,.5)}
   .shot .pic{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#222}
-  .shot.house .pic{aspect-ratio:540/566;max-height:40vh;width:100%}
+  .shot.house .pic{aspect-ratio:540/566;max-height:40dvh;width:100%}
   .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
   .shot.house img{object-position:30% 100%}
   .shot img.on{opacity:1}
@@ -170,9 +170,9 @@
   .shot span{font-size:.74rem;letter-spacing:.03em;color:var(--sand)}
   @media (max-width:1200px){ .shots{right:2vw} .mk .tg{font-size:1.15rem;padding:.35rem .65rem .4rem} .mk .pn{width:30px;left:-15px} .mk .tg{left:19px;bottom:12px} .mk.left .tg{right:19px} .shot b{font-size:1rem} .shot span{font-size:.66rem} }
   @media (max-width:700px){
-    .shots{right:3vw;top:1.5vh;bottom:auto;height:42vh;width:34vw;gap:.7rem}
+    .shots{right:3vw;top:1.5dvh;bottom:auto;height:42dvh;width:34vw;gap:.7rem}
     .shot{padding:4px 4px 0} .shot figcaption{margin:4px -4px 0;padding:.25rem .2rem .35rem}
-    .shot.house .pic{max-height:13vh} .shot b{font-size:.82rem} .shot span{display:none}
+    .shot.house .pic{max-height:13dvh} .shot b{font-size:.82rem} .shot span{display:none}
     .shot .tabs{margin-top:.25rem;gap:.25rem} .shot .tabs button{font-size:.62rem;padding:.3rem .45rem}
     .mk .tg{font-size:1rem}
     .bg.mapbg.m89::after{top:0;height:auto;background:linear-gradient(180deg,transparent 36%,#0b1a2e 55%)}
@@ -182,26 +182,26 @@
   .gallery{position:absolute;z-index:1;top:0;bottom:0;left:calc(6vw + min(38rem,50vw) + 2.5vw);right:3vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1rem 1.6rem;align-content:center;max-width:62rem;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity 1s .3s,transform 1s .3s}
   section.visible .gallery{opacity:1;transform:none}
   .gallery .shot{box-shadow:0 22px 40px rgba(20,6,2,.6),0 3px 8px rgba(20,6,2,.5)}
-  .gallery .pic{display:block;width:100%;border:0;padding:0;cursor:zoom-in;max-height:25vh}
+  .gallery .pic{display:block;width:100%;border:0;padding:0;cursor:zoom-in;max-height:25dvh}
   .gallery .pic:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .gallery .shot figcaption{background:rgba(52,22,16,.96)}
   .gallery .shot{display:flex;flex-direction:column} .gallery .shot figcaption{flex:1}
   .gallery .shot span{display:block;line-height:1.45}
   .gallery .shot:has(.tabs) span{min-height:2.9em}
-  @media (max-width:700px) and (max-height:720px){ .gallery .shot .pic{height:9.5vh} }
+  @media (max-width:700px) and (max-height:720px){ .gallery .shot .pic{height:9.5dvh} }
   .gallery .tabs{margin-top:.4rem;gap:.3rem} .gallery .tabs button{font-size:.7rem;padding:.35rem .65rem}
   @media (max-width:1200px){ .gallery .tabs{flex-wrap:wrap} .gallery .tabs button{font-size:.64rem;padding:.3rem .5rem} }
   @media (max-width:700px){ .gallery .tabs{flex-wrap:nowrap;margin-top:.2rem;gap:.2rem} .gallery .tabs button{font-size:.58rem;padding:.35rem .3rem} }
   .gallery .note{grid-column:1/-1;text-align:center;color:#fff;font:600 1.25rem/1.3 "Cormorant Garamond",serif;text-shadow:0 2px 8px rgba(30,8,2,.8)}
-  #zoom{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94vh;color:#fff;text-align:center}
+  #zoom{margin:auto;padding:0;border:0;background:none;max-width:94vw;max-height:94dvh;color:#fff;text-align:center}
   #zoom::backdrop{background:rgba(24,10,7,.88)}
-  #zoom img{display:block;max-width:92vw;max-height:76vh;width:min(92vw,1000px);height:auto;object-fit:contain;margin:0 auto .8rem;border-radius:4px}
+  #zoom img{display:block;max-width:92vw;max-height:76dvh;width:min(92vw,1000px);height:auto;object-fit:contain;margin:0 auto .8rem;border-radius:4px}
   #zoom p{font-size:.92rem;line-height:1.5;max-width:44rem;margin:0 auto .8rem;padding:0 .5rem}
   #zoom button{font:600 .85rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.7rem 1.5rem;cursor:pointer}
   @media (max-width:1200px){ .gallery{left:calc(6vw + min(38rem,50vw) + 1.5vw);right:2vw;gap:.8rem} .gallery .note{font-size:1.05rem} }
   @media (max-width:700px){
-    .gallery{left:3vw;right:3vw;top:1vh;bottom:auto;height:43vh;gap:.4rem .6rem;align-content:center}
-    .gallery .pic{aspect-ratio:auto;height:12vh}
+    .gallery{left:3vw;right:3vw;top:1dvh;bottom:auto;height:43dvh;gap:.4rem .6rem;align-content:center}
+    .gallery .pic{aspect-ratio:auto;height:12dvh}
     .gallery .shot figcaption{padding:.2rem .2rem .3rem} .gallery .shot b{font-size:.86rem}
     .gallery .shot span{display:none} .gallery .note{font-size:.92rem;line-height:1.15}
   }
@@ -210,21 +210,21 @@
   #y1903 .card{background:rgba(24,34,56,.74)}
   .gallery.col{grid-template-columns:minmax(0,1fr);left:auto;width:min(22vw,21rem);gap:1.3rem;margin:0}
   .gallery.col .small{width:74%;justify-self:center}
-  .gallery.col .small .pic{aspect-ratio:1/1.12;max-height:33vh}
+  .gallery.col .small .pic{aspect-ratio:1/1.12;max-height:33dvh}
   .gallery.col .shot figcaption{background:rgba(27,35,56,.96)}
   @media (max-width:1200px){ .gallery.col{left:auto;width:22vw} .gallery.col .small{width:88%} }
   @media (max-width:700px){
-    .bg .photo.minaret{inset:0 0 auto;height:56vh;background-size:auto 56vh;background-position:calc(115px - 34.5vh*1.67) 0}
-    .bg.photobg:has(.minaret){background:linear-gradient(180deg,#b3c3d9 50vh,#33405c 62vh)}
+    .bg .photo.minaret{inset:0 0 auto;height:56dvh;background-size:auto 56dvh;background-position:calc(115px - 34.5dvh*1.67) 0}
+    .bg.photobg:has(.minaret){background:linear-gradient(180deg,#b3c3d9 50dvh,#33405c 62dvh)}
     .gallery.col{left:auto;right:3vw;width:44vw;gap:.6rem}
-    .gallery.col .small{width:70%} .gallery.col .small .pic{height:13vh;aspect-ratio:auto}
+    .gallery.col .small{width:70%} .gallery.col .small .pic{height:13dvh;aspect-ratio:auto}
     .gallery.col .tabs button{font-size:.56rem;padding:.35rem .28rem}
   }
   /* 1908: the entrance of Bahishti Maqbarah */
   .bg .photo.garden{inset:0;background-position:50% 100%;transform:none;filter:brightness(1.12) saturate(1.12)}
   @media (min-width:701px){
     /* photos paired by shape, so every frame fits its whole picture */
-    #y1908 .gallery{display:flex;flex-wrap:wrap;align-content:center;gap:.8rem 1.2rem;max-width:min(62rem,calc((100vh - 290px)*1.3))}
+    #y1908 .gallery{display:flex;flex-wrap:wrap;align-content:center;gap:.8rem 1.2rem;max-width:min(62rem,calc((100dvh - 290px)*1.3))}
     #y1908 .gallery .pic{max-height:none;aspect-ratio:var(--r)}
     #y1908 .shot:nth-child(1){--r:1195/720;width:calc((100% - 1.2rem)*.532)}
     #y1908 .shot:nth-child(2){--r:600/414;width:calc((100% - 1.2rem)*.466)}
@@ -234,7 +234,7 @@
   @media (min-width:1201px){ #y1908 .gallery .shot:has(.tabs) span{min-height:1.45em} }
   #y1908 .gallery .pic,#y1916 .gallery .pic{background:#0f1a26}
   #y1908 .gallery img,#y1916 .gallery img{object-fit:contain}
-  @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13vh} }
+  @media (max-width:700px) and (min-height:721px){ #y1908 .gallery .pic{height:13dvh} }
   #y1908 .card{background:rgba(22,34,52,.76)}
   #y1908 .gallery .shot figcaption{background:rgba(24,38,54,.97)}
   /* 1947: columns of refugees seen from the air, three framed pictures and a panel that opens the names */
@@ -243,7 +243,7 @@
   #y1947 .card{background:rgba(30,28,32,.8)}
   #y1947 .gallery .shot figcaption{background:rgba(32,29,32,.97)} #y1947 .gallery .pic{background:#171518;max-height:none}
   #y1947 .gallery img{object-fit:contain}
-  #y1947 .gallery.col{width:min(31vw,32rem,60vh);display:flex;flex-wrap:wrap;gap:.9rem}
+  #y1947 .gallery.col{width:min(31vw,32rem,60dvh);display:flex;flex-wrap:wrap;gap:.9rem}
   #y1947 .shot{width:calc((100% - .9rem)/2)} #y1947 .shot .pic{aspect-ratio:3/2}
   #y1947 .shot:nth-child(1){width:100%} #y1947 .shot:nth-child(1) .pic{aspect-ratio:800/378}
   #y1947 .shot:nth-child(2){width:calc((100% - .9rem - 32px)*.401 + 16px)} #y1947 .shot:nth-child(2) .pic{aspect-ratio:894/594}
@@ -254,7 +254,7 @@
   .wall .wtap{margin-top:.6rem;font:600 clamp(.95rem,1.15vw,1.12rem)/1.2 Inter,sans-serif;background:var(--terra);border-radius:999px;padding:.7rem 1.5rem}
   .wall:hover .wtap{background:#cc6a51} .wall:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .namesbtn{display:block;margin:1rem 0 0;font:600 .83rem Inter,sans-serif;color:#fff;background:var(--terra);border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
-  #names{margin:auto;width:min(94vw,1100px);height:88vh;max-height:88vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#1b1719;color:#f6ebe0;overflow:hidden}
+  #names{margin:auto;width:min(94vw,1100px);height:88dvh;max-height:88dvh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#1b1719;color:#f6ebe0;overflow:hidden}
   #names[open]{display:flex;flex-direction:column} #names::backdrop{background:rgba(12,8,10,.82)}
   .nhead{display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid rgba(217,178,95,.35)}
   .nhead h2{font:700 1.7rem/1.1 "Cormorant Garamond",serif;margin:0;color:#ffe2a6}
@@ -265,12 +265,12 @@
   .nbody ul{list-style:none;margin:0;padding:0;columns:3 17rem;column-gap:1.6rem} .nbody li{break-inside:avoid;padding:.22rem 0}
   .nbody li b{display:block;font-size:.84rem;font-weight:600} .nbody li span{display:block;font-size:.72rem;line-height:1.35;color:#cdbdb0}
   @media (max-width:700px){
-    #y1947 .gallery.col{width:min(50vw,25vh);gap:.4rem} #y1947 .gallery .pic{height:auto} #y1947 .shot:nth-child(2){width:calc((100% - .4rem - 16px)*.401 + 8px)} #y1947 .shot:nth-child(3){width:calc((100% - .4rem - 16px)*.598 + 8px)}
+    #y1947 .gallery.col{width:min(50vw,25dvh);gap:.4rem} #y1947 .gallery .pic{height:auto} #y1947 .shot:nth-child(2){width:calc((100% - .4rem - 16px)*.401 + 8px)} #y1947 .shot:nth-child(3){width:calc((100% - .4rem - 16px)*.598 + 8px)}
     #y1947 .shot:nth-child(n+2) b{font-size:.68rem} .wall{padding:.3rem .3rem .45rem} .wall .wen{font-size:1rem} .wall .wur{font-size:.78rem;line-height:1.9} .wall .wtap{font-size:.74rem;padding:.45rem .7rem;margin-top:.1rem}
     .nhead h2{font-size:1.35rem}
   }
   @media (max-width:700px) and (max-height:720px){
-    #y1947 .gallery.col{width:22.5vh;min-width:150px;gap:.3rem} #y1947 .shot:nth-child(n+2) b{font-size:.56rem;white-space:nowrap}
+    #y1947 .gallery.col{width:22.5dvh;min-width:150px;gap:.3rem} #y1947 .shot:nth-child(n+2) b{font-size:.56rem;white-space:nowrap}
     .wall{padding:.2rem .2rem .35rem} .wall .wen{font-size:.92rem} .wall .wur{font-size:.72rem;line-height:1.75} .wall .wtap{font-size:.66rem;padding:.4rem .55rem;white-space:nowrap}
   }
   .mapnote a{color:#ffe2a6}
@@ -287,7 +287,7 @@
   .slider .shot.quo{display:flex;flex-direction:column;justify-content:center;aspect-ratio:5/4;padding:1.6rem 3.4rem;text-align:center;background:linear-gradient(165deg,#22304a,#141b27)}
   .slider .shot.quo blockquote{margin:0;font:600 clamp(1.7rem,2.7vw,2.7rem)/1.22 "Cormorant Garamond",serif;color:#fff;text-wrap:balance} .quo blockquote::before{content:"“";display:block;height:.55em;font-size:2.4em;line-height:1;color:#d9b25f}
   .slider .shot.quo figcaption{flex:0 0 auto;background:none;min-height:0;padding:1.3rem 0 0} .slider .shot.quo b{font-size:1.4rem;color:#ffe2a6} .slider .shot.quo span{font-size:.88rem}
-  #help{margin:auto;width:min(94vw,680px);max-height:90vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #help{margin:auto;width:min(94vw,680px);max-height:90dvh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
   #help[open]{display:flex;flex-direction:column} #help::backdrop{background:rgba(8,12,20,.8)}
   .hbody{overflow:auto;overscroll-behavior:contain;padding:1rem 1.3rem 1.5rem;font:.96rem/1.6 Inter,sans-serif} .hbody a{color:#ffe2a6} .hlead{margin:0 0 1rem}
   .hbody ol{list-style:none;counter-reset:h;margin:0;padding:0} .hbody ol li{counter-increment:h;position:relative;padding:0 0 1.1rem 3rem} .hbody ol li::before{content:counter(h);position:absolute;left:0;top:.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;line-height:2.1rem;text-align:center}
@@ -298,7 +298,7 @@
   /* 1991: the 100th Jalsa, with a photo slider */
   .bg .photo.jalsa91{inset:0;transform:none;filter:saturate(.7) brightness(.95);background-image:url("images/jalsa-qadian-1991-bg.jpg");background-position:50% 40%}
   .gallery.slider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
-  .sbox{position:relative;width:min(100%,46rem,92vh);padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
+  .sbox{position:relative;width:min(100%,46rem,92dvh);padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
   .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:5px;background:#141b27;outline:0}
   .track::-webkit-scrollbar{display:none}
   .slider .shot{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:0;background:none;border-radius:0;box-shadow:none}
@@ -312,7 +312,7 @@
   .sdots button[aria-current="true"]::before{background:#ffe2a6;transform:scale(1.35)}
   @media (max-width:1200px){ .slider .shot b{font-size:1.2rem} .slider .shot span{font-size:.74rem} .slider .shot figcaption{min-height:7.4em} .sgo{width:40px;height:40px;font-size:1.6rem} .sgo.prev{left:-10px} .sgo.next{right:-10px} }
   @media (max-width:700px){
-    .gallery.slider{gap:.3rem} .sbox{width:min(86vw,44vh);padding:6px} .slider .shot .pic{height:auto;aspect-ratio:3/2}
+    .gallery.slider{gap:.3rem} .sbox{width:min(86vw,44dvh);padding:6px} .slider .shot .pic{height:auto;aspect-ratio:3/2}
     .slider .shot figcaption{min-height:0;padding:.35rem .5rem .45rem} .slider .shot b{font-size:1rem} .sgo{top:40%}
     .sdots button{height:20px}
   }
@@ -324,7 +324,7 @@
   #y1916 .card{background:rgba(26,34,48,.76)}
   #y1916 .gallery .shot figcaption{background:rgba(28,36,50,.97)}
   /* the map on top, the two photos side by side under it at the same height */
-  #y1916 .gallery.col{width:min(29vw,30rem,56vh);display:flex;flex-wrap:wrap;gap:1rem}
+  #y1916 .gallery.col{width:min(29vw,30rem,56dvh);display:flex;flex-wrap:wrap;gap:1rem}
   #y1916 .gallery .pic{aspect-ratio:3/2;max-height:none}
   #y1916 .shot:nth-child(1){width:100%}
   #y1916 .shot:nth-child(2){width:calc((100% - 1rem - 32px)*.752 + 16px)}
@@ -332,12 +332,12 @@
   #y1916 .shot:nth-child(3) span{display:none}
   @media (min-width:701px){ .bg.photobg .ytbg iframe{transform:translate(-50%,-50%) translateX(7vw) scale(1.17)} }
   @media (max-width:700px){
-    #y1916 .gallery.col{width:min(50vw,25vh);gap:.5rem} #y1916 .gallery .pic{height:auto}
+    #y1916 .gallery.col{width:min(50vw,25dvh);gap:.5rem} #y1916 .gallery .pic{height:auto}
     #y1916 .shot:nth-child(2){width:calc((100% - .5rem - 16px)*.752 + 8px)} #y1916 .shot:nth-child(3){width:calc((100% - .5rem - 16px)*.248 + 8px)}
     #y1916 .shot:nth-child(n+2) b{font-size:.68rem}
-    .bg.photobg .ytbg{bottom:auto;height:54vh}
-    .bg.photobg .ytbg iframe{width:96vh;height:54vh;min-width:100vw;min-height:0}
-    .bg.photobg:has(.ytbg.playing)::after{background:linear-gradient(180deg,rgba(23,32,48,.12) 44vh,#222c3d 54vh)}
+    .bg.photobg .ytbg{bottom:auto;height:54dvh}
+    .bg.photobg .ytbg iframe{width:96dvh;height:54dvh;min-width:100vw;min-height:0}
+    .bg.photobg:has(.ytbg.playing)::after{background:linear-gradient(180deg,rgba(23,32,48,.12) 44dvh,#222c3d 54dvh)}
   }
   /* drawn map backgrounds */
   .bg.mapbg{background:#0b1a2e}
@@ -349,7 +349,7 @@
   .bg.active .stop{opacity:1;transition-delay:2s}
   .bg .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
   @keyframes pulse{50%{transform:scale(1.35);opacity:.55}}
-  @media (max-width:700px){ .bg svg.map{height:52%} section.left .card{max-height:48vh} section.left .cardyear{font-size:3rem} }
+  @media (max-width:700px){ .bg svg.map{height:52%} section.left .card{max-height:48dvh} section.left .cardyear{font-size:3rem} }
   .bg .routeDraw{stroke-dasharray:1;stroke-dashoffset:1}
   .bg.active .routeDraw{animation:drawRoute 4.5s ease-in-out .6s forwards}
   @keyframes drawRoute{to{stroke-dashoffset:0}}
@@ -369,7 +369,7 @@
   .ytbg{position:absolute;inset:0;overflow:hidden;opacity:.01;transition:opacity 1.2s ease;pointer-events:none}
   .ytbg.playing{opacity:1}
   .ytbg .ytlayer,.ytbg .ytlayer iframe{transition:opacity .7s ease}
-  .ytbg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;
+  .ytbg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78dvh;min-height:100dvh;
     transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 
   /* ---------- The two round-ended buttons: nazm on the left, visit on the right ---------- */
@@ -398,7 +398,7 @@
   .tbars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px} .tbars i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden} .tbars i::before{content:"";display:block;height:100%;width:var(--w,0%);background:#ffe2a6}
   .tshow{position:absolute;inset:34px 6vw 92px;display:flex;align-items:center;justify-content:center;gap:5vw}
   .tshow.in{animation:tourIn 1s ease both} @keyframes tourIn{from{opacity:0;transform:translateY(18px)}}
-  .tshow img{flex:0 1 auto;min-width:0;max-width:44vw;max-height:66vh;padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
+  .tshow img{flex:0 1 auto;min-width:0;max-width:44vw;max-height:66dvh;padding:10px;border-radius:12px;background:linear-gradient(140deg,#f3dfa6,#b98b3c 45%,#f0d795 70%,#9c7330);box-shadow:0 22px 48px rgba(0,0,0,.55)}
   .tshow img[hidden]{display:none}
   .twords{flex:0 1 38rem;text-shadow:0 2px 16px rgba(0,0,0,.7)} .twords b{display:block;font:700 clamp(4rem,9vw,8rem)/1 "Cormorant Garamond",serif;color:#ffe2a6} .twords p{margin:.8rem 0 0;font:600 clamp(1.5rem,2.7vw,2.5rem)/1.3 "Cormorant Garamond",serif;text-wrap:balance}
   .tshow.alone .twords{text-align:center;flex-basis:52rem}
@@ -406,12 +406,12 @@
   .tbtns{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:.6rem}
   #tour button{min-height:38px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(20,28,44,.7);color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer} #tour button:hover{background:var(--terra)} #tour button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   #tour .tend button{background:var(--terra)}
-  @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:34px 6vw 84px} .tshow img{max-width:84vw;max-height:38vh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
+  @media (max-width:700px){ .tshow{flex-direction:column;gap:1.2rem;inset:34px 6vw 84px} .tshow img{max-width:84vw;max-height:38dvh;padding:7px} .twords{flex:0 0 auto;text-align:center} .tend{justify-content:center} #tour .tbtns button{padding:0 .9rem;font-size:.82rem} }
 
-  @media (max-width:700px) and (max-height:640px){ #intro .text + .text{display:none} }   /* very small phones: keep the title clear */
+  @media (max-width:700px) and (max-height:640px){ #intro .text + .text{display:none} #intro .bigyear{top:6dvh;font-size:4.4rem} #intro .hint{margin-top:.5rem} }   /* very small phones: keep the title clear */
 
   /* ---------- Quiz and certificate ---------- */
-  #quiz{margin:auto;width:min(94vw,680px);max-height:92vh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #quiz{margin:auto;width:min(94vw,680px);max-height:92dvh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
   #quiz[open]{display:flex;flex-direction:column} #quiz::backdrop{background:rgba(8,12,20,.8)}
   .qbody{overflow:auto;overscroll-behavior:contain;padding:1.1rem 1.3rem 1.4rem;font:1rem/1.55 Inter,sans-serif} .qbody h3{margin:.2rem 0 1rem;font:700 1.6rem/1.25 "Cormorant Garamond",serif;color:#fff} .qcount{color:#ffe2a6;font-size:.85rem}
   .qans{display:grid;gap:.6rem} .qans button{min-height:50px;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:500 1rem/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
@@ -421,7 +421,7 @@
   #quiz button:focus-visible,#quiz input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   /* ---------- Map of Qadian ---------- */
-  #qmap{margin:auto;width:min(96vw,1080px);height:min(92vh,720px);height:min(92dvh,720px);max-height:none;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #qmap{margin:auto;width:min(96vw,1080px);height:min(92dvh,720px);max-height:none;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
   #qmap[open]{display:flex;flex-direction:column} #qmap::backdrop{background:rgba(8,12,20,.8)}
   .mtabs{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem} .mtabs button{min-height:34px;padding:0 .75rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font:500 .8rem Inter,sans-serif;cursor:pointer} .mtabs button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
   .mmain{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr} .mframe{position:relative;min-height:0;background:#dfe6ea} .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -436,17 +436,41 @@
     background:linear-gradient(90deg,var(--sky-light),var(--terra))}
   #menu{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:.3rem;
     padding:.5rem .3rem;border-radius:12px;background:rgba(20,28,44,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  #menu a{font-size:clamp(.74rem,1.75vh,.88rem);line-height:1.25;font-weight:500;color:rgba(255,255,255,.88);text-decoration:none;text-align:center;padding:.14rem .34rem;border-radius:8px;transition:background .3s,color .3s,font-size .3s,box-shadow .3s}
+  #menu a{font-size:clamp(.74rem,1.75dvh,.88rem);line-height:1.25;font-weight:500;color:rgba(255,255,255,.88);text-decoration:none;text-align:center;padding:.14rem .34rem;border-radius:8px;transition:background .3s,color .3s,font-size .3s,box-shadow .3s}
   #menu a:hover{background:rgba(255,255,255,.18);color:#fff}
-  #menu a.active{font-size:clamp(.84rem,2.05vh,1.02rem);font-weight:700;color:#fff;background:var(--terra);padding:.24rem .34rem;box-shadow:0 0 0 2px rgba(255,226,166,.85),0 4px 14px rgba(0,0,0,.4)}
+  #menu a.active{font-size:clamp(.84rem,2.05dvh,1.02rem);font-weight:700;color:#fff;background:var(--terra);padding:.24rem .34rem;box-shadow:0 0 0 2px rgba(255,226,166,.85),0 4px 14px rgba(0,0,0,.4)}
   @media (max-width:1200px){ #menu{left:3px;padding:.4rem .2rem} #menu a{font-size:.7rem;padding:.14rem .2rem} #menu a.active{font-size:.8rem;padding:.22rem .2rem} }
 
   @media (max-width:700px){
     #menu{display:none}
-    section{padding:7vh 5vw 8vh}
-    .bigyear{top:9vh}
+    section{padding:7dvh 5vw 8dvh}
+    .bigyear{top:9dvh}
   }
+
+  /* phones: final touches */
+  @media (max-width:700px){
+    .sitename{font-size:.6rem;letter-spacing:.14em;white-space:nowrap}
+    .tshow.alone .twords{flex:0 0 auto;width:100%}   /* the words were pushed off the top of the screen */
+    .tabs button,.sdots button{position:relative} .tabs button::after,.sdots button::after{content:"";position:absolute;inset:-9px -1px}   /* easier to tap */
+    .bg.mapbg:not(.m89)::after{background:linear-gradient(180deg,transparent,#0b1a2e 14%)}
+    .bg .photo.minaret{-webkit-mask-image:linear-gradient(#000 40dvh,transparent 55dvh);mask-image:linear-gradient(#000 40dvh,transparent 55dvh)}
+    .bg.photobg:has(.minaret){background:linear-gradient(180deg,#b3c3d9 36dvh,#33405c 54dvh)}
+  }
+  /* a phone held sideways */
+  @media (min-width:701px) and (max-height:500px){
+    .pill{width:6.6rem;height:30px;padding:0 .3rem;font-size:.74rem} .pill .ico,.pill .lg{display:none} .pill .sh{display:inline}
+    #nazm{left:calc(6vw + 12px);bottom:5px} #right{right:12px;bottom:5px}
+    #menu{top:6px;bottom:6px;transform:none;justify-content:space-between;gap:0;padding:.2rem} #menu a{font-size:.68rem;line-height:1.1;padding:.08rem .2rem} #menu a.active{font-size:.76rem;padding:.1rem .2rem}
+    section{padding:10px 4vw 42px 8vw} section.left .card{max-height:calc(100dvh - 54px);max-width:50vw;padding:.9rem 1.2rem 1.3rem}
+    section.left .cardyear{font-size:2.2rem;margin:0 0 .3rem} h2{font-size:1.55rem;margin:.4rem 0} section.left p.text,.story p{font-size:1rem;line-height:1.6}
+    #intro .sitename{display:none} #intro .bigyear{top:8px;left:auto;right:3vw;width:34vw;font-size:4.6rem} #intro{align-items:flex-start;justify-content:center} #intro .card{max-width:52vw;max-height:calc(100dvh - 54px);overflow:auto;padding:.8rem 1.2rem} #intro h1{font-size:1.7rem;margin:.3rem 0} #intro p.text{font-size:.9rem;line-height:1.45} #intro .fact{margin-top:.5rem;padding:.4rem .7rem;font-size:.84rem} #intro .hint{display:none}
+    .mmain{grid-template-columns:1fr 1fr;grid-template-rows:1fr} .mtabs{flex-wrap:nowrap;overflow-x:auto;padding:.4rem 1rem} .mtabs button{flex:none} .nhead{padding:.45rem 1rem} .nhead h2{font-size:1.25rem}
+    .tshow{inset:26px 6vw 58px} .tshow img{max-height:62dvh} .twords b{font-size:3rem} .twords p{font-size:1.3rem;margin-top:.3rem} .tbtns{bottom:10px}
+  }
+  .onphone{display:none} @media (max-width:700px){ .onphone{display:inline} .onwide{display:none} }
 </style>
+<script>/* older phones do not know "dvh": give them "vh" */
+if(!(window.CSS&&CSS.supports&&CSS.supports("height","1dvh")))document.querySelectorAll("style").forEach(function(t){t.textContent=t.textContent.replace(/([\d.])dvh/g,"$1vh")});</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -514,7 +538,7 @@ const events = [
   { id:"intro", year:"Qadian", menu:"Start", urdu:"قادیان", kicker:"Welcome", title:"A Journey Through Time",
     text:"Dive into the history and key milestones of the blessed town of Qadian, from its founding in 1530 to today.",
     text2:"Know the story behind every street, mosque and minaret before you plan your visit, so each place means more when you are there.",
-    fact:"<b>How to explore:</b> scroll to travel through time, or tap a year on the left.",
+    fact:"<b>How to explore:</b> <span class=\"onwide\">scroll to travel through time, or tap a year on the left.</span><span class=\"onphone\">swipe up to travel through time. Swipe inside a card to read its full story.</span>",
     src:"", verify:false, first:true,
     img:"images/darul-masih-aerial.jpg",
     video:"", /* a local file, e.g. "video/qadian-drone.mp4", once MTA approves one */
@@ -2020,8 +2044,10 @@ function fitMaps(){
   document.querySelectorAll("svg.map[data-mobile-viewbox]").forEach(m => {
     const W = innerWidth, H = innerHeight;
     if (W <= 700) {                                    // phones: zoom on the route, map fills the top half
-      const r = m.getBoundingClientRect(), vw = 720, vh = Math.max(700, vw * (r.height / (r.width || 1)));
-      m.setAttribute("viewBox", `1250 30 ${vw} ${vh.toFixed(0)}`); return;
+      // the whole route, from Samarkand to the Qadian label, stays above the text card
+      const r = m.getBoundingClientRect(), top = document.querySelector("section.left .card").offsetTop || H * .44;
+      const k = Math.min(W / 805, (top - 8) / 560), vw = W / k;
+      m.setAttribute("viewBox", `${(1637 - vw / 2).toFixed(0)} 40 ${vw.toFixed(0)} ${(r.height / k).toFixed(0)}`); return;
     }
     const card = document.querySelector("section.left .card");
     const c = card ? Math.min(card.getBoundingClientRect().right || 0, W * 0.5) || (W * .08 + 496) : W * .45;
@@ -2077,10 +2103,23 @@ document.getElementById("planBtn").addEventListener("click", ev => {
 });
 // On short screens: make the pictures a little smaller, so the button on the right never covers them
 function fitPics(){
+  const tall = innerWidth <= 700, bar = document.getElementById("planBtn").offsetParent || document.getElementById("right");
+  if (tall || innerHeight <= 500) {                    // phones: every picture group fits above the card (or above the buttons, held sideways)
+    document.querySelectorAll(".gallery, .shots, .portrait").forEach(g => {
+      g.style.scale = g.style.translate = "";
+      const kids = [...g.children].filter(k => k.offsetHeight), end = (tall ? g.parentNode.querySelector(".card").offsetTop : bar.offsetTop) - 7;
+      if (!kids.length) return;
+      const a = Math.min(...kids.map(k => k.offsetTop)), z = Math.max(...kids.map(k => k.offsetTop + k.offsetHeight));
+      const k = Math.min(1, (end - 11) / (z - a)), h = (z - a) * k;
+      g.style.transformOrigin = (g.matches(".col, .shots") ? "100%" : "50%") + " 0";
+      g.style.scale = k; g.style.translate = `0 ${11 + (end - 11 - h) / 2 - g.offsetTop - a * k}px`;
+    });
+    return;
+  }
+  document.querySelectorAll(".portrait, .gallery.slider").forEach(g => { g.style.scale = g.style.translate = ""; });
   const b = document.getElementById("planBtn").getBoundingClientRect(), H = scroller.clientHeight;
   document.querySelectorAll(".gallery:not(.slider), .shots").forEach(g => {
     g.style.scale = g.style.translate = "";
-    if (innerWidth <= 700) return;
     const top = g.getBoundingClientRect().top, kids = [...g.children].map(k => k.getBoundingClientRect()).filter(r => r.width);
     if (!kids.length) return;
     const a = Math.min(...kids.map(r => r.top)) - top, z = Math.max(...kids.map(r => r.bottom)) - top, room = b.top - 12;
