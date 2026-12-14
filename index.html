@@ -38,6 +38,7 @@
   .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
       transform:scale(1.08);transition:opacity 1.2s ease,transform 7s ease-out}
   .bg.active{opacity:1;transform:scale(1)}
+  .bg:not(.near) .photo{background-image:none!important}   /* a background loads when its page is the next one */
   /* placeholder for screens that have no photo yet */
   .bg.placeholder{background:linear-gradient(170deg,var(--sky-light) 0%,var(--sky) 55%,var(--terra-light) 100%)}
   /* soft wash so photos never overpower the text */
@@ -280,21 +281,17 @@
   .jump{display:inline-block;margin:.45rem .4rem 0 0;padding:.32rem .75rem;border:1px solid rgba(255,226,166,.55);border-radius:999px;color:#ffe2a6;text-decoration:none;font-size:.92em}
   .jump:hover,.jump:focus-visible{background:var(--terra);border-color:var(--terra);color:#fff}
   /* Last page: quotes, and the box that helps people plan a visit */
-  .bg .photo.planvisit{inset:0;transform:none;filter:saturate(.7) brightness(.62);background-image:url("images/qadian-plan-visit-bg.jpg");background-position:60% 50%}
+  .bg .photo.planvisit{inset:0;transform:none;filter:none;background:linear-gradient(165deg,#22304a,#172238 60%,#141c2c)}
   .helpbtn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;width:100%;margin:.9rem 0 1rem;padding:.85rem 1.1rem;border:2px solid #d9b25f;border-radius:14px;background:var(--terra);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .helpbtn b{flex:1 1 12rem;font:700 clamp(1.2rem,1.5vw,1.45rem)/1.15 "Cormorant Garamond",serif} .helpbtn span{font:600 .84rem Inter,sans-serif;background:#fff;color:#8a3a26;border-radius:999px;padding:.5rem 1rem}
   .helpbtn:hover{background:#cc6a51} .helpbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .slider .shot.quo{display:flex;flex-direction:column;justify-content:center;aspect-ratio:5/4;padding:1.6rem 3.4rem;text-align:center;background:linear-gradient(165deg,#22304a,#141b27)}
-  .slider .shot.quo blockquote{margin:0;font:600 clamp(1.7rem,2.7vw,2.7rem)/1.22 "Cormorant Garamond",serif;color:#fff;text-wrap:balance} .quo blockquote::before{content:"“";display:block;height:.55em;font-size:2.4em;line-height:1;color:#d9b25f}
-  .slider .shot.quo figcaption{flex:0 0 auto;background:none;min-height:0;padding:1.3rem 0 0} .slider .shot.quo b{font-size:1.4rem;color:#ffe2a6} .slider .shot.quo span{font-size:.88rem}
   #help{margin:auto;width:min(94vw,680px);max-height:90dvh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
   #help[open]{display:flex;flex-direction:column} #help::backdrop{background:rgba(8,12,20,.8)}
   .hbody{overflow:auto;overscroll-behavior:contain;padding:1rem 1.3rem 1.5rem;font:.96rem/1.6 Inter,sans-serif} .hbody a{color:#ffe2a6} .hlead{margin:0 0 1rem}
   .hbody ol{list-style:none;counter-reset:h;margin:0;padding:0} .hbody ol li{counter-increment:h;position:relative;padding:0 0 1.1rem 3rem} .hbody ol li::before{content:counter(h);position:absolute;left:0;top:.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;line-height:2.1rem;text-align:center}
   .hbody ol li>b{display:block;font:700 1.3rem/1.25 "Cormorant Garamond",serif;color:#fff} .hmail{display:block;width:fit-content;margin:.5rem 0;padding:.5rem .9rem;border:1px solid rgba(255,226,166,.6);border-radius:8px;overflow-wrap:anywhere} .hmail.soon{border-style:dashed;color:#ffe2a6}
   .hchk{padding:.9rem 1.1rem;border-radius:10px;background:rgba(255,255,255,.07)} .hchk ul{margin:.4rem 0 0;padding-left:1.2rem}
-  @media (max-width:700px){ .helpbtn{flex-wrap:nowrap;margin:.6rem 0 .8rem;padding:.6rem .7rem;gap:.6rem} .helpbtn b{flex:1;font-size:1.12rem} .helpbtn span{font-size:.76rem;padding:.45rem .7rem;white-space:nowrap}
-    .slider .shot.quo{aspect-ratio:3/2.5;padding:.6rem 2rem} .slider .shot.quo blockquote{font-size:1.22rem} .slider .shot.quo figcaption{padding:.45rem 0 0} .slider .shot.quo b{font-size:.98rem} .slider .shot.quo span{display:block;font-size:.68rem} }
+  @media (max-width:700px){ .helpbtn{flex-wrap:nowrap;margin:.6rem 0 .8rem;padding:.6rem .7rem;gap:.6rem} .helpbtn b{flex:1;font-size:1.12rem} .helpbtn span{font-size:.76rem;padding:.45rem .7rem;white-space:nowrap} }
   /* 1991: the 100th Jalsa, with a photo slider */
   .bg .photo.jalsa91{inset:0;transform:none;filter:saturate(.7) brightness(.95);background-image:url("images/jalsa-qadian-1991-bg.jpg");background-position:50% 40%}
   .gallery.slider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
@@ -468,9 +465,60 @@
     .tshow{inset:26px 6vw 58px} .tshow img{max-height:62dvh} .twords b{font-size:3rem} .twords p{font-size:1.3rem;margin-top:.3rem} .tbtns{bottom:10px}
   }
   .onphone{display:none} @media (max-width:700px){ .onphone{display:inline} .onwide{display:none} }
+
+  /* ---------- Visit: small quotes on top, then one wide page ---------- */
+  section.wide{justify-content:flex-start;align-items:stretch;gap:.9rem;padding:18px 26px 68px 84px}
+  .qstrip{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+  .qstrip figure{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;padding:.65rem .85rem .7rem;border:1px solid rgba(217,178,95,.55);border-radius:8px;background:rgba(255,255,255,.05)}
+  .qstrip blockquote{font:600 1.08rem/1.2 "Cormorant Garamond",serif;color:#fff;text-wrap:pretty} .qstrip blockquote::before{content:"“"} .qstrip blockquote::after{content:"”"}
+  .qstrip b{display:block;font:600 .74rem/1.3 Inter,sans-serif;color:#ffe2a6} .qstrip span{display:block;font-size:.68rem;line-height:1.35;color:rgba(255,255,255,.78)}
+  section.wide .card{flex:1;min-height:0;max-width:none;max-height:none;padding:1.3rem 2rem 1.3rem;background:rgba(255,255,255,.05);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.22);box-shadow:none}
+  section.wide .story{margin-top:1.2rem}
+  section.wide .scrollhint{margin:0 -2rem -1.3rem;background:linear-gradient(transparent,rgba(28,39,61,.95) 60%)}
+  @media (min-width:1000px) and (min-height:501px){
+    section.wide .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 3rem;align-content:start}
+    section.wide .c1{grid-column:1} section.wide .story{grid-column:2;margin:0;padding:0 0 0 3rem;border:0;border-left:1px solid rgba(255,255,255,.2)}
+    section.wide .card>:not(.c1):not(.story){grid-column:1/-1} section.wide .cta{justify-self:start}
+    section.wide .story h3:first-of-type{margin-top:.7rem}
+  }
+
+  /* ---------- Phones: full-screen reading, years, share ---------- */
+  .expand,#yearsBtn,#shareBtn,.onphone2{display:none} @media (max-width:700px),(max-height:500px){ .onphone2{display:inline} .onwide2{display:none} }
+  #years{margin:auto;width:min(94vw,460px);max-height:92dvh;padding:0;border:1px solid rgba(217,178,95,.6);border-radius:14px;background:#172238;color:#f4efe6;overflow:hidden}
+  #years[open]{display:flex;flex-direction:column} #years::backdrop{background:rgba(8,12,20,.8)}
+  .ylist{overflow:auto;overscroll-behavior:contain;padding:.5rem .7rem .8rem} .ylist a{display:grid;grid-template-columns:4rem 1fr;align-items:center;min-height:44px;padding:.35rem .6rem;border-radius:10px;color:#fff;text-decoration:none;font:500 .9rem/1.3 Inter,sans-serif}
+  .ylist a+a{border-top:1px solid rgba(255,255,255,.1)} .ylist b{font:700 1.3rem/1 "Cormorant Garamond",serif;color:#ffe2a6} .ylist a[aria-current]{background:var(--terra)} .ylist a[aria-current] b{color:#fff} .ylist a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  @media (max-width:700px),(max-height:500px){
+    .expand{display:block;float:right;position:sticky;top:-.2rem;z-index:3;min-height:36px;margin:0 0 .3rem .6rem;padding:0 .85rem;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:var(--terra);color:#fff;font:600 .76rem Inter,sans-serif;cursor:pointer}
+    .expand:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    #shareBtn{display:flex;text-decoration:none}
+    body.reading #scroller{overflow:hidden} body.reading .pill,body.reading #menu,body.reading #progress{visibility:hidden}
+    section.left .card.full{position:absolute;inset:0;z-index:5;width:100%;max-width:none;max-height:none;margin:0;padding:1.1rem 1.3rem 2rem;border:0;border-radius:0;background:#1a2640;-webkit-backdrop-filter:none;backdrop-filter:none;overscroll-behavior:contain;transition:none}
+    .card.full .scrollhint{display:none}
+  }
+  @media (max-width:700px){
+    #yearsBtn{display:flex}
+    .pill{width:calc((100vw - 48px)/5);font-size:.76rem} #right{gap:6px}
+    section.wide{padding:12px 4vw 52px;gap:.6rem}
+    .qstrip{display:flex;gap:.5rem;margin:0 -4vw;padding:0 4vw;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 4vw} .qstrip::-webkit-scrollbar{display:none}
+    .qstrip figure{flex:0 0 68vw;max-width:290px;scroll-snap-align:start;padding:.5rem .7rem .55rem} .qstrip blockquote{font-size:1.02rem}
+    section.wide .card{padding:1rem 1.1rem 1.3rem} section.left.wide .card{max-height:none} section.wide .scrollhint{margin:0 -1.1rem -1.3rem}
+  }
+  @media (min-width:701px) and (max-height:500px){
+    section.wide{padding:8px 12px 42px 8vw;gap:.4rem} .qstrip{display:flex;overflow-x:auto;scrollbar-width:none} .qstrip figure{flex:0 0 16rem;padding:.35rem .6rem;gap:.15rem} .qstrip blockquote{font-size:.92rem} .qstrip b{font-size:.68rem} .qstrip span{font-size:.62rem}
+    section.left.wide .card{max-width:none;max-height:none}
+  }
 </style>
-<script>/* older phones do not know "dvh": give them "vh" */
-if(!(window.CSS&&CSS.supports&&CSS.supports("height","1dvh")))document.querySelectorAll("style").forEach(function(t){t.textContent=t.textContent.replace(/([\d.])dvh/g,"$1vh")});</script>
+<script>
+/* Older phones do not know "dvh": give them "vh". Phones get lighter copies of the pictures, from images/m/ (same name, .webp). */
+var DVH = !!(window.CSS && CSS.supports && CSS.supports("height", "1dvh"));
+var LITE = DVH && Math.min(screen.width, screen.height) <= 700;
+function lite(t){ return LITE ? t.replace(/images\/(?!m\/)([\w-]+)\.jpg/g, "images/m/$1.webp") : t; }
+function liteAll(o){ if (LITE) for (var k in o) { if (typeof o[k] === "string") o[k] = lite(o[k]); else if (o[k] && typeof o[k] === "object") liteAll(o[k]); } }
+document.querySelectorAll("style").forEach(function(t){
+  var c = lite(DVH ? t.textContent : t.textContent.replace(/([\d.])dvh/g, "$1vh"));
+  if (c !== t.textContent) t.textContent = c;
+});</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -497,18 +545,21 @@ if(!(window.CSS&&CSS.supports&&CSS.supports("height","1dvh")))document.querySele
 <dialog id="quiz" aria-labelledby="quizTitle"><div class="nhead"><h2 id="quizTitle">The Qadian quiz</h2><button type="button" class="nclose">Close</button></div><div class="qbody" aria-live="polite"></div></dialog>
 <dialog id="qmap" aria-labelledby="qmapTitle"><div class="nhead"><h2 id="qmapTitle">Explore Qadian</h2><button type="button" class="nclose">Close</button></div><div class="mtabs"></div>
   <div class="mmain"><div class="mframe"><iframe title="Google map of Qadian" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mnone" hidden></div></div><div class="mcard" aria-live="polite"></div></div></dialog>
+<dialog id="years" aria-labelledby="yearsTitle"><div class="nhead"><h2 id="yearsTitle">Choose a year</h2><button type="button" class="nclose">Close</button></div><nav class="ylist" aria-label="Years"></nav></dialog>
 <dialog id="zoom" aria-label="Enlarged picture"><img src="data:," alt=""><p></p><button type="button">Close</button></dialog>
 
 <!-- Goes to the last page; on that page it opens the help box -->
 <div id="right">
-  <button id="tourBtn" class="pill" type="button" data-tour aria-label="Watch the two-minute tour"><span class="ico" aria-hidden="true">▶</span><span class="lg">Two-minute tour</span><span class="sh">2-min tour</span></button>
-  <a id="planBtn" class="pill" href="#visit" aria-label="Plan your visit"><span class="ico" aria-hidden="true">➜</span><span class="lg">Plan your visit</span><span class="sh">Plan visit</span></a>
+  <button id="yearsBtn" class="pill" type="button" aria-label="Choose a year">Years</button>
+  <button id="tourBtn" class="pill" type="button" data-tour aria-label="Watch the two-minute tour"><span class="ico" aria-hidden="true">▶</span><span class="lg">Two-minute tour</span><span class="sh">Tour</span></button>
+  <a id="shareBtn" class="pill" target="_blank" rel="noopener" aria-label="Share this site on WhatsApp">Share</a>
+  <a id="planBtn" class="pill" href="#visit" aria-label="Plan your visit"><span class="ico" aria-hidden="true">➜</span><span class="lg">Plan your visit</span><span class="sh">Visit</span></a>
 </div>
 <!-- Nazm: silent by default; the visitor taps to play. Only the control box shows. -->
 <div id="nazm">
   <button id="nazmBtn" class="pill" type="button" aria-pressed="false">
     <span class="ico">▶</span>
-    <span><span class="lbl">Play nazm</span></span>
+    <span class="lg lbl">Play nazm</span><span class="sh">Nazm</span>
   </button>
 </div>
 
@@ -531,14 +582,14 @@ const MAP_1530 = `<svg class="map" viewBox="0 0 2400 1440" data-mobile-viewbox="
 <linearGradient id="edgeFade" x1="0" x2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="1" stop-color="#0b1a2e" stop-opacity="0"/></linearGradient>
 <radialGradient id="qGlow"><stop offset="0" stop-color="#ff8a6a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/></radialGradient>
 <mask id="routeMask"><path class="routeDraw" pathLength="1" d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></mask>
-</defs><image href="images/map-relief-nasa.jpg" x="0" y="0" width="2400" height="1440" preserveAspectRatio="none" class="relief"/><rect x="-1400" y="-400" width="1400" height="2240" fill="#0b1a2e"/><rect x="0" y="0" width="260" height="1440" fill="url(#edgeFade)"/><rect x="-1400" y="1440" width="3800" height="400" fill="#0b1a2e"/><rect x="-1400" y="-400" width="3800" height="400" fill="#0b1a2e"/><rect width="2400" height="1440" fill="url(#leftShade)"/><rect width="2400" height="1440" fill="url(#vig)"/><text x="1354" y="389" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HINDU KUSH</text><text x="1944" y="595" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="14" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HIMALAYA</text><text x="1584" y="643" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">PUNJAB</text><text x="1133" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">TRANSOXIANA</text><text x="1128" y="1176" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="12" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">ARABIAN SEA</text><g mask="url(#routeMask)"><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#ffd9b0" stroke-opacity=".45" stroke-width="10" filter="url(#glow)"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="rgba(40,18,10,.55)" stroke-width="12" stroke-dasharray="30 18" stroke-linecap="round"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="30 18" stroke-linecap="round"/></g><g class="stop"><circle cx="1401" cy="455" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1381" y="464" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Kabul</text></g><g class="stop"><circle cx="1493" cy="475" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1513" y="484" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Khyber Pass</text></g><g class="stop"><circle cx="1649" cy="598" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1629" y="607" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Lahore</text></g><g class="stop"><circle cx="1786" cy="739" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1806" y="748" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Delhi</text></g><g class="spin"><g filter="url(#pinShadow)"><path d="M1294.56 208.80000000000007 C1288.56 186.80000000000007 1268.56 170.80000000000007 1268.56 146.80000000000007 A26 26 0 1 1 1320.56 146.80000000000007 C1320.56 170.80000000000007 1300.56 186.80000000000007 1294.56 208.80000000000007 Z" fill="#ffffff" stroke="#b9573f" stroke-width="5"/><circle cx="1294.56" cy="146.80000000000007" r="10" fill="#b9573f"/></g><g class="tag"><rect x="1329" y="114" width="309" height="66" rx="18" fill="#1d2b3d" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1349,129)"><clipPath id="fcuz"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcuz)"><rect width="54" height="12.0" fill="#0099B5"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#1EB53A"/><rect y="11.0" width="54" height="1.6" fill="#CE1126"/><rect y="23.4" width="54" height="1.6" fill="#CE1126"/><circle cx="8.5" cy="6.0" r="4.2" fill="#fff"/><circle cx="10.2" cy="6.0" r="3.6" fill="#0099B5"/><circle cx="16" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="3.2" r=".95" fill="#fff"/><circle cx="24" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="9.8" r=".95" fill="#fff"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1417" y="160" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Samarkand</text></g></g><g class="qmark"><circle cx="1698" cy="585" r="70" fill="url(#qGlow)" class="pulse"/><g filter="url(#pinShadow)"><path d="M1698.2399999999998 584.64 C1692.2399999999998 562.64 1672.2399999999998 546.64 1672.2399999999998 522.64 A26 26 0 1 1 1724.2399999999998 522.64 C1724.2399999999998 546.64 1704.2399999999998 562.64 1698.2399999999998 584.64 Z" fill="#c0392b" stroke="#ffffff" stroke-width="5"/><circle cx="1698.2399999999998" cy="522.64" r="10" fill="#ffffff"/></g><g class="tag"><rect x="1732" y="490" width="246" height="66" rx="18" fill="#3a1712" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1752,505)"><clipPath id="fcin"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1820" y="536" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Qadian</text></g></g></svg>`;
-const MAP_1889 = `<svg class="map89" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="rm89" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1634"><path class="routeDraw" pathLength="1" d="M1490 630 C1500 800 1650 930 1728 1166" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round"/></mask></defs><image href="images/map-punjab-nasa.jpg" width="2800" height="1634" preserveAspectRatio="none"/><g mask="url(#rm89)" fill="none" stroke-linecap="round"><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="rgba(40,18,10,.6)" stroke-width="8" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="#fff" stroke-width="4.5" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/></g></svg><div class="mk" data-x="1490" data-y="630"><i class="halo"></i><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#c0392b" stroke="#fff" stroke-width="5"/><circle cy="-62" r="10" fill="#fff"/></svg><span class="tg">Qadian</span></div><div class="mk left" data-x="1728" data-y="1166"><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#fff" stroke="#b9573f" stroke-width="5"/><circle cy="-62" r="10" fill="#b9573f"/></svg><span class="tg">Ludhiana</span></div>`;
+</defs><image data-href="images/map-relief-nasa.jpg" x="0" y="0" width="2400" height="1440" preserveAspectRatio="none" class="relief"/><rect x="-1400" y="-400" width="1400" height="2240" fill="#0b1a2e"/><rect x="0" y="0" width="260" height="1440" fill="url(#edgeFade)"/><rect x="-1400" y="1440" width="3800" height="400" fill="#0b1a2e"/><rect x="-1400" y="-400" width="3800" height="400" fill="#0b1a2e"/><rect width="2400" height="1440" fill="url(#leftShade)"/><rect width="2400" height="1440" fill="url(#vig)"/><text x="1354" y="389" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HINDU KUSH</text><text x="1944" y="595" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="14" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">HIMALAYA</text><text x="1584" y="643" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">PUNJAB</text><text x="1133" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">TRANSOXIANA</text><text x="1128" y="1176" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="24" letter-spacing="12" fill="rgba(255,255,255,.55)" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="3">ARABIAN SEA</text><g mask="url(#routeMask)"><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#ffd9b0" stroke-opacity=".45" stroke-width="10" filter="url(#glow)"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="rgba(40,18,10,.55)" stroke-width="12" stroke-dasharray="30 18" stroke-linecap="round"/><path d="M1294.6 208.8 C1299.6 222.0 1311.8 262.0 1324.8 288.0 C1337.8 314.0 1360.2 337.0 1372.8 364.8 C1385.4 392.6 1387.8 438.2 1400.6 454.6 C1413.4 471.0 1434.2 459.8 1449.6 463.2 C1465.0 466.6 1475.2 470.4 1492.8 475.2 C1510.4 480.0 1537.6 482.4 1555.2 492.0 C1572.8 501.6 1582.8 515.2 1598.4 532.8 C1614.0 550.4 1631.2 578.4 1648.8 597.6 C1666.4 616.8 1686.8 630.8 1704.0 648.0 C1721.2 665.2 1738.3 685.7 1752.0 700.8 C1765.7 715.9 1784.5 742.7 1786.1 738.7 C1787.7 734.7 1771.3 695.9 1761.6 676.8 C1751.9 657.7 1738.6 639.4 1728.0 624.0 C1717.4 608.6 1703.2 591.2 1698.2 584.6" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="30 18" stroke-linecap="round"/></g><g class="stop"><circle cx="1401" cy="455" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1381" y="464" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Kabul</text></g><g class="stop"><circle cx="1493" cy="475" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1513" y="484" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Khyber Pass</text></g><g class="stop"><circle cx="1649" cy="598" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1629" y="607" text-anchor="end" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Lahore</text></g><g class="stop"><circle cx="1786" cy="739" r="10" fill="#fff" stroke="#b9573f" stroke-width="4"/><text x="1806" y="748" text-anchor="start" font-family="Cormorant Garamond,serif" font-weight="700" font-size="32" fill="#fff" style="paint-order:stroke" stroke="rgba(20,12,8,.55)" stroke-width="6">Delhi</text></g><g class="spin"><g filter="url(#pinShadow)"><path d="M1294.56 208.80000000000007 C1288.56 186.80000000000007 1268.56 170.80000000000007 1268.56 146.80000000000007 A26 26 0 1 1 1320.56 146.80000000000007 C1320.56 170.80000000000007 1300.56 186.80000000000007 1294.56 208.80000000000007 Z" fill="#ffffff" stroke="#b9573f" stroke-width="5"/><circle cx="1294.56" cy="146.80000000000007" r="10" fill="#b9573f"/></g><g class="tag"><rect x="1329" y="114" width="309" height="66" rx="18" fill="#1d2b3d" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1349,129)"><clipPath id="fcuz"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcuz)"><rect width="54" height="12.0" fill="#0099B5"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#1EB53A"/><rect y="11.0" width="54" height="1.6" fill="#CE1126"/><rect y="23.4" width="54" height="1.6" fill="#CE1126"/><circle cx="8.5" cy="6.0" r="4.2" fill="#fff"/><circle cx="10.2" cy="6.0" r="3.6" fill="#0099B5"/><circle cx="16" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="3.2" r=".95" fill="#fff"/><circle cx="24" cy="3.2" r=".95" fill="#fff"/><circle cx="20" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="6.6" r=".95" fill="#fff"/><circle cx="24" cy="9.8" r=".95" fill="#fff"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1417" y="160" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Samarkand</text></g></g><g class="qmark"><circle cx="1698" cy="585" r="70" fill="url(#qGlow)" class="pulse"/><g filter="url(#pinShadow)"><path d="M1698.2399999999998 584.64 C1692.2399999999998 562.64 1672.2399999999998 546.64 1672.2399999999998 522.64 A26 26 0 1 1 1724.2399999999998 522.64 C1724.2399999999998 546.64 1704.2399999999998 562.64 1698.2399999999998 584.64 Z" fill="#c0392b" stroke="#ffffff" stroke-width="5"/><circle cx="1698.2399999999998" cy="522.64" r="10" fill="#ffffff"/></g><g class="tag"><rect x="1732" y="490" width="246" height="66" rx="18" fill="#3a1712" fill-opacity=".86" stroke="rgba(241,220,203,.75)" stroke-width="2.5"/><g transform="translate(1752,505)"><clipPath id="fcin"><rect width="54" height="36" rx="4"/></clipPath><g clip-path="url(#fcin)"><rect width="54" height="12.0" fill="#FF9933"/><rect y="12.0" width="54" height="12.0" fill="#fff"/><rect y="24.0" width="54" height="12.0" fill="#138808"/><circle cx="27.0" cy="18.0" r="5.142857142857143" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="27.0" cy="18.0" r="1.4" fill="#000080"/><line x1="21.9" y1="18.0" x2="32.1" y2="18.0" stroke="#000080" stroke-width=".6"/><line x1="22.0" y1="16.7" x2="32.0" y2="19.3" stroke="#000080" stroke-width=".6"/><line x1="22.5" y1="15.4" x2="31.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="23.4" y1="14.4" x2="30.6" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="24.4" y1="13.5" x2="29.6" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="25.7" y1="13.0" x2="28.3" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="27.0" y1="12.9" x2="27.0" y2="23.1" stroke="#000080" stroke-width=".6"/><line x1="28.3" y1="13.0" x2="25.7" y2="23.0" stroke="#000080" stroke-width=".6"/><line x1="29.6" y1="13.5" x2="24.4" y2="22.5" stroke="#000080" stroke-width=".6"/><line x1="30.6" y1="14.4" x2="23.4" y2="21.6" stroke="#000080" stroke-width=".6"/><line x1="31.5" y1="15.4" x2="22.5" y2="20.6" stroke="#000080" stroke-width=".6"/><line x1="32.0" y1="16.7" x2="22.0" y2="19.3" stroke="#000080" stroke-width=".6"/></g><rect width="54" height="36" rx="4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></g><text x="1820" y="536" font-family="Cormorant Garamond,serif" font-weight="700" font-size="42" fill="#fff">Qadian</text></g></g></svg>`;
+const MAP_1889 = `<svg class="map89" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="rm89" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1634"><path class="routeDraw" pathLength="1" d="M1490 630 C1500 800 1650 930 1728 1166" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round"/></mask></defs><image data-href="images/map-punjab-nasa.jpg" width="2800" height="1634" preserveAspectRatio="none"/><g mask="url(#rm89)" fill="none" stroke-linecap="round"><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="rgba(40,18,10,.6)" stroke-width="8" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/><path d="M1490 630 C1500 800 1650 930 1728 1166" stroke="#fff" stroke-width="4.5" stroke-dasharray="16 12" vector-effect="non-scaling-stroke"/></g></svg><div class="mk" data-x="1490" data-y="630"><i class="halo"></i><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#c0392b" stroke="#fff" stroke-width="5"/><circle cy="-62" r="10" fill="#fff"/></svg><span class="tg">Qadian</span></div><div class="mk left" data-x="1728" data-y="1166"><svg class="pn" viewBox="-32 -94 64 98" aria-hidden="true"><path d="M0 0 C-6 -22 -26 -38 -26 -62 A26 26 0 1 1 26 -62 C26 -38 6 -22 0 0 Z" fill="#fff" stroke="#b9573f" stroke-width="5"/><circle cy="-62" r="10" fill="#b9573f"/></svg><span class="tg">Ludhiana</span></div>`;
 
 const events = [
   { id:"intro", year:"Qadian", menu:"Start", urdu:"قادیان", kicker:"Welcome", title:"A Journey Through Time",
     text:"Dive into the history and key milestones of the blessed town of Qadian, from its founding in 1530 to today.",
     text2:"Know the story behind every street, mosque and minaret before you plan your visit, so each place means more when you are there.",
-    fact:"<b>How to explore:</b> <span class=\"onwide\">scroll to travel through time, or tap a year on the left.</span><span class=\"onphone\">swipe up to travel through time. Swipe inside a card to read its full story.</span>",
+    fact:"<b>How to explore:</b> <span class=\"onwide\">scroll to travel through time, or tap a year on the left.</span><span class=\"onphone\">swipe up to travel through time, or tap Years. Tap a story to read it on the full screen.</span>",
     src:"", verify:false, first:true,
     img:"images/darul-masih-aerial.jpg",
     video:"", /* a local file, e.g. "video/qadian-drone.mp4", once MTA approves one */
@@ -1436,10 +1487,8 @@ const events = [
     "layout": "left",
     "photo": true,
     "photoClass": "planvisit",
-    "galleryCls": "slider quotes",
-    "slider": true,
-    "sliderLabel": "Words about visiting Qadian",
-    "gallery": [
+    "wide": true,
+    "quotes": [
       {
         "quote": "People will come to you from every distant track.",
         "name": "A promise from God",
@@ -1503,7 +1552,6 @@ const events = [
       "“A couple from Chicago”, <a href=\"https://www.alhakam.org/coming-from-every-distant-track-a-couple-from-chicago\" target=\"_blank\" rel=\"noopener\">Al Hakam</a>, from <i>Malfuzat</i>, vol. 5, p. 513.",
       "“Jalsa Salana Qadian”, <a href=\"https://lightofislam.in/jalsaqadian/\" target=\"_blank\" rel=\"noopener\">Light of Islam</a>."
     ],
-    "mapnote": "Swipe or use the arrows to read more quotes.<br>Background: Darul Masih, Qadian, 2017, <a href=\"https://www.ahmadiyyagallery.org/Jalsa-Salana-Annual-Convention/India/2017/Qadian\" target=\"_blank\" rel=\"noopener\">Ahmadiyya Gallery</a>.",
     "verify": false,
     "cta": true
   }
@@ -1887,6 +1935,7 @@ const DARVESHAN = [["Members and workers of Sadr Anjuman and Tehrik-e-Jadid, Qad
 ["Muhammad Ahmad Sahib Naseem","T. Hussain Kutty Sahib","Malabar"]]]];
 const DARVESHAN_COUNT = DARVESHAN.reduce((n, g) => n + g[1].length, 0);
 
+liteAll(events);
 const scroller = document.getElementById("scroller");
 const menu = document.getElementById("menu");
 const bgs = document.getElementById("bgs");
@@ -1908,8 +1957,8 @@ events.forEach((e, i) => {
     bg.appendChild(wrap);
     ytClips.push({ ...e.yt, el: `yt-${e.id}`, wrap, page: i });
   }
-  if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : "")); }
-  if (e.map89) { bg.classList.remove("placeholder"); bg.classList.add("mapbg","m89"); bg.insertAdjacentHTML("beforeend", MAP_1889); }
+  if (e.svg) { bg.classList.remove("placeholder"); bg.classList.add("mapbg"); bg.insertAdjacentHTML("beforeend", lite(window[e.svg] || (e.svg === "MAP_1530" ? MAP_1530 : ""))); }
+  if (e.map89) { bg.classList.remove("placeholder"); bg.classList.add("mapbg","m89"); bg.insertAdjacentHTML("beforeend", lite(MAP_1889)); }
   if (e.photo) { bg.classList.remove("placeholder"); bg.classList.add("photobg"); bg.insertAdjacentHTML("afterbegin", `<div class="photo ${e.photoClass || ""}"${e.photo === true ? "" : ` style="background-image:url('${e.photo}')"`}></div>`); }
   bg.dataset.id = e.id;
   bgs.appendChild(bg);
@@ -1918,17 +1967,20 @@ events.forEach((e, i) => {
   const s = document.createElement("section");
   s.id = e.id;
   if (e.layout) s.classList.add(e.layout);
+  if (e.wide) s.classList.add("wide");
   if (e.portrait || e.books || e.shots || e.gallery) s.classList.add("hasportrait");
   s.innerHTML = `
     ${e.first ? `<div class="sitename">The blessed town of Qadian · 1530 to today</div>` : ""}
     <div class="bigyear${e.first ? " word" : ""}">${e.urdu
       ? e.year.replace(/an$/, `<span class="an">an<span class="urdu" lang="ur">${e.urdu}</span></span>`)
       : e.year}</div>
-    ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
-    ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}"${e.slider ? ` role="group" aria-label="${e.sliderLabel || "Pictures, " + e.year}"` : ""}>${e.slider ? `<div class="sbox"><div class="track" tabindex="-1">` : ""}${e.gallery.map(g => g.quote ? `<figure class="shot quo"><blockquote>${g.quote}</blockquote><figcaption><b>${g.name}</b><span>${g.line}</span></figcaption></figure>` : `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.slider ? `</div><button type="button" class="sgo prev" aria-label="Previous">‹</button><button type="button" class="sgo next" aria-label="Next">›</button></div><div class="sdots">${e.gallery.map((g, n) => `<button type="button" aria-label="${n + 1}: ${g.name}"></button>`).join("")}</div>` : ""}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
-    ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
+    ${e.portrait ? `<figure class="portrait"><div class="frame"><div class="mat"><img loading="lazy" src="${e.portrait.src}" alt="${e.portrait.alt}"></div></div><figcaption><b>${e.portrait.name}</b><span>${e.portrait.line}</span></figcaption></figure>` : ""}
+    ${e.shots ? `<div class="shots">${e.shots.map(f => `<figure class="shot ${f.cls || ""}"><div class="pic">${f.pics.map((q, n) => `<img loading="lazy" src="${q.src}" alt="${q.alt}"${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>${f.name}</b><span>${f.line}</span>${f.pics.length > 1 ? `<div class="tabs">${f.pics.map((q, n) => `<button type="button" aria-pressed="${!n}">${q.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+    ${e.gallery ? `<div class="gallery ${e.galleryCls || ""}"${e.slider ? ` role="group" aria-label="${e.sliderLabel || "Pictures, " + e.year}"` : ""}>${e.slider ? `<div class="sbox"><div class="track" tabindex="-1">` : ""}${e.gallery.map(g => g.quote ? `<figure class="shot quo"><blockquote>${g.quote}</blockquote><figcaption><b>${g.name}</b><span>${g.line}</span></figcaption></figure>` : `${g.before ? `<div class="note">${g.before}</div>` : ""}<figure class="shot ${g.cls || ""}"><button type="button" class="pic" aria-label="Enlarge picture: ${g.name}"><img class="on" loading="lazy" src="${g.src}" alt="${g.alt}" style="object-position:${g.pos || "50% 50%"}"></button><figcaption><b>${g.name}</b><span>${g.line}</span>${g.tabs ? `<div class="tabs">${g.tabs.map((t, n) => `<button type="button" aria-pressed="${!n}">${t.tab}</button>`).join("")}</div>` : ""}</figcaption></figure>`).join("")}${e.slider ? `</div><button type="button" class="sgo prev" aria-label="Previous">‹</button><button type="button" class="sgo next" aria-label="Next">›</button></div><div class="sdots">${e.gallery.map((g, n) => `<button type="button" aria-label="${n + 1}: ${g.name}"></button>`).join("")}</div>` : ""}${e.names ? `<button type="button" class="wall" data-names><span class="wen">Darveshan-e-Qadian</span><span class="wur" lang="ur" dir="rtl">درویشانِ قادیان</span><span class="wtap">Tap to read their names</span></button>` : ""}</div>` : ""}
+    ${e.books ? `<figure class="portrait books"><div class="pages">${e.books.map((b, n) => `<img loading="lazy" src="${b.src}" alt="Original Urdu title page of Barahin-e-Ahmadiyya, ${b.tab}. ${b.line}."${n ? "" : ` class="on"`}>`).join("")}</div><figcaption><b>Original title pages</b><span class="pageline">${e.books[0].tab} · ${e.books[0].line}</span><div class="tabs">${e.books.map((b, n) => `<button type="button" aria-pressed="${!n}">${b.tab}</button>`).join("")}</div></figcaption></figure>` : ""}
+    ${e.quotes ? `<div class="qstrip" role="group" aria-label="Words about visiting Qadian" tabindex="0">${e.quotes.map(g => `<figure><blockquote>${g.quote}</blockquote><figcaption><b>${g.name}</b><span>${g.line}</span></figcaption></figure>`).join("")}</div>` : ""}
     <article class="card">
+      ${e.wide ? `<div class="c1">` : ""}
       ${e.layout === "left" ? `<div class="cardyear">${e.year}</div>` : ""}
       <span class="kicker">${e.kicker}</span>
       ${e.first ? `<h1>${e.title}</h1>` : `<h2>${e.title}</h2>`}
@@ -1940,6 +1992,7 @@ events.forEach((e, i) => {
       ${e.fact ? `<div class="fact">${e.fact}</div>` : ""}
       ${e.names ? `<button type="button" class="namesbtn" data-names>Read all names</button>` : ""}
       ${e.hadith ? `<div class="hadith"><div class="storylabel">${e.hadith.label || "Hadith"}</div>${e.hadith.ar ? `<p class="ar" lang="ar" dir="rtl">${e.hadith.ar}</p>` : ""}<p class="tr">${e.hadith.en}</p><p class="hr">${e.hadith.ref}</p><p class="hn">${e.hadith.note}</p></div>` : ""}
+      ${e.wide ? `</div>` : ""}
       ${e.story ? `<div class="story"><div class="storylabel">The full story</div>${e.story.map(x => `<h3>${x.h}</h3><p>${x.p}</p>`).join("")}</div>` : ""}
       ${e.sources ? `<ol class="sources">${e.sources.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${e.mapnote ? `<div class="mapnote">${e.mapnote}</div>` : ""}
@@ -1965,7 +2018,10 @@ function activate(id){
   document.body.classList.toggle("bookview", !!(ev && (ev.books || ev.shots || ev.gallery)));
   document.body.classList.toggle("mapview", !!(ev && (ev.svg || ev.portrait || ev.books || ev.shots || ev.gallery)));
   document.body.classList.toggle("galleryview", !!(ev && ev.gallery));
-  bgs.querySelectorAll(".bg").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+  const at = events.indexOf(ev);
+  bgs.querySelectorAll(".bg").forEach((b, k) => { b.classList.toggle("active", b.dataset.id === id); if (Math.abs(k - at) <= 1 && !b.classList.contains("near")) {   // pictures of a background load when its page is the next one
+    b.classList.add("near"); b.querySelectorAll("image[data-href]").forEach(m => m.setAttribute("href", m.dataset.href));
+  } });
   menu.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
   if (typeof clipsSoon === "function") clipsReady && clipsSoon();
 }
@@ -2103,6 +2159,7 @@ document.getElementById("planBtn").addEventListener("click", ev => {
 });
 // On short screens: make the pictures a little smaller, so the button on the right never covers them
 function fitPics(){
+  if (document.body.classList.contains("reading")) return;
   const tall = innerWidth <= 700, bar = document.getElementById("planBtn").offsetParent || document.getElementById("right");
   if (tall || innerHeight <= 500) {                    // phones: every picture group fits above the card (or above the buttons, held sideways)
     document.querySelectorAll(".gallery, .shots, .portrait").forEach(g => {
@@ -2199,11 +2256,61 @@ document.querySelectorAll(".books").forEach(f => {
 // "Scroll for more" hint on long cards; fades once the reader nears the end
 document.querySelectorAll("section.left .card").forEach(card => {
   const hint = document.createElement("div");
-  hint.className = "scrollhint"; hint.textContent = "Scroll for the full story ↓";
+  hint.className = "scrollhint"; hint.innerHTML = `<span class="onwide2">Scroll for the full story ↓</span><span class="onphone2">Tap to read the full story</span>`;
   card.appendChild(hint);
   const upd = () => { hint.style.opacity = card.scrollHeight - card.clientHeight - card.scrollTop < 60 ? 0 : 1; };
   card.addEventListener("scroll", upd, { passive:true }); addEventListener("resize", upd); setTimeout(upd, 300);
 }); addEventListener("load", fitMaps);
+
+// ----- Phones: tap a story to read it on the full screen -----
+(function(){
+  const small = matchMedia("(max-width:700px),(max-height:500px)");
+  let open = null;
+  function shut(){
+    if (!open) return;
+    const c = open, b = c.querySelector(".expand"); open = null;
+    c.classList.remove("full"); document.body.classList.remove("reading"); b.textContent = "Full screen"; c.scrollTop = 0;
+    goal = null; scroller.scrollTo({ top: c.parentNode.offsetTop, behavior: "instant" }); fitPics(); fitMaps();
+  }
+  function read(c){
+    open = c; c.classList.add("full"); document.body.classList.add("reading"); c.querySelector(".expand").textContent = "Close";
+    history.pushState({ reading: 1 }, "");             // so the phone's Back button closes the story, not the site
+  }
+  const close = () => { if (history.state && history.state.reading) history.back(); else shut(); };
+  addEventListener("popstate", shut);
+  addEventListener("resize", () => { if (open && !small.matches) close(); });
+  addEventListener("keydown", e => { if (open && e.key === "Escape" && !document.querySelector("dialog[open]")) close(); });
+  document.querySelectorAll("section.left .card").forEach(c => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "expand"; b.textContent = "Full screen";
+    c.prepend(b);
+    c.addEventListener("click", ev => {
+      if (!small.matches) return;
+      const a = ev.target.closest("a[href^='#']");
+      if (ev.target.closest(".expand")) return open ? close() : read(c);
+      if (open && a) {                                 // a link to another year: close first, then go there
+        ev.preventDefault(); const to = document.querySelector(a.getAttribute("href"));
+        shut(); history.replaceState(null, ""); scroller.scrollTo({ top: to.offsetTop, behavior: "instant" }); return;
+      }
+      if (open || ev.target.closest("a,button,input") || String(getSelection())) return;
+      read(c);
+    });
+  });
+  // the list of years
+  const d = document.getElementById("years"), list = d.querySelector(".ylist");
+  list.innerHTML = events.map(e => `<a href="#${e.id}" data-id="${e.id}"><b>${e.first ? "Start" : e.year}</b><span>${e.title}</span></a>`).join("");
+  document.getElementById("yearsBtn").addEventListener("click", () => {
+    list.querySelectorAll("a").forEach(a => a.dataset.id === currentId ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    d.showModal(); const c = list.querySelector("[aria-current]"); if (c) c.scrollIntoView({ block: "center" });
+  });
+  d.addEventListener("click", ev => {
+    const a = ev.target.closest(".ylist a");
+    if (a) { ev.preventDefault(); d.close(); goal = null; scroller.scrollTo({ top: document.getElementById(a.dataset.id).offsetTop, behavior: "instant" }); }
+    else if (ev.target === d || ev.target.closest(".nclose")) d.close();
+  });
+  // share: opens WhatsApp with the message ready; the visitor chooses who gets it
+  const site = document.querySelector('meta[property="og:url"]').content, say = document.querySelector('meta[property="og:description"]').content;
+  document.getElementById("shareBtn").href = "https://wa.me/?text=" + encodeURIComponent(`${say}\n${site}`);
+})();
 
 // ----- YouTube background clips -----
 // Two muted players take turns: the hidden one starts just before the visible one
@@ -2312,6 +2419,8 @@ function setNazmUI(playing){
   nazmBtn.setAttribute("aria-pressed", playing);
   nazmBtn.querySelector(".ico").textContent = playing ? "❚❚" : "▶";
   nazmBtn.querySelector(".lbl").textContent = playing ? "Pause nazm" : "Play nazm";
+  nazmBtn.querySelector(".sh").textContent = playing ? "Pause" : "Nazm";
+  nazmBtn.setAttribute("aria-label", playing ? "Pause nazm" : "Play nazm");
 }
 nazmBtn.addEventListener("click", () => {
   if (!nazmAudio) {
@@ -2341,6 +2450,7 @@ const TOUR = [
   ["today",  "Today",  "The Minaret still shines. The streets are waiting for you.", "images/qadian-visit-masjid-aqsa.jpg"],
   ["visit",  "Your turn", "When will you come to Qadian?"]
 ];
+liteAll(TOUR);
 (function(){
   const EACH = 8600;                                  // 14 screens, about two minutes in all
   const d = document.getElementById("tour"), show = d.querySelector(".tshow"), img = show.querySelector("img"), bars = d.querySelector(".tbars");
@@ -2497,6 +2607,7 @@ const PLACES = [
     text:"Jamia Ahmadiyya Qadian, where missionaries are trained, is in this building. Google Maps also marks it as a guest house.", todo:"Ask your local Jamaat about places to stay before you travel.", src:'Google Maps. Photo: Ceddyfresse, <a href="https://commons.wikimedia.org/wiki/File:Jamia_Ahmadiyya_Qadian.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain).' },
   { name:"Guest houses", at:"31.8153642,75.3853351", pid:"ChIJO74ZfAC_GzkRFpezK11CQu4", q:"Guest House 1 Qadian", note:"The pin shows Guest House 1.", text:"Google Maps marks Guest Houses 1, 2 and 3 close together. Sarai Waseem and other guest houses are in the town too.", todo:"Ask your local Jamaat where you will stay before you travel.", src:"Google Maps." }
 ];
+liteAll(PLACES);
 (function(){
   const d = document.getElementById("qmap"), tabs = d.querySelector(".mtabs"), frame = d.querySelector("iframe"), none = d.querySelector(".mnone"), card = d.querySelector(".mcard");
   tabs.innerHTML = PLACES.map(p => `<button type="button" aria-pressed="false">${p.name}</button>`).join("");
