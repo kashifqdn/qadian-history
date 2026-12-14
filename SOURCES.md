@@ -54,7 +54,7 @@ Fill in the source column from the books and references you use. Do not mark any
 | Visit | Quote: purpose in coming to Qadian | See the page | Malfuzat (English) vol. 2 p. 176, as published by Al Hakam | |
 | Visit | Quote: the right of a guest (3 March 1907); visitors from Chicago (7 April 1908) | See the page | Malfuzat vol. 5 pp. 162 and 513, as published by Al Hakam | |
 | Visit | Guest session at the Jalsa | See the page | Light of Islam, "Jalsa Salana Qadian" | |
-| Map | Map of Qadian: 14 places | Positions as marked on Google Maps, looked up 14 December 2026 (Masjid Mubarak uses the Darul Masih gate). Links for the press and the House of the first Khalifa (marked "Al Mujeeb Exhibit") supplied by Kashif | Google Maps (embedded map and links, nothing copied); facts from *Al-Nahl* 2008, Light of Islam, Al Hakam, makhzan.org and the year pages | **Kashif to check:** every pin; photos for the library, press, Sarai Tahir, guest houses, Noor Hospital, Makhzan-e-Tasaweer and Al-Noor Exhibition |
+| Map | Map of Qadian: 14 places | Positions as marked on Google Maps, looked up 14 December 2026 (Masjid Mubarak uses the Darul Masih gate). Links for the press and the House of the first Khalifa (marked "Al Mujeeb Exhibit") supplied by Kashif | Google Maps (embedded map and links, nothing copied); facts from *Al-Nahl* 2008, Light of Islam, Al Hakam, makhzan.org and the year pages | **Kashif to check:** every pin; photos still needed for the press, the guest houses and the Al-Noor Exhibition. Kashif confirmed on 14 Dec 2026 that the House of the first Khalifa is now the Al Mujeeb exhibition. Al-Noor text: Al Hakam "This Week in History: 25 February – 3 March" (*Tarikh-e-Ahmadiyyat* Vol. 4 p. 470) and alislam.org "Re-Institution of Khilafat" |
 
 ## Images
 
@@ -134,6 +134,10 @@ Fill in the source column from the books and references you use. Do not mark any
 | Item | Used for | Owner | Permission from | Date granted | Status |
 |------|----------|-------|-----------------|--------------|--------|
 | Minaratul Masih emblem of the Ahmadiyya Muslim Community (reference supplied by Kashif) | No longer on the pages (the minaret drawing was removed on 14 Dec 2026); kept for the record | Ahmadiyya Muslim Community | Kashif reports full permission already obtained from the Jama'at (13 Dec 2026) | | **Kashif reports permission: keep written proof on file** |
+| images/place-library.jpg: Nooruddin Library, 26 Oct 2023 | Map: Library | HolyArtThou, https://commons.wikimedia.org/wiki/File:Nooruddin_Library_-_exterior.jpg | CC0 (free to use) | | OK (made smaller) |
+| images/place-noor-hospital.jpg: Noor Hospital | Map: Noor Hospital | Mastermaak, https://commons.wikimedia.org/wiki/File:Noor_Hospital_Qadian.jpg | CC BY-SA 4.0: credit and licence link shown on the card | | OK. The same picture is in Al Hakam's article on the hospital |
+| images/place-sarai-tahir.jpg: gate of Jamia Ahmadiyya Qadian (Sarai Tahir), 2012 | Map: Sarai Tahir | Ceddyfresse, https://commons.wikimedia.org/wiki/File:Jamia_Ahmadiyya_Qadian.jpg | Public domain | | OK (made smaller) |
+| images/place-makhzan.jpg: inside the exhibition | Map: Makhzan-e-Tasaweer | Makhzan-e-Tasaweer Qadian, https://makhzan.in/ | Kashif reports full permission already obtained from the Jama'at | | **Keep written proof on file** (info@makhzan.in) |
 
 ## Maps and drawings
 
